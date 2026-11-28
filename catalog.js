@@ -29,6 +29,11 @@ window.CATALOG = {
 
   charts: [
     {
+      id: 'harrier-migration', title: "Europe to Africa and Back: A Year of Montagu's Harrier Migration", cats: ['nature'], isNew: true,
+      tags: ['Map', 'Animated'], thumb: '/thumbs/harrier-migration.jpg', href: '/nature/harrier-migration/',
+      desc: '29 Montagu\'s harriers tracked by satellite fly from their nests in northern Europe to West Africa and back, drawn as trails of light over one year.'
+    },
+    {
       id: 'china-nuclear', title: "Every Nuclear Reactor in China, 1991–2024", cats: ['energy'], isNew: true, noTile: ['energy'],
       tags: ['Map', 'Animated'], thumb: '/thumbs/china-nuclear.jpg', href: '/energy/china-nuclear/',
       desc: "All 85 reactors in China on the IAEA list, plant by plant: from Qinshan in 1991 to 57 operating by 2024, with 28 more under construction."
