@@ -29,6 +29,36 @@ window.CATALOG = {
 
   charts: [
     {
+      id: 'china-nuclear', title: "Every Nuclear Reactor in China, 1991–2024", cats: ['energy'], isNew: true, noTile: ['energy'],
+      tags: ['Map', 'Animated'], thumb: '/thumbs/china-nuclear.jpg', href: '/energy/china-nuclear/',
+      desc: "All 85 reactors in China on the IAEA list, plant by plant: from Qinshan in 1991 to 57 operating by 2024, with 28 more under construction."
+    },
+    {
+      id: 'india-nuclear', title: "Every Nuclear Reactor in India, 1969–2024", cats: ['energy'], isNew: true, noTile: ['energy'],
+      tags: ['Map', 'Animated'], thumb: '/thumbs/india-nuclear.jpg', href: '/energy/india-nuclear/',
+      desc: "All 31 reactors in India on the IAEA list, plant by plant: from Tarapur in 1969 to Kudankulam and Kakrapar, with 7 under construction."
+    },
+    {
+      id: 'russia-nuclear', title: "Every Nuclear Reactor in Russia, 1954–2024", cats: ['energy'], isNew: true, noTile: ['energy'],
+      tags: ['Map', 'Animated'], thumb: '/thumbs/russia-nuclear.jpg', href: '/energy/russia-nuclear/',
+      desc: "All 51 reactors in Russia on the IAEA list, plant by plant: from Obninsk in 1954 to the floating Akademik Lomonosov in the Arctic."
+    },
+    {
+      id: 'germany-nuclear', title: "Every Nuclear Reactor in Germany, 1966–2023", cats: ['energy'], isNew: true, noTile: ['energy'],
+      tags: ['Map', 'Animated'], thumb: '/thumbs/germany-nuclear.jpg', href: '/energy/germany-nuclear/',
+      desc: "All 33 reactors in Germany on the IAEA list, plant by plant: from the 1960s to the last three shutdowns in April 2023."
+    },
+    {
+      id: 'france-nuclear', title: "Every Nuclear Reactor in France, 1960–2024", cats: ['energy'], isNew: true, noTile: ['energy'],
+      tags: ['Map', 'Animated'], thumb: '/thumbs/france-nuclear.jpg', href: '/energy/france-nuclear/',
+      desc: "All 70 reactors in France on the IAEA list, plant by plant: the 1980s build-out to Flamanville 3, connected in December 2024."
+    },
+    {
+      id: 'us-nuclear', title: 'Every Nuclear Reactor in the USA, 1957–2024', cats: ['energy'], isNew: true, noTile: ['energy'],
+      tags: ['Map', 'Animated'], thumb: '/thumbs/us-nuclear.jpg', href: '/energy/us-nuclear/',
+      desc: 'All 135 US power reactors from the official IAEA list, plant by plant: the 1970s build-out, the long pause, the shutdowns and Vogtle 3 and 4.'
+    },
+    {
       id: 'china-dams', title: "China's Big Reservoirs, Year by Year", cats: ['energy'], isNew: true,
       tags: ['Map', 'Animated'], thumb: '/thumbs/china-dams.jpg', href: '/energy/china-dams/',
       desc: "3,087 of China's large reservoirs appearing in the year they were completed, sized by storage: from the 1950s irrigation boom to the Three Gorges and Baihetan."

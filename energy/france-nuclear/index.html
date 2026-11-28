@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="https://mekhatria.github.io/interactive-chart/assets/logo.svg">
+<link rel="apple-touch-icon" href="https://mekhatria.github.io/interactive-chart/assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://mekhatria.github.io/interactive-chart/energy/france-nuclear/">
+<meta name="description" content="Animated map of all 70 power reactors in France on the IAEA list, plant by plant, as they start, are built and shut down, with operating capacity, connections and shutdowns per year, and construction times. Data: IAEA Power Reactor Information System (RDS-2, 2025 edition).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Interactive Charts">
+<meta property="og:title" content="Every Nuclear Reactor in France, 1960–2024">
+<meta property="og:description" content="Animated map of all 70 power reactors in France on the IAEA list, plant by plant, as they start, are built and shut down, with operating capacity, connections and shutdowns per year, and construction times. Data: IAEA Power Reactor Information System (RDS-2, 2025 edition).">
+<meta property="og:url" content="https://mekhatria.github.io/interactive-chart/energy/france-nuclear/">
+<meta property="og:image" content="https://mekhatria.github.io/interactive-chart/thumbs/france-nuclear.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="450">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Mustapha Mekhatria">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://mekhatria.github.io/interactive-chart/energy/france-nuclear/",
+      "url": "https://mekhatria.github.io/interactive-chart/energy/france-nuclear/",
+      "name": "Every Nuclear Reactor in France, 1960–2024",
+      "headline": "Every Nuclear Reactor in France, 1960–2024",
+      "description": "Animated map of all 70 power reactors in France on the IAEA list, plant by plant, as they start, are built and shut down, with operating capacity, connections and shutdowns per year, and construction times. Data: IAEA Power Reactor Information System (RDS-2, 2025 edition).",
+      "inLanguage": "en",
+      "image": "https://mekhatria.github.io/interactive-chart/thumbs/france-nuclear.jpg",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "author": {
+        "@id": "https://mekhatria.github.io/interactive-chart/#author"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://mekhatria.github.io/interactive-chart/energy/",
+        "name": "Energy",
+        "url": "https://mekhatria.github.io/interactive-chart/energy/",
+        "isPartOf": {
+          "@id": "https://mekhatria.github.io/interactive-chart/#website"
+        }
+      },
+      "keywords": "nuclear power, nuclear reactors, France, IAEA PRIS, nuclear power plants map, timeline",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Nuclear power",
+          "sameAs": "https://en.wikipedia.org/wiki/Nuclear_power"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "Book",
+          "name": "Nuclear Power Reactors in the World (Reference Data Series No. 2, 2025 edition)",
+          "url": "https://doi.org/10.61092/iaea.1g28-w3uk",
+          "publisher": "International Atomic Energy Agency"
+        },
+        {
+          "@type": "Dataset",
+          "name": "Wikidata (plant coordinates)",
+          "url": "https://www.wikidata.org/",
+          "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mekhatria.github.io/interactive-chart/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Energy",
+            "item": "https://mekhatria.github.io/interactive-chart/energy/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Every Nuclear Reactor in France, 1960–2024",
+            "item": "https://mekhatria.github.io/interactive-chart/energy/france-nuclear/"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mekhatria.github.io/interactive-chart/#author",
+      "name": "Mustapha Mekhatria",
+      "jobTitle": "Project Manager",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Highsoft AS",
+        "url": "https://www.highcharts.com"
+      },
+      "url": "https://www.linkedin.com/in/mustaphamekhatria/",
+      "image": "https://mekhatria.github.io/interactive-chart/assets/mustapha-mekhatria.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/mustaphamekhatria/",
+        "https://github.com/mekhatria"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mekhatria.github.io/interactive-chart/#website",
+      "name": "Interactive Charts by Mustapha Mekhatria",
+      "url": "https://mekhatria.github.io/interactive-chart/"
+    }
+  ]
+}
+</script>
+<title>Every Nuclear Reactor in France, 1960–2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --page:#05070B; --card:#0A0D13; --panel:#0F141C; --line:#1E2632;
+  --ink:#EEF2F7; --muted:#8A93A1; --soft:#B7BFCB;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;padding:24px 16px 40px}
+main{max-width:1320px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 28px 20px}
+@media (max-width:600px){.card{padding:18px 14px 14px}}
+h1{margin:0;font-stretch:62%;font-weight:700;font-size:clamp(32px,4.6vw,54px);line-height:1.02;color:#fff;
+  text-shadow:0 0 2px rgba(255,255,255,.7),0 0 18px rgba(217,181,74,.3)}
+.lede{margin:10px 0 0;max-width:900px;font-size:15px;line-height:1.5;color:var(--soft)}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:18px}
+.grid>*{min-width:0}
+@media (max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative}
+#map{width:100%;aspect-ratio:16/10;max-height:820px;background:#03050A;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+@media (max-width:700px){#map{aspect-ratio:4/3}}
+.when{position:absolute;right:18px;bottom:62px;text-align:right;pointer-events:none}
+.when .y{font-stretch:66%;font-weight:700;font-size:clamp(44px,7vw,86px);line-height:.9;color:#fff;text-shadow:0 0 18px rgba(255,255,255,.3)}
+.when .n{font-size:13.5px;color:#E6EAF0;margin-top:6px;font-weight:600;min-height:1.3em;max-width:340px}
+@media (max-width:600px){.when{bottom:70px}.when .y{font-size:34px}.when .n{font-size:11.5px;max-width:200px}}
+
+.controls{display:flex;align-items:center;gap:12px;margin-top:12px}
+.controls button,.controls select{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.controls button:hover,.controls select:hover{border-color:#8aa}
+#play{min-width:96px;font-weight:650;background:#1b2230;border-color:#3a4a60}
+.tl{flex:1 1 auto;min-width:0}
+.tl input{width:100%;accent-color:#e9eef5;margin:0}
+.ticks{position:relative;height:14px;font-size:11px;color:var(--muted);margin-top:2px}
+.ticks span{position:absolute;transform:translateX(-50%)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:1000px){
+  .home-nav{position:static}
+  .controls{position:sticky;top:0;z-index:60;margin:12px -14px 0;padding:10px 14px;background:rgba(10,13,19,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+}
+@media (max-width:700px){.ticks .odd{display:none}}
+
+aside{display:flex;flex-direction:column;gap:10px}
+aside h2,.below h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-stretch:70%;font-weight:650;font-size:30px;line-height:1.15;color:#fff;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:14px;color:var(--muted);font-weight:500;margin-left:3px}
+.stat .s{font-size:12.5px;color:var(--soft)}
+.note{font-size:12px;color:var(--muted);line-height:1.45}
+
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.below>*{min-width:0}
+@media (max-width:1000px){.below{grid-template-columns:minmax(0,1fr)}}
+.ch{height:290px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.hint{font-weight:400;letter-spacing:0;text-transform:none;color:var(--soft);margin-left:6px}
+
+.highcharts-series-group .hc-on{filter:drop-shadow(0 0 3px rgba(217,181,74,.55)) drop-shadow(0 0 8px rgba(217,181,74,.2))}
+.highcharts-series-group .hc-build{filter:drop-shadow(0 0 3px rgba(92,211,255,.7))}
+
+footer{margin-top:16px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+footer a{color:var(--soft)}
+</style>
+<style>.home-nav{position:sticky;top:12px;z-index:50;max-width:1320px;margin:0 auto 14px;font:500 14px/1.4 "Archivo",system-ui,sans-serif}.home-nav a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 13px;border:0;border-radius:999px;font-weight:650;font-size:14.5px;letter-spacing:.01em;background:#2F6FEF;box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 4px 14px rgba(0,0,0,.45)}.home-nav a:hover{background:#3D7BFF}.home-nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Site"><a href="https://mekhatria.github.io/interactive-chart/energy/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>All energy charts</span></a></nav>
+<main>
+  <div class="card">
+    <h1>Every Nuclear Reactor in France, 1960–2024</h1>
+    <p class="lede">All 70 power reactors in France on the official IAEA list: operating, under construction, suspended or permanently shut down. Each plant lights up when its first reactor starts supplying power, grows as more reactors join, and goes dark when the last one shuts down. Under-construction plants glow blue.</p>
+
+    <div class="grid">
+      <div>
+        <div class="mapbox">
+          <div id="map"></div>
+          <div class="when"><div class="y" id="yr">—</div><div class="n" id="ynote"></div></div>
+        </div>
+        <div class="controls">
+          <button id="play" aria-pressed="false">▶ Play</button>
+          <div class="tl"><input id="t" type="range" min="1955" max="2024.9167" step="any" value="1955" aria-label="Date"><div class="ticks" id="ticks" aria-hidden="true"></div></div>
+          <select id="speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        </div>
+      </div>
+      <aside>
+        <h2>At this date</h2>
+        <div class="stat"><div class="k">Reactors operating</div><div class="v" id="sOn">—</div><div class="s" id="sOnS"></div></div>
+        <div class="stat"><div class="k">Under construction</div><div class="v" id="sB">—</div><div class="s" id="sBS"></div></div>
+        <div class="stat"><div class="k" id="offK">Shut down so far</div><div class="v" id="sOff">—</div><div class="s" id="sOffS"></div></div>
+        <p class="note">Dot size = net capacity of the reactors operating at the plant. Click a status in the map's legend to show or hide it. Hover a plant for its reactors.</p>
+      </aside>
+    </div>
+
+    <div class="below">
+      <div><h2>Net capacity in operation<span class="hint">· gigawatts</span></h2><div class="ch" id="cap"></div></div>
+      <div><h2>Reactors connected and shut down<span class="hint">· per year</span></h2><div class="ch" id="flow"></div></div>
+      <div><h2>Years from construction start to grid<span class="hint">· each dot a reactor</span></h2><div class="ch" id="build"></div></div>
+    </div>
+
+    <footer>
+      Data: <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2-45_web.pdf">Nuclear Power Reactors in the World</a> (IAEA Reference Data Series No. 2, 2025 edition), tables of reactors in operation, suspended and permanently shut down, status as of 31 December 2024, from official data reported to the IAEA's <a href="https://pris.iaea.org/PRIS/">Power Reactor Information System</a> (PRIS).
+      Dates are to the month: a reactor appears at its grid connection ("the date when the plant is first connected to the electrical grid for the supply of power", IAEA) and disappears at its permanent shutdown; under construction from its construction start (first major placing of concrete). Capacity is net electrical capacity (MW(e)) as listed. Events after 2024 are not included. Only reactors that reached the grid are in these tables, so projects abandoned during construction never appear, and "under construction" counts only reactors that were later connected.
+      Plant locations: <a href="https://www.wikidata.org/">Wikidata</a> (CC0), matched by plant name. Early gas-graphite reactors (Marcoule, Chinon A, Saint-Laurent A, Bugey 1) and the Phénix and Superphénix fast reactors are included.
+      Map: Highcharts map collection (world, high resolution).
+      · <a href="https://www.highcharts.com" target="_blank" rel="noopener">Highcharts.com</a>
+    </footer>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.1/highmaps.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.1/modules/accessibility.js"></script>
+<script>
+(async () => {
+  const D = {"cc":"FR","asof":2025.0,"sites":[{"name":"Bugey Nuclear Power Plant","lon":5.27,"lat":45.7972,"wd":"Q1186009","units":[["Bugey-1","GCR",540,1965.917,1972.25,1994.333,"shut down"],["Bugey-2","PWR",910,1972.833,1978.333,null,"operating"],["Bugey-3","PWR",910,1973.667,1978.667,null,"operating"],["Bugey-4","PWR",880,1974.417,1979.167,null,"operating"],["Bugey-5","PWR",880,1974.5,1979.5,null,"operating"]]},{"name":"Saint-Laurent Nuclear Power Plant","lon":1.5786,"lat":47.7206,"wd":"Q644493","units":[["St. Laurent A-1","GCR",390,1963.75,1969.167,1990.25,"shut down"],["St. Laurent A-2","GCR",465,1966.0,1971.583,1992.333,"shut down"],["St. Laurent B-1","PWR",915,1976.333,1981.0,null,"operating"],["St. Laurent B-2","PWR",915,1976.5,1981.417,null,"operating"]]},{"name":"Tricastin nuclear power plant","lon":4.7315,"lat":44.331,"wd":"Q154006","units":[["Tricastin-1","PWR",915,1974.833,1980.333,null,"operating"],["Tricastin-2","PWR",915,1974.917,1980.583,null,"operating"],["Tricastin-3","PWR",915,1975.25,1981.083,null,"operating"],["Tricastin-4","PWR",915,1975.333,1981.417,null,"operating"]]},{"name":"Gravelines Nuclear Power Station","lon":2.1361,"lat":51.0136,"wd":"Q1739407","units":[["Gravelines-1","PWR",910,1975.083,1980.167,null,"operating"],["Gravelines-2","PWR",910,1975.167,1980.583,null,"operating"],["Gravelines-3","PWR",910,1975.917,1980.917,null,"operating"],["Gravelines-4","PWR",910,1976.25,1981.417,null,"operating"],["Gravelines-5","PWR",910,1979.75,1984.583,null,"operating"],["Gravelines-6","PWR",910,1979.75,1985.583,null,"operating"]]},{"name":"Dampierre Nuclear Power Plant","lon":2.5175,"lat":47.7336,"wd":"Q918661","units":[["Dampierre-1","PWR",890,1975.083,1980.167,null,"operating"],["Dampierre-2","PWR",890,1975.25,1980.917,null,"operating"],["Dampierre-3","PWR",890,1975.667,1981.0,null,"operating"],["Dampierre-4","PWR",890,1975.917,1981.583,null,"operating"]]},{"name":"Blayais Nuclear Power Plant","lon":-0.6917,"lat":45.2561,"wd":"Q1739363","units":[["Blayais-1","PWR",910,1977.0,1981.417,null,"operating"],["Blayais-2","PWR",910,1977.0,1982.5,null,"operating"],["Blayais-4","PWR",910,1978.25,1983.333,null,"operating"],["Blayais-3","PWR",910,1978.25,1983.583,null,"operating"]]},{"name":"Paluel Nuclear Power Plant","lon":0.6356,"lat":49.8581,"wd":"Q1530519","units":[["Paluel-1","PWR",1330,1977.583,1984.417,null,"operating"],["Paluel-2","PWR",1330,1978.0,1984.667,null,"operating"],["Paluel-3","PWR",1330,1979.083,1985.667,null,"operating"],["Paluel-4","PWR",1330,1980.083,1986.25,null,"operating"]]},{"name":"Chinon Nuclear Power Plant","lon":0.1706,"lat":47.2306,"wd":"Q1735581","units":[["Chinon A-1","GCR",70,1957.083,1963.417,1973.25,"shut down"],["Chinon A-2","GCR",180,1959.583,1965.083,1985.417,"shut down"],["Chinon A-3","GCR",360,1961.167,1966.583,1990.417,"shut down"],["Chinon B-1","PWR",905,1977.167,1982.833,null,"operating"],["Chinon B-2","PWR",905,1977.167,1983.833,null,"operating"],["Chinon B-3","PWR",905,1980.75,1986.75,null,"operating"],["Chinon B-4","PWR",905,1981.083,1987.833,null,"operating"]]},{"name":"Cruas Nuclear Power Plant","lon":4.7539,"lat":44.6339,"wd":"Q288334","units":[["Cruas-1","PWR",915,1978.583,1983.25,null,"operating"],["Cruas-3","PWR",915,1979.25,1984.333,null,"operating"],["Cruas-2","PWR",915,1978.833,1984.667,null,"operating"],["Cruas-4","PWR",915,1979.75,1984.75,null,"operating"]]},{"name":"Flamanville Nuclear Power Plant","lon":-1.8825,"lat":49.5372,"wd":"Q390252","units":[["Flamanville-1","PWR",1330,1979.917,1985.917,null,"operating"],["Flamanville-2","PWR",1330,1980.333,1986.5,null,"operating"],["Flamanville-3","PWR",1630,2007.917,2024.917,null,"operating"]]},{"name":"Saint-Alban Nuclear Power Plant","lon":4.7558,"lat":45.4047,"wd":"Q2409863","units":[["St. Alban-1","PWR",1335,1979.0,1985.583,null,"operating"],["St. Alban-2","PWR",1335,1979.5,1986.5,null,"operating"]]},{"name":"Cattenom Nuclear Power Plant","lon":6.2181,"lat":49.4158,"wd":"Q1371612","units":[["Cattenom-1","PWR",1300,1979.75,1986.833,null,"operating"],["Cattenom-2","PWR",1300,1980.5,1987.667,null,"operating"],["Cattenom-3","PWR",1300,1982.417,1990.5,null,"operating"],["Cattenom-4","PWR",1300,1983.667,1991.333,null,"operating"]]},{"name":"Belleville Nuclear Power Plant","lon":2.875,"lat":47.5097,"wd":"Q1645882","units":[["Belleville-1","PWR",1310,1980.333,1987.75,null,"operating"],["Belleville-2","PWR",1310,1980.583,1988.5,null,"operating"]]},{"name":"Nogent Nuclear Power Plant","lon":3.5178,"lat":48.5161,"wd":"Q1471555","units":[["Nogent-1","PWR",1310,1981.333,1987.75,null,"operating"],["Nogent-2","PWR",1310,1982.0,1988.917,null,"operating"]]},{"name":"Golfech Nuclear Power Plant","lon":0.8403,"lat":44.1111,"wd":"Q1465285","units":[["Golfech-1","PWR",1310,1982.833,1990.417,null,"operating"],["Golfech-2","PWR",1310,1984.75,1993.417,null,"operating"]]},{"name":"Chooz Nuclear Power Plant","lon":4.7906,"lat":50.09,"wd":"Q1739377","units":[["Chooz B-1","PWR",1500,1984.0,1996.583,null,"operating"],["Chooz B-2","PWR",1500,1985.917,1997.25,null,"operating"]]},{"name":"Penly Nuclear Power Plant","lon":1.2119,"lat":49.9767,"wd":"Q1318977","units":[["Penly-1","PWR",1330,1982.667,1990.333,null,"operating"],["Penly-2","PWR",1330,1984.583,1992.083,null,"operating"]]},{"name":"Civaux Nuclear Power Plant","lon":0.6542,"lat":46.4561,"wd":"Q1739375","units":[["Civaux-1","PWR",1495,1988.75,1997.917,null,"operating"],["Civaux-2","PWR",1495,1991.25,1999.917,null,"operating"]]},{"name":"Chooz Nuclear Power Plant","lon":4.7906,"lat":50.09,"wd":"Q1739377","units":[["Chooz-A (Ardennes)","PWR",305,1962.0,1967.25,1991.75,"shut down"]]},{"name":"Brennilis Nuclear Power Plant","lon":-3.8722,"lat":48.3533,"wd":"Q1489205","units":[["El-4 (Monts D'Arree)","HWGCR",70,1962.5,1967.5,1985.5,"shut down"]]},{"name":"Fessenheim Nuclear Power Plant","lon":7.5625,"lat":47.9036,"wd":"Q676411","units":[["Fessenheim-1","PWR",880,1971.667,1977.25,2020.083,"shut down"],["Fessenheim-2","PWR",880,1972.083,1977.75,2020.417,"shut down"]]},{"name":"Marcoule Nuclear Power Plant","lon":4.7143,"lat":44.1507,"wd":"Q15116524","units":[["G-3 (Marcoule)","GCR",40,1956.167,1960.25,1984.417,"shut down"]]},{"name":"Phénix","lon":4.7117,"lat":44.1433,"wd":"Q113368","units":[["Phenix","FBR",130,1968.833,1973.917,2010.083,"shut down"]]},{"name":"Superphénix","lon":5.4722,"lat":45.7583,"wd":"Q1739389","units":[["Super-Phenix","FBR",1200,1976.917,1986.0,1998.917,"shut down"]]}],"n":70}, CFG = {"short": "France", "fit": [[-5, 42.3], [8.5, 51.2]], "start": 1955, "key": "fr", "labels": 6};
+  const $ = id => document.getElementById(id);
+  const fmt = (v, n = 0) => v.toLocaleString('en-US', { minimumFractionDigits: n, maximumFractionDigits: n });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const ym = t => `${MON[Math.min(11, Math.round((t % 1) * 12))]} ${Math.floor(t + 1e-6)}`;
+  const T0 = CFG.start, T1 = 2024 + 11 / 12, SITES = D.sites;   // data to 31 Dec 2024 (shown as Dec 2024)            // unit: [name, type, netMW, construction, grid, end, status]
+  const UNITS = SITES.flatMap((s, si) => s.units.map(u => ({ s: si, name: u[0], type: u[1], mw: u[2], c: u[3], g: u[4], e: u[5], st: u[6] })));
+  const E = 0.01;   // dates are month starts rounded to 0.001 year: compare with a small tolerance
+  const on = (u, t) => u.g != null && u.g <= t + E && !(u.e != null && u.e <= t + E);
+  const building = (u, t) => u.c != null && u.c <= t + E && (u.g == null || u.g > t + E) && !(u.e != null && u.e <= t + E);
+  const off = (u, t) => u.e != null && u.e <= t + E && u.g != null;
+  const MAXMW = Math.max(...SITES.map(s => s.units.reduce((a, u) => a + u[2], 0)));   // unit = [name, type, netMW, ...]
+  let K = 1; const radius = mw => (2.5 + 9 * Math.sqrt(mw / MAXMW)) * K;   // K: smaller dots on small maps
+  const COL = { on: '#D9B54A', build: '#5CD3FF', off: '#9AA3AF' };   // operating: softer yellow; shut down: light grey (switched off)
+
+  /* ---------- the map ---------- */
+  const topo = await fetch('https://cdn.jsdelivr.net/npm/@highcharts/map-collection@2.3.0/custom/world-highres.topo.json').then(r => r.json());
+  const tipUnits = (s, t) => s.units.map(u => { const x = UNITS.find(v => v.s === SITES.indexOf(s) && v.name === u[0]);
+    const state = on(x, t) ? `<span style="color:${COL.on}">● operating</span>` : building(x, t) ? `<span style="color:${COL.build}">● under construction</span>` : off(x, t) ? `<span style="color:${COL.off}">● ${x.st === 'suspended' ? 'suspended' : 'shut down'} ${Math.floor(x.e)}</span>` : '<span style="color:#6B7280">○ not started</span>';
+    return `${u[0]} · ${u[1]} · ${fmt(u[2])} MW · ${state}${x.g ? ` <span style="color:#8A93A1">(grid ${Math.floor(x.g)})</span>` : ''}`; }).join('<br>');
+  const chart = Highcharts.mapChart('map', {
+    chart: { backgroundColor: '#03050A', animation: false, spacing: [4, 4, 4, 4], style: { fontFamily: 'Archivo, system-ui, sans-serif' } },
+    title: { text: null }, credits: { enabled: false },
+    mapView: { projection: { name: 'Miller' }, fitToGeometry: { type: 'MultiPoint', coordinates: CFG.fit }, padding: [16, 16, 16, 16] },
+    legend: { enabled: true, layout: 'horizontal', align: 'center', verticalAlign: 'bottom', margin: 4, padding: 6, itemDistance: 16, symbolRadius: 6, symbolHeight: 10, symbolWidth: 10,
+      itemStyle: { color: '#E6EAF0', fontWeight: '500', fontSize: '12.5px' }, itemHoverStyle: { color: '#fff' }, itemHiddenStyle: { color: '#4B5563' },
+      labelFormatter() { return `${this.name} <span style="opacity:.6">(${fmt(this.options.n || 0)})</span>`; } },
+    mapNavigation: { enabled: true, enableMouseWheelZoom: false, buttonOptions: { align: 'right', verticalAlign: 'top',
+      theme: { fill: '#0F141C', stroke: '#1E2632', style: { color: '#EEF2F7' }, states: { hover: { fill: '#18202c' } } } } },
+    accessibility: { description: `Map of nuclear power plants in ${CFG.short}, showing which reactors operate, are under construction or are shut down at each date.` },
+    tooltip: { useHTML: true, backgroundColor: '#0F141C', borderColor: '#2a3646', style: { color: '#EEF2F7', fontSize: '12.5px' }, outside: true,
+      formatter() { const s = SITES[this.point.options.si]; return `<b style="font-size:13.5px">${s.name}</b><br>${tipUnits(s, now)}`; } },
+    plotOptions: { series: { animation: false, states: { inactive: { opacity: 1 } } },
+      mappoint: { stickyTracking: false, findNearestPointBy: 'xy', legendSymbol: 'rectangle', marker: { symbol: 'circle', states: { hover: { lineWidth: 1.5, lineColor: '#fff' } } },
+        dataLabels: { enabled: true, allowOverlap: false, formatter() { return this.point.options.lab || ''; }, y: -9, style: { color: '#E6EAF0', fontSize: '11px', fontWeight: '600', textOutline: '2px #03050A' } } } },
+    series: [
+      { type: 'map', name: 'Land', mapData: topo, allAreas: true, showInLegend: false, enableMouseTracking: false, nullColor: '#0B0F16', borderColor: '#2a3444', borderWidth: 0.6,
+        data: [{ 'hc-key': CFG.key, color: '#121924', borderColor: '#4A5A70' }], joinBy: 'hc-key' },
+      { type: 'mappoint', id: 'off', name: UNITS.some(u => u.st === 'suspended') ? 'Shut down or suspended' : 'Shut down', color: COL.off, marker: { radius: 3, fillOpacity: 0.8, lineWidth: 0 }, data: [] },
+      { type: 'mappoint', id: 'build', name: 'Under construction', className: 'hc-build', color: COL.build, marker: { fillColor: 'rgba(92,211,255,0.15)', lineColor: COL.build, lineWidth: 1.5 }, data: [] },
+      { type: 'mappoint', id: 'on', name: 'Operating', className: 'hc-on', color: COL.on, marker: { lineWidth: 0, fillOpacity: 0.85 }, data: [] }
+    ]
+  });
+  const S = id => chart.get(id);
+
+  let now = T0;
+  function drawMap(t) {
+    K = Math.max(0.45, Math.min(1, chart.plotWidth / 800));
+    const A = { on: [], build: [], off: [] }, mwOn = SITES.map(() => 0);
+    UNITS.forEach(u => { if (on(u, t)) mwOn[u.s] += u.mw; });
+    const top = new Set(mwOn.map((m, i) => [m, i]).sort((a, b) => b[0] - a[0]).slice(0, CFG.labels || 6).filter(x => x[0] > 0).map(x => x[1]));
+    SITES.forEach((s, i) => { const us = UNITS.filter(u => u.s === i), base = { lon: s.lon, lat: s.lat, si: i };
+      if (us.some(u => on(u, t))) A.on.push({ ...base, marker: { radius: radius(mwOn[i]) }, lab: top.has(i) ? s.name.replace(/ (Nuclear|Atomic|Electric|Energy|Power|Generating|Plant|Station|Center|Centre|Steam).*$/i, '') : '' });
+      else if (us.some(u => building(u, t))) A.build.push({ ...base, marker: { radius: radius(us.filter(u => building(u, t)).reduce((a, u) => a + u.mw, 0)) } });
+      else if (us.some(u => off(u, t))) A.off.push(base); });
+    ['on', 'build', 'off'].forEach(k => S(k).setData(A[k], false, false, false));
+    chart.redraw(false);
+    return A;
+  }
+
+  /* ---------- charts ---------- */
+  const months = []; for (let t = T0; t <= T1 + 1e-6; t += 1 / 12) months.push(+t.toFixed(4));
+  const capAt = t => UNITS.reduce((a, u) => a + (on(u, t) ? u.mw : 0), 0) / 1000;
+  const yr0 = Math.floor(T0), YEARS = []; for (let y = yr0; y < T1; y++) YEARS.push(y);
+  const axisX = { lineColor: '#1E2632', tickColor: '#1E2632', labels: { style: { color: '#8A93A1' } } };
+  const axisY = { title: { text: null }, gridLineColor: 'rgba(138,147,161,0.12)', labels: { style: { color: '#8A93A1' } } };
+  const base = { chart: { backgroundColor: 'transparent', spacing: [14, 14, 8, 6], animation: false, style: { fontFamily: 'Archivo, system-ui, sans-serif' } },
+    title: { text: null }, credits: { enabled: false }, legend: { enabled: false },
+    tooltip: { useHTML: true, backgroundColor: '#0F141C', borderColor: '#2a3646', style: { color: '#EEF2F7', fontSize: '13px' }, outside: true } };
+  const nowLine = v => ({ id: 'now', value: v, color: 'rgba(255,255,255,0.85)', width: 1.5, zIndex: 5 });
+  const cap = Highcharts.chart('cap', Highcharts.merge(base, {
+    xAxis: Highcharts.merge(axisX, { min: T0, max: T1, plotLines: [nowLine(T0)] }), yAxis: Highcharts.merge(axisY, { min: 0 }),
+    tooltip: { formatter() { return `<b>${ym(this.x)}</b><br>${fmt(this.y, 1)} GW in operation`; } },
+    plotOptions: { area: { animation: false, lineWidth: 1.8, color: COL.on, marker: { enabled: false }, states: { hover: { lineWidthPlus: 0 } },
+      fillColor: { linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 }, stops: [[0, 'rgba(217,181,74,0.42)'], [1, 'rgba(217,181,74,0.02)']] } } },
+    series: [{ type: 'area', name: 'Net capacity', data: months.map(t => [t, +capAt(t).toFixed(2)]) }]
+  }));
+  const cnt = (f) => YEARS.map(y => [y, UNITS.filter(u => f(u) != null && Math.floor(f(u) + 1e-6) === y).length]);
+  const flow = Highcharts.chart('flow', Highcharts.merge(base, {
+    chart: { type: 'column' },
+    xAxis: Highcharts.merge(axisX, { min: yr0 - 0.5, max: T1 - 0.5, plotLines: [nowLine(yr0)] }), yAxis: Highcharts.merge(axisY, { labels: { formatter() { return Math.abs(this.value); } } }),
+    legend: { enabled: true, align: 'left', verticalAlign: 'top', floating: true, x: 30, y: -10, itemStyle: { color: '#E6EAF0', fontWeight: '500', fontSize: '12px' }, itemHoverStyle: { color: '#fff' } },
+    tooltip: { shared: true, formatter() { return `<b>${this.x}</b><br>` + this.points.map(p => `<span style="color:${p.color}">●</span> ${p.series.name}: <b>${Math.abs(p.y)}</b>`).join('<br>'); } },
+    plotOptions: { column: { animation: false, borderWidth: 0, pointPadding: 0.05, groupPadding: 0, stacking: 'normal' } },
+    series: [{ name: 'Connected', color: COL.on, data: cnt(u => u.g) }, { name: 'Shut down', color: COL.off, data: cnt(u => u.e).map(([y, n]) => [y, -n]) }]
+  }));
+  const BU = UNITS.filter(u => u.c != null && u.g != null);
+  const build = Highcharts.chart('build', Highcharts.merge(base, {
+    chart: { type: 'scatter' },
+    xAxis: Highcharts.merge(axisX, { min: T0, max: T1, plotLines: [nowLine(T0)] }), yAxis: Highcharts.merge(axisY, { min: 0, labels: { format: '{value} y' } }),
+    tooltip: { formatter() { const u = this.point.u; return `<b>${u.name}</b><br>${SITES[u.s].name}<br>Construction ${ym(u.c)} → grid ${ym(u.g)}<br><b>${fmt(u.g - u.c, 1)} years</b>`; } },
+    plotOptions: { scatter: { animation: false, marker: { radius: 3.5, symbol: 'circle', lineWidth: 0 }, states: { inactive: { opacity: 1 } } } },
+    series: [{ name: 'Reactors', color: COL.on, data: BU.map(u => ({ x: u.g, y: +(u.g - u.c).toFixed(2), u, color: u.e != null ? 'rgba(154,163,175,0.85)' : 'rgba(217,181,74,0.9)' })) }]
+  }));
+
+  if (UNITS.some(u => u.st === 'suspended')) $('offK').textContent = 'Shut down or suspended';
+  /* ---------- readouts ---------- */
+  const moveLine = (c, v) => { const x = c.xAxis[0]; x.removePlotLine('now'); x.addPlotLine(nowLine(v)); };
+  function readout(t, A) {
+    $('yr').textContent = Math.floor(t + 1e-6); $('yr').title = ym(t);
+    const nOn = UNITS.filter(u => on(u, t)), nB = UNITS.filter(u => building(u, t)), nOff = UNITS.filter(u => off(u, t));
+    $('sOn').textContent = fmt(nOn.length); $('sOnS').textContent = `${fmt(capAt(t), 1)} GW net, at ${A.on.length} plants`;
+    $('sB').textContent = fmt(nB.length); $('sBS').textContent = nB.length ? `${fmt(nB.reduce((a, u) => a + u.mw, 0) / 1000, 1)} GW planned` : '—';
+    $('sOff').textContent = fmt(nOff.length); $('sOffS').textContent = nOff.length ? `${fmt(nOff.reduce((a, u) => a + u.mw, 0) / 1000, 1)} GW retired` : '—';
+    const ev = UNITS.filter(u => u.g != null && u.g <= t && u.g > t - 1).sort((a, b) => b.mw - a.mw)[0];
+    const sd = UNITS.filter(u => u.e != null && u.e <= t && u.e > t - 1).sort((a, b) => b.mw - a.mw)[0];
+    $('ynote').textContent = [ev && `${ev.name} connected`, sd && `${sd.name} shut down`].filter(Boolean).join(' · ');
+    S('on').options.n = nOn.length; S('build').options.n = nB.length; S('off').options.n = nOff.length;
+    chart.series.forEach(se => { const li = se.legendItem && se.legendItem.label; if (li && se.options.id) li.attr({ text: chart.legend.options.labelFormatter.call(se) }); });
+    moveLine(cap, t); moveLine(build, t); moveLine(flow, Math.floor(t + 1e-6));
+  }
+
+  /* ---------- timeline ---------- */
+  const TK = []; for (let y = Math.ceil(T0 / 10) * 10; y <= 2020; y += 10) TK.push(y);
+  TK.forEach((y, k) => { const e = document.createElement('span'); e.style.left = ((y - T0) / (T1 - T0) * 100) + '%'; e.textContent = y; if (k % 2) e.className = 'odd'; $('ticks').appendChild(e); });
+  let lastM = -1;
+  function setT(t) { now = Math.max(T0, Math.min(T1, t)); $('t').value = now; const m = Math.floor(now * 12 + 1e-6); if (m === lastM) return; lastM = m; readout(now, drawMap(now)); }
+  let playing = false, raf = 0, last = 0; const RATE = 2.5;     // years per second at 1x
+  function frame(ts) { const dt = Math.min(0.1, (ts - last) / 1000); last = ts; setT(now + dt * RATE * parseFloat($('speed').value));
+    if (now >= T1) return stop(); raf = requestAnimationFrame(frame); }
+  function play() { if (now >= T1 - 0.01) { lastM = -1; setT(T0); } playing = true; $('play').textContent = '❚❚ Pause'; $('play').setAttribute('aria-pressed', 'true'); last = performance.now(); raf = requestAnimationFrame(frame); }
+  function stop() { playing = false; cancelAnimationFrame(raf); $('play').textContent = '▶ Play'; $('play').setAttribute('aria-pressed', 'false'); }
+  $('play').addEventListener('click', () => playing ? stop() : play());
+  $('t').addEventListener('input', e => { stop(); setT(+e.target.value); });
+  [cap, build].forEach(c => c.update({ chart: { events: { click(e) { stop(); setT(e.xAxis[0].value); } } } }, true));
+  flow.update({ plotOptions: { column: { cursor: 'pointer', point: { events: { click() { stop(); setT(this.x + 11 / 12); } } } } } });
+
+  const q = new URLSearchParams(location.search);
+  if (q.has('year')) setT(+q.get('year') + 11 / 12);
+  else if (reduce || q.has('end')) setT(T1);
+  else { setT(T0); setTimeout(play, 900); }
+})();
+</script>
+</body>
+</html>

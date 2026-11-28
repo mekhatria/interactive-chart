@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="https://mekhatria.github.io/interactive-chart/assets/logo.svg">
+<link rel="apple-touch-icon" href="https://mekhatria.github.io/interactive-chart/assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://mekhatria.github.io/interactive-chart/energy/us-nuclear/">
+<meta name="description" content="Animated map of all 135 power reactors in the United States on the IAEA list, plant by plant, as they start, are built and shut down, with operating capacity, connections and shutdowns per year, and construction times. Data: IAEA Power Reactor Information System (RDS-2, 2025 edition).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Interactive Charts">
+<meta property="og:title" content="Every Nuclear Reactor in the USA, 1957–2024">
+<meta property="og:description" content="Animated map of all 135 power reactors in the United States on the IAEA list, plant by plant, as they start, are built and shut down, with operating capacity, connections and shutdowns per year, and construction times. Data: IAEA Power Reactor Information System (RDS-2, 2025 edition).">
+<meta property="og:url" content="https://mekhatria.github.io/interactive-chart/energy/us-nuclear/">
+<meta property="og:image" content="https://mekhatria.github.io/interactive-chart/thumbs/us-nuclear.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="450">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Mustapha Mekhatria">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://mekhatria.github.io/interactive-chart/energy/us-nuclear/",
+      "url": "https://mekhatria.github.io/interactive-chart/energy/us-nuclear/",
+      "name": "Every Nuclear Reactor in the USA, 1957–2024",
+      "headline": "Every Nuclear Reactor in the USA, 1957–2024",
+      "description": "Animated map of all 135 power reactors in the United States on the IAEA list, plant by plant, as they start, are built and shut down, with operating capacity, connections and shutdowns per year, and construction times. Data: IAEA Power Reactor Information System (RDS-2, 2025 edition).",
+      "inLanguage": "en",
+      "image": "https://mekhatria.github.io/interactive-chart/thumbs/us-nuclear.jpg",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "author": {
+        "@id": "https://mekhatria.github.io/interactive-chart/#author"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://mekhatria.github.io/interactive-chart/energy/",
+        "name": "Energy",
+        "url": "https://mekhatria.github.io/interactive-chart/energy/",
+        "isPartOf": {
+          "@id": "https://mekhatria.github.io/interactive-chart/#website"
+        }
+      },
+      "keywords": "nuclear power, nuclear reactors, USA, IAEA PRIS, nuclear power plants map, timeline",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Nuclear power",
+          "sameAs": "https://en.wikipedia.org/wiki/Nuclear_power"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "Book",
+          "name": "Nuclear Power Reactors in the World (Reference Data Series No. 2, 2025 edition)",
+          "url": "https://doi.org/10.61092/iaea.1g28-w3uk",
+          "publisher": "International Atomic Energy Agency"
+        },
+        {
+          "@type": "Dataset",
+          "name": "Wikidata (plant coordinates)",
+          "url": "https://www.wikidata.org/",
+          "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mekhatria.github.io/interactive-chart/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Energy",
+            "item": "https://mekhatria.github.io/interactive-chart/energy/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Every Nuclear Reactor in the USA, 1957–2024",
+            "item": "https://mekhatria.github.io/interactive-chart/energy/us-nuclear/"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mekhatria.github.io/interactive-chart/#author",
+      "name": "Mustapha Mekhatria",
+      "jobTitle": "Project Manager",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Highsoft AS",
+        "url": "https://www.highcharts.com"
+      },
+      "url": "https://www.linkedin.com/in/mustaphamekhatria/",
+      "image": "https://mekhatria.github.io/interactive-chart/assets/mustapha-mekhatria.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/mustaphamekhatria/",
+        "https://github.com/mekhatria"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mekhatria.github.io/interactive-chart/#website",
+      "name": "Interactive Charts by Mustapha Mekhatria",
+      "url": "https://mekhatria.github.io/interactive-chart/"
+    }
+  ]
+}
+</script>
+<title>Every Nuclear Reactor in the USA, 1957–2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --page:#05070B; --card:#0A0D13; --panel:#0F141C; --line:#1E2632;
+  --ink:#EEF2F7; --muted:#8A93A1; --soft:#B7BFCB;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;padding:24px 16px 40px}
+main{max-width:1320px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 28px 20px}
+@media (max-width:600px){.card{padding:18px 14px 14px}}
+h1{margin:0;font-stretch:62%;font-weight:700;font-size:clamp(32px,4.6vw,54px);line-height:1.02;color:#fff;
+  text-shadow:0 0 2px rgba(255,255,255,.7),0 0 18px rgba(217,181,74,.3)}
+.lede{margin:10px 0 0;max-width:900px;font-size:15px;line-height:1.5;color:var(--soft)}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:18px}
+.grid>*{min-width:0}
+@media (max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative}
+#map{width:100%;aspect-ratio:16/10;max-height:820px;background:#03050A;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+@media (max-width:700px){#map{aspect-ratio:4/3}}
+.when{position:absolute;right:18px;bottom:62px;text-align:right;pointer-events:none}
+.when .y{font-stretch:66%;font-weight:700;font-size:clamp(44px,7vw,86px);line-height:.9;color:#fff;text-shadow:0 0 18px rgba(255,255,255,.3)}
+.when .n{font-size:13.5px;color:#E6EAF0;margin-top:6px;font-weight:600;min-height:1.3em;max-width:340px}
+@media (max-width:600px){.when{bottom:70px}.when .y{font-size:34px}.when .n{font-size:11.5px;max-width:200px}}
+
+.controls{display:flex;align-items:center;gap:12px;margin-top:12px}
+.controls button,.controls select{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.controls button:hover,.controls select:hover{border-color:#8aa}
+#play{min-width:96px;font-weight:650;background:#1b2230;border-color:#3a4a60}
+.tl{flex:1 1 auto;min-width:0}
+.tl input{width:100%;accent-color:#e9eef5;margin:0}
+.ticks{position:relative;height:14px;font-size:11px;color:var(--muted);margin-top:2px}
+.ticks span{position:absolute;transform:translateX(-50%)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:1000px){
+  .home-nav{position:static}
+  .controls{position:sticky;top:0;z-index:60;margin:12px -14px 0;padding:10px 14px;background:rgba(10,13,19,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+}
+@media (max-width:700px){.ticks .odd{display:none}}
+
+aside{display:flex;flex-direction:column;gap:10px}
+aside h2,.below h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-stretch:70%;font-weight:650;font-size:30px;line-height:1.15;color:#fff;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:14px;color:var(--muted);font-weight:500;margin-left:3px}
+.stat .s{font-size:12.5px;color:var(--soft)}
+.note{font-size:12px;color:var(--muted);line-height:1.45}
+
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.below>*{min-width:0}
+@media (max-width:1000px){.below{grid-template-columns:minmax(0,1fr)}}
+.ch{height:290px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.hint{font-weight:400;letter-spacing:0;text-transform:none;color:var(--soft);margin-left:6px}
+
+.highcharts-series-group .hc-on{filter:drop-shadow(0 0 3px rgba(217,181,74,.55)) drop-shadow(0 0 8px rgba(217,181,74,.2))}
+.highcharts-series-group .hc-build{filter:drop-shadow(0 0 3px rgba(92,211,255,.7))}
+
+footer{margin-top:16px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+footer a{color:var(--soft)}
+</style>
+<style>.home-nav{position:sticky;top:12px;z-index:50;max-width:1320px;margin:0 auto 14px;font:500 14px/1.4 "Archivo",system-ui,sans-serif}.home-nav a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 13px;border:0;border-radius:999px;font-weight:650;font-size:14.5px;letter-spacing:.01em;background:#2F6FEF;box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 4px 14px rgba(0,0,0,.45)}.home-nav a:hover{background:#3D7BFF}.home-nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Site"><a href="https://mekhatria.github.io/interactive-chart/energy/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>All energy charts</span></a></nav>
+<main>
+  <div class="card">
+    <h1>Every Nuclear Reactor in the USA, 1957–2024</h1>
+    <p class="lede">All 135 power reactors in the United States on the official IAEA list: operating, under construction, suspended or permanently shut down. Each plant lights up when its first reactor starts supplying power, grows as more reactors join, and goes dark when the last one shuts down. Under-construction plants glow blue.</p>
+
+    <div class="grid">
+      <div>
+        <div class="mapbox">
+          <div id="map"></div>
+          <div class="when"><div class="y" id="yr">—</div><div class="n" id="ynote"></div></div>
+        </div>
+        <div class="controls">
+          <button id="play" aria-pressed="false">▶ Play</button>
+          <div class="tl"><input id="t" type="range" min="1955" max="2024.9167" step="any" value="1955" aria-label="Date"><div class="ticks" id="ticks" aria-hidden="true"></div></div>
+          <select id="speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        </div>
+      </div>
+      <aside>
+        <h2>At this date</h2>
+        <div class="stat"><div class="k">Reactors operating</div><div class="v" id="sOn">—</div><div class="s" id="sOnS"></div></div>
+        <div class="stat"><div class="k">Under construction</div><div class="v" id="sB">—</div><div class="s" id="sBS"></div></div>
+        <div class="stat"><div class="k" id="offK">Shut down so far</div><div class="v" id="sOff">—</div><div class="s" id="sOffS"></div></div>
+        <p class="note">Dot size = net capacity of the reactors operating at the plant. Click a status in the map's legend to show or hide it. Hover a plant for its reactors.</p>
+      </aside>
+    </div>
+
+    <div class="below">
+      <div><h2>Net capacity in operation<span class="hint">· gigawatts</span></h2><div class="ch" id="cap"></div></div>
+      <div><h2>Reactors connected and shut down<span class="hint">· per year</span></h2><div class="ch" id="flow"></div></div>
+      <div><h2>Years from construction start to grid<span class="hint">· each dot a reactor</span></h2><div class="ch" id="build"></div></div>
+    </div>
+
+    <footer>
+      Data: <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2-45_web.pdf">Nuclear Power Reactors in the World</a> (IAEA Reference Data Series No. 2, 2025 edition), tables of reactors in operation, suspended and permanently shut down, status as of 31 December 2024, from official data reported to the IAEA's <a href="https://pris.iaea.org/PRIS/">Power Reactor Information System</a> (PRIS).
+      Dates are to the month: a reactor appears at its grid connection ("the date when the plant is first connected to the electrical grid for the supply of power", IAEA) and disappears at its permanent shutdown; under construction from its construction start (first major placing of concrete). Capacity is net electrical capacity (MW(e)) as listed. Events after 2024 are not included. Only reactors that reached the grid are in these tables, so projects abandoned during construction never appear, and "under construction" counts only reactors that were later connected.
+      Plant locations: <a href="https://www.wikidata.org/">Wikidata</a> (CC0), matched by plant name. BONUS, a small experimental reactor in Puerto Rico (1964–68), is outside the map view but counted in the charts.
+      Map: Highcharts map collection (world, high resolution).
+      · <a href="https://www.highcharts.com" target="_blank" rel="noopener">Highcharts.com</a>
+    </footer>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.1/highmaps.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.1/modules/accessibility.js"></script>
+<script>
+(async () => {
+  const D = {"cc":"US","asof":2025.0,"sites":[{"name":"Nine Mile Point Nuclear Generating Station","lon":-76.4069,"lat":43.5208,"wd":"Q654974","units":[["Nine Mile Point-1","BWR",613,1965.25,1969.833,null,"operating"],["Nine Mile Point-2","BWR",1277,1975.583,1987.583,null,"operating"]]},{"name":"Dresden Generating Station","lon":-88.2681,"lat":41.3897,"wd":"Q1516283","units":[["Dresden-1","BWR",197,1956.333,1960.25,1978.75,"shut down"],["Dresden-2","BWR",894,1966.0,1970.25,null,"operating"],["Dresden-3","BWR",879,1966.75,1971.5,null,"operating"]]},{"name":"Ginna Nuclear Generating Station","lon":-77.31,"lat":43.2778,"wd":"Q2944597","units":[["Ginna","PWR",560,1966.25,1969.917,null,"operating"]]},{"name":"Turkey Point Nuclear Generating Station","lon":-80.3306,"lat":25.4342,"wd":"Q1739486","units":[["Turkey Point-3","PWR",837,1967.25,1972.833,null,"operating"],["Turkey Point-4","PWR",821,1967.25,1973.417,null,"operating"]]},{"name":"Quad Cities Nuclear Generating Station","lon":-90.31,"lat":41.7264,"wd":"Q2944614","units":[["Quad Cities-1","BWR",908,1967.083,1972.25,null,"operating"],["Quad Cities-2","BWR",911,1967.083,1972.333,null,"operating"]]},{"name":"Browns Ferry Nuclear Power Plant","lon":-87.1186,"lat":34.7039,"wd":"Q1650555","units":[["Browns Ferry-1","BWR",1200,1967.333,1973.75,null,"operating"],["Browns Ferry-2","BWR",1200,1967.333,1974.583,null,"operating"],["Browns Ferry-3","BWR",1210,1968.5,1976.667,null,"operating"]]},{"name":"H. B. Robinson Nuclear Generating Station","lon":-80.1583,"lat":34.4028,"wd":"Q836576","units":[["Robinson-2","PWR",741,1967.25,1970.667,null,"operating"]]},{"name":"Monticello Nuclear Generating Plant","lon":-93.8492,"lat":45.3336,"wd":"Q1537026","units":[["Monticello","BWR",628,1967.417,1971.167,null,"operating"]]},{"name":"Point Beach Nuclear Plant","lon":-87.5367,"lat":44.2811,"wd":"Q1536231","units":[["Point Beach-1","PWR",591,1967.5,1970.833,null,"operating"],["Point Beach-2","PWR",591,1968.5,1972.583,null,"operating"]]},{"name":"Oconee Nuclear Station","lon":-82.8981,"lat":34.7939,"wd":"Q1426933","units":[["Oconee-1","PWR",847,1967.833,1973.333,null,"operating"],["Oconee-2","PWR",848,1967.833,1973.917,null,"operating"],["Oconee-3","PWR",859,1967.833,1974.667,null,"operating"]]},{"name":"Salem Nuclear Power Plant","lon":-75.5342,"lat":39.463,"wd":"Q1535057","units":[["Salem-1","PWR",1169,1968.667,1976.917,null,"operating"],["Salem-2","PWR",1158,1968.667,1981.417,null,"operating"]]},{"name":"Diablo Canyon Power Plant","lon":-120.856,"lat":35.2108,"wd":"Q1516546","units":[["Diablo Canyon-1","PWR",1138,1968.25,1984.833,null,"operating"],["Diablo Canyon-2","PWR",1118,1970.917,1985.75,null,"operating"]]},{"name":"Peach Bottom Nuclear Generating Station","lon":-76.2681,"lat":39.7583,"wd":"Q1535402","units":[["Peach Bottom-1","HTGR",40,1962.083,1967.0,1974.833,"shut down"],["Peach Bottom-2","BWR",1300,1968.0,1974.083,null,"operating"],["Peach Bottom-3","BWR",1331,1968.0,1974.667,null,"operating"]]},{"name":"Surry Nuclear Power Plant","lon":-76.6978,"lat":37.1656,"wd":"Q1567468","units":[["Surry-1","PWR",838,1968.417,1972.5,null,"operating"],["Surry-2","PWR",838,1968.417,1973.167,null,"operating"]]},{"name":"Prairie Island Nuclear Power Plant","lon":-92.6331,"lat":44.6217,"wd":"Q2944613","units":[["Prairie Island-1","PWR",522,1968.417,1973.917,null,"operating"],["Prairie Island-2","PWR",519,1969.417,1974.917,null,"operating"]]},{"name":"Cooper Nuclear Station","lon":-95.6414,"lat":40.3619,"wd":"Q1739383","units":[["Cooper","BWR",769,1968.417,1974.333,null,"operating"]]},{"name":"Arkansas Nuclear One","lon":-93.2314,"lat":35.3103,"wd":"Q985274","units":[["Ano-1","PWR",836,1968.75,1974.583,null,"operating"],["Ano-2","PWR",988,1968.917,1978.917,null,"operating"]]},{"name":"Donald C. Cook Nuclear Generating Station","lon":-86.5659,"lat":41.9754,"wd":"Q605091","units":[["Cook-1","PWR",1030,1969.167,1975.083,null,"operating"],["Cook-2","PWR",1168,1969.167,1978.167,null,"operating"]]},{"name":"Calvert Cliffs Nuclear Power Plant","lon":-76.4422,"lat":38.4319,"wd":"Q1739367","units":[["Calvert Cliffs-1","PWR",877,1968.417,1975.0,null,"operating"],["Calvert Cliffs-2","PWR",855,1968.417,1976.917,null,"operating"]]},{"name":"Edwin I. Hatch Nuclear Power Plant","lon":-82.3439,"lat":31.9342,"wd":"Q1516337","units":[["Hatch-1","BWR",876,1968.667,1974.833,null,"operating"],["Hatch-2","BWR",883,1972.083,1978.667,null,"operating"]]},{"name":"Brunswick Nuclear Generating Station","lon":-78.0103,"lat":33.9583,"wd":"Q1516539","units":[["Brunswick-2","BWR",932,1970.083,1975.25,null,"operating"],["Brunswick-1","BWR",938,1970.083,1976.917,null,"operating"]]},{"name":"Sequoyah Nuclear Generating Station","lon":-85.0917,"lat":35.2264,"wd":"Q1639556","units":[["Sequoyah-1","PWR",1152,1970.333,1980.5,null,"operating"],["Sequoyah-2","PWR",1139,1970.333,1981.917,null,"operating"]]},{"name":"James A. FitzPatrick Nuclear Power Plant","lon":-76.3983,"lat":43.5233,"wd":"Q1516622","units":[["Fitzpatrick","BWR",813,1968.667,1975.083,null,"operating"]]},{"name":"Beaver Valley Nuclear Generating Station","lon":-80.4306,"lat":40.6233,"wd":"Q1735267","units":[["Beaver Valley-1","PWR",908,1970.417,1976.417,null,"operating"],["Beaver Valley-2","PWR",905,1974.333,1987.583,null,"operating"]]},{"name":"St. Lucie Nuclear Power Plant","lon":-80.2464,"lat":27.3486,"wd":"Q1579871","units":[["St. Lucie-1","PWR",981,1970.5,1976.333,null,"operating"],["St. Lucie-2","PWR",987,1977.417,1983.417,null,"operating"]]},{"name":"Millstone Nuclear Power Plant","lon":-72.1686,"lat":41.3119,"wd":"Q2944605","units":[["Millstone-1","BWR",641,1966.333,1970.833,1998.5,"shut down"],["Millstone-2","PWR",869,1969.833,1975.833,null,"operating"],["Millstone-3","PWR",1210,1974.583,1986.083,null,"operating"]]},{"name":"North Anna Nuclear Generating Station","lon":-77.7894,"lat":38.0606,"wd":"Q1637580","units":[["North Anna-1","PWR",948,1971.083,1978.25,null,"operating"],["North Anna-2","PWR",944,1971.083,1980.583,null,"operating"]]},{"name":"Enrico Fermi Nuclear Generating Station","lon":-83.2575,"lat":41.9628,"wd":"Q522938","units":[["Fermi-1","FBR",61,1956.583,1966.583,1972.833,"shut down"],["Fermi-2","BWR",1115,1972.667,1986.667,null,"operating"]]},{"name":"Davis-Besse Nuclear Power Station","lon":-83.089,"lat":41.5969,"wd":"Q1739392","units":[["Davis Besse-1","PWR",894,1970.667,1977.583,null,"operating"]]},{"name":"Joseph M. Farley Nuclear Generating Station","lon":-85.1117,"lat":31.2231,"wd":"Q1517424","units":[["Farley-1","PWR",874,1970.75,1977.583,null,"operating"],["Farley-2","PWR",883,1970.75,1981.333,null,"operating"]]},{"name":"Limerick Generating Station","lon":-75.5872,"lat":40.2267,"wd":"Q1516266","units":[["Limerick-1","BWR",1134,1974.417,1985.25,null,"operating"],["Limerick-2","BWR",1134,1974.417,1989.667,null,"operating"]]},{"name":"Hope Creek Nuclear Generating Station","lon":-75.5381,"lat":39.4678,"wd":"Q1516276","units":[["Hope Creek-1","BWR",1172,1976.167,1986.583,null,"operating"]]},{"name":"McGuire Nuclear Station","lon":-80.9483,"lat":35.4325,"wd":"Q24068","units":[["Mcguire-1","PWR",1158,1971.25,1981.667,null,"operating"],["Mcguire-2","PWR",1158,1971.25,1983.333,null,"operating"]]},{"name":"LaSalle County Nuclear Generating Station","lon":-88.6692,"lat":41.2456,"wd":"Q1418603","units":[["Lasalle-1","BWR",1137,1973.667,1982.667,null,"operating"],["Lasalle-2","BWR",1140,1973.667,1984.25,null,"operating"]]},{"name":"Waterford Nuclear Generating Station","lon":-90.4711,"lat":29.9953,"wd":"Q1739494","units":[["Waterford-3","PWR",1168,1974.833,1985.167,null,"operating"]]},{"name":"Susquehanna Steam Electric Station","lon":-76.1489,"lat":41.0889,"wd":"Q611354","units":[["Susquehanna-1","BWR",1257,1973.833,1982.833,null,"operating"],["Susquehanna-2","BWR",1257,1973.833,1984.5,null,"operating"]]},{"name":"Watts Bar Nuclear Generating Station","lon":-84.7894,"lat":35.6028,"wd":"Q1739496","units":[["Watts Bar-1","PWR",1157,1973.5,1996.083,null,"operating"],["Watts Bar-2","PWR",1164,1973.667,2016.417,null,"operating"]]},{"name":"Virgil C. Summer Nuclear Generating Station","lon":-81.3151,"lat":34.2985,"wd":"Q1557235","units":[["Summer-1","PWR",973,1973.167,1982.833,null,"operating"]]},{"name":"Columbia Generating Station","lon":-119.334,"lat":46.4711,"wd":"Q1516618","units":[["Columbia","BWR",1131,1972.583,1984.333,null,"operating"]]},{"name":"Shearon Harris Nuclear Power Plant","lon":-78.955,"lat":35.6333,"wd":"Q1568903","units":[["Harris-1","PWR",964,1978.0,1987.0,null,"operating"]]},{"name":"Catawba Nuclear Station","lon":-81.07,"lat":35.0517,"wd":"Q1517795","units":[["Catawba-1","PWR",1160,1974.333,1985.0,null,"operating"],["Catawba-2","PWR",1150,1974.333,1986.333,null,"operating"]]},{"name":"Grand Gulf Nuclear Generating Station","lon":-91.0483,"lat":32.0067,"wd":"Q571906","units":[["Grand Gulf-1","BWR",1401,1974.333,1984.75,null,"operating"]]},{"name":"Vogtle Electric Generating Plant","lon":-81.7606,"lat":33.1433,"wd":"Q947549","units":[["Vogtle-1","PWR",1150,1976.583,1987.167,null,"operating"],["Vogtle-2","PWR",1152,1976.583,1989.25,null,"operating"],["Vogtle-3","PWR",1117,2013.167,2023.167,null,"operating"],["Vogtle-4","PWR",1117,2013.833,2024.167,null,"operating"]]},{"name":"Perry Nuclear Generating Station","lon":-81.1433,"lat":41.8008,"wd":"Q969222","units":[["Perry-1","BWR",1240,1974.75,1986.917,null,"operating"]]},{"name":"Seabrook Station Nuclear Power Plant","lon":-70.8508,"lat":42.8989,"wd":"Q475652","units":[["Seabrook-1","PWR",1246,1976.5,1990.333,null,"operating"]]},{"name":"Comanche Peak Nuclear Power Plant","lon":-97.785,"lat":32.2983,"wd":"Q1432276","units":[["Comanche Peak-1","PWR",1205,1974.917,1990.25,null,"operating"],["Comanche Peak-2","PWR",1195,1974.917,1993.25,null,"operating"]]},{"name":"Byron Nuclear Generating Station","lon":-89.2819,"lat":42.0742,"wd":"Q1247509","units":[["Byron-1","PWR",1164,1975.25,1985.167,null,"operating"],["Byron-2","PWR",1136,1975.25,1987.083,null,"operating"]]},{"name":"Braidwood Nuclear Generating Station","lon":-88.2292,"lat":41.2436,"wd":"Q674107","units":[["Braidwood-1","PWR",1194,1975.583,1987.5,null,"operating"],["Braidwood-2","PWR",1160,1975.583,1988.333,null,"operating"]]},{"name":"River Bend Nuclear Generating Station","lon":-91.3333,"lat":30.7567,"wd":"Q290561","units":[["River Bend-1","BWR",967,1977.167,1985.917,null,"operating"]]},{"name":"Clinton Nuclear Generating Station","lon":-88.835,"lat":40.1722,"wd":"Q1739379","units":[["Clinton-1","BWR",1062,1975.75,1987.25,null,"operating"]]},{"name":"Wolf Creek Generating Station","lon":-95.6889,"lat":38.2389,"wd":"Q163911","units":[["Wolf Creek","PWR",1200,1977.333,1985.417,null,"operating"]]},{"name":"Callaway Energy Center","lon":-91.78,"lat":38.7617,"wd":"Q1493850","units":[["Callaway-1","PWR",1215,1975.667,1984.75,null,"operating"]]},{"name":"South Texas Nuclear Generating Station","lon":-96.0489,"lat":28.7956,"wd":"Q371357","units":[["South Texas-1","PWR",1280,1975.917,1988.167,null,"operating"],["South Texas-2","PWR",1280,1975.917,1989.25,null,"operating"]]},{"name":"Palo Verde Nuclear Generating Station","lon":-112.865,"lat":33.3892,"wd":"Q1508667","units":[["Palo Verde-1","PWR",1311,1976.333,1985.417,null,"operating"],["Palo Verde-2","PWR",1314,1976.417,1986.333,null,"operating"],["Palo Verde-3","PWR",1312,1976.417,1987.833,null,"operating"]]},{"name":"Big Rock Point Nuclear Power Plant","lon":-85.1972,"lat":45.3589,"wd":"Q836568","units":[["Big Rock Point","BWR",67,1960.333,1962.917,1997.583,"shut down"]]},{"name":"BONUS Reactor Facility","lon":-67.2686,"lat":18.3664,"wd":"Q891025","units":[["Bonus","BWR",17,1960.0,1964.583,1968.417,"shut down"]]},{"name":"Crystal River 3 Nuclear Power Plant","lon":-82.6983,"lat":28.9575,"wd":"Q1739385","units":[["Crystal River-3","PWR",860,1968.667,1977.0,2013.083,"shut down"]]},{"name":"Carolinas–Virginia Tube Reactor","lon":-81.329,"lat":34.263,"wd":"Q1044426","units":[["Cvtr","PHWR",17,1960.0,1963.917,1967.0,"shut down"]]},{"name":"Duane Arnold Energy Center","lon":-91.7772,"lat":42.1006,"wd":"Q928750","units":[["Duane Arnold-1","BWR",601,1970.417,1974.333,2020.75,"shut down"]]},{"name":"Elk River Station","lon":-93.5567,"lat":45.2952,"wd":"Q1739396","units":[["Elk River","BWR",22,1959.0,1963.583,1968.083,"shut down"]]},{"name":"Fort Calhoun Nuclear Generating Station","lon":-96.0772,"lat":41.5203,"wd":"Q1739400","units":[["Fort Calhoun-1","PWR",482,1968.417,1973.583,2016.75,"shut down"]]},{"name":"Fort St. Vrain Generating Station (nuclear until 1989, now gas)","lon":-104.874,"lat":40.244,"wd":"Q1484729","units":[["Fort St. Vrain","HTGR",330,1968.667,1976.917,1989.583,"shut down"]]},{"name":"Vallecitos Nuclear Center","lon":-121.84,"lat":37.6133,"wd":"Q836572","units":[["Ge Vallecitos","BWR",24,1956.0,1957.75,1963.917,"shut down"]]},{"name":"Connecticut Yankee Nuclear Power Plant","lon":-72.4992,"lat":41.4819,"wd":"Q575633","units":[["Haddam Neck","PWR",560,1964.333,1967.583,1996.917,"shut down"]]},{"name":"Hallam Nuclear Power Facility","lon":-96.7847,"lat":40.5583,"wd":"Q1739404","units":[["Hallam","X",75,1959.0,1963.667,1964.667,"shut down"]]},{"name":"Humboldt Bay Nuclear Power Plant","lon":-124.209,"lat":40.7413,"wd":"Q655384","units":[["Humboldt Bay","BWR",63,1960.833,1963.25,1976.5,"shut down"]]},{"name":"Indian Point Energy Center","lon":-73.9522,"lat":41.2697,"wd":"Q1516614","units":[["Indian Point-1","PWR",257,1956.333,1962.667,1974.75,"shut down"],["Indian Point-2","PWR",998,1966.75,1973.417,2020.25,"shut down"],["Indian Point-3","PWR",1030,1968.75,1976.25,2021.25,"shut down"]]},{"name":"Kewaunee Power Station","lon":-87.5361,"lat":44.3422,"wd":"Q1514659","units":[["Kewaunee","PWR",566,1968.583,1974.25,2013.333,"shut down"]]},{"name":"La Crosse Boiling Water Reactor","lon":-91.2315,"lat":43.5601,"wd":"Q1739425","units":[["Lacrosse","BWR",48,1963.167,1968.25,1987.25,"shut down"]]},{"name":"Maine Yankee Nuclear Power Plant","lon":-69.6961,"lat":43.9506,"wd":"Q1516627","units":[["Maine Yankee","PWR",860,1968.75,1972.833,1997.583,"shut down"]]},{"name":"Oyster Creek Nuclear Generating Station","lon":-74.205,"lat":39.8147,"wd":"Q1536314","units":[["Oyster Creek","BWR",619,1964.917,1969.667,2018.667,"shut down"]]},{"name":"Palisades Nuclear Generating Station","lon":-86.3144,"lat":42.3228,"wd":"Q533357","units":[["Palisades","PWR",805,1967.167,1971.917,2022.333,"shut down"]]},{"name":"Pathfinder Nuclear Generating Station","lon":-96.6375,"lat":43.6036,"wd":"Q2944609","units":[["Pathfinder","BWR",59,1959.0,1966.5,1967.75,"shut down"]]},{"name":"Pilgrim Nuclear Power Station","lon":-70.5783,"lat":41.945,"wd":"Q1536186","units":[["Pilgrim-1","BWR",677,1968.583,1972.5,2019.333,"shut down"]]},{"name":"Piqua Nuclear Generating Station","lon":-84.2348,"lat":40.1323,"wd":"Q850462","units":[["Piqua","X",12,1960.0,1963.5,1966.0,"shut down"]]},{"name":"Rancho Seco Nuclear Generating Station","lon":-121.122,"lat":38.3453,"wd":"Q1233845","units":[["Rancho Seco-1","PWR",873,1969.25,1974.75,1989.417,"shut down"]]},{"name":"San Onofre Nuclear Generating Station","lon":-117.555,"lat":33.3689,"wd":"Q762368","units":[["San Onofre-1","PWR",436,1964.333,1967.5,1992.833,"shut down"],["San Onofre-2","PWR",1070,1974.167,1982.667,2013.417,"shut down"],["San Onofre-3","PWR",1080,1974.167,1983.667,2013.417,"shut down"]]},{"name":"Saxton Nuclear Generating Station","lon":-78.2419,"lat":40.2269,"wd":"Q5197089","units":[["Saxton","PWR",3,1960.0,1967.167,1972.333,"shut down"]]},{"name":"Shippingport Atomic Power Station","lon":-80.435,"lat":40.621,"wd":"Q727399","units":[["Shippingport","PWR",60,1954.0,1957.917,1982.75,"shut down"]]},{"name":"Shoreham Nuclear Power Plant","lon":-72.865,"lat":40.9611,"wd":"Q847648","units":[["Shoreham","BWR",820,1972.833,1986.583,1989.417,"shut down"]]},{"name":"Three Mile Island Nuclear Generating Station","lon":-76.7249,"lat":40.152,"wd":"Q862589","units":[["Three Mile Island-1","PWR",819,1968.333,1974.417,2019.667,"shut down"],["Three Mile Island-2","PWR",880,1969.833,1978.25,1979.167,"shut down"]]},{"name":"Trojan Nuclear Power Plant","lon":-122.885,"lat":46.0383,"wd":"Q838461","units":[["Trojan","PWR",1095,1970.083,1975.917,1992.833,"shut down"]]},{"name":"Vermont Yankee Nuclear Power Plant","lon":-72.5131,"lat":42.7789,"wd":"Q1739490","units":[["Vermont Yankee","BWR",605,1967.917,1972.667,2014.917,"shut down"]]},{"name":"Yankee Rowe Nuclear Power Station","lon":-72.9291,"lat":42.7278,"wd":"Q841463","units":[["Yankee Nps","PWR",167,1957.833,1960.833,1991.75,"shut down"]]},{"name":"Zion Nuclear Power Station","lon":-87.803,"lat":42.4464,"wd":"Q839256","units":[["Zion-1","PWR",1040,1968.917,1973.417,1998.083,"shut down"],["Zion-2","PWR",1040,1968.917,1973.917,1998.083,"shut down"]]}],"n":135}, CFG = {"short": "USA", "fit": [[-124.5, 24.5], [-67, 49]], "start": 1955, "key": "us", "labels": 6};
+  const $ = id => document.getElementById(id);
+  const fmt = (v, n = 0) => v.toLocaleString('en-US', { minimumFractionDigits: n, maximumFractionDigits: n });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const ym = t => `${MON[Math.min(11, Math.round((t % 1) * 12))]} ${Math.floor(t + 1e-6)}`;
+  const T0 = CFG.start, T1 = 2024 + 11 / 12, SITES = D.sites;   // data to 31 Dec 2024 (shown as Dec 2024)            // unit: [name, type, netMW, construction, grid, end, status]
+  const UNITS = SITES.flatMap((s, si) => s.units.map(u => ({ s: si, name: u[0], type: u[1], mw: u[2], c: u[3], g: u[4], e: u[5], st: u[6] })));
+  const E = 0.01;   // dates are month starts rounded to 0.001 year: compare with a small tolerance
+  const on = (u, t) => u.g != null && u.g <= t + E && !(u.e != null && u.e <= t + E);
+  const building = (u, t) => u.c != null && u.c <= t + E && (u.g == null || u.g > t + E) && !(u.e != null && u.e <= t + E);
+  const off = (u, t) => u.e != null && u.e <= t + E && u.g != null;
+  const MAXMW = Math.max(...SITES.map(s => s.units.reduce((a, u) => a + u[2], 0)));   // unit = [name, type, netMW, ...]
+  let K = 1; const radius = mw => (2.5 + 9 * Math.sqrt(mw / MAXMW)) * K;   // K: smaller dots on small maps
+  const COL = { on: '#D9B54A', build: '#5CD3FF', off: '#9AA3AF' };   // operating: softer yellow; shut down: light grey (switched off)
+
+  /* ---------- the map ---------- */
+  const topo = await fetch('https://cdn.jsdelivr.net/npm/@highcharts/map-collection@2.3.0/custom/world-highres.topo.json').then(r => r.json());
+  const tipUnits = (s, t) => s.units.map(u => { const x = UNITS.find(v => v.s === SITES.indexOf(s) && v.name === u[0]);
+    const state = on(x, t) ? `<span style="color:${COL.on}">● operating</span>` : building(x, t) ? `<span style="color:${COL.build}">● under construction</span>` : off(x, t) ? `<span style="color:${COL.off}">● ${x.st === 'suspended' ? 'suspended' : 'shut down'} ${Math.floor(x.e)}</span>` : '<span style="color:#6B7280">○ not started</span>';
+    return `${u[0]} · ${u[1]} · ${fmt(u[2])} MW · ${state}${x.g ? ` <span style="color:#8A93A1">(grid ${Math.floor(x.g)})</span>` : ''}`; }).join('<br>');
+  const chart = Highcharts.mapChart('map', {
+    chart: { backgroundColor: '#03050A', animation: false, spacing: [4, 4, 4, 4], style: { fontFamily: 'Archivo, system-ui, sans-serif' } },
+    title: { text: null }, credits: { enabled: false },
+    mapView: { projection: { name: 'Miller' }, fitToGeometry: { type: 'MultiPoint', coordinates: CFG.fit }, padding: [16, 16, 16, 16] },
+    legend: { enabled: true, layout: 'horizontal', align: 'center', verticalAlign: 'bottom', margin: 4, padding: 6, itemDistance: 16, symbolRadius: 6, symbolHeight: 10, symbolWidth: 10,
+      itemStyle: { color: '#E6EAF0', fontWeight: '500', fontSize: '12.5px' }, itemHoverStyle: { color: '#fff' }, itemHiddenStyle: { color: '#4B5563' },
+      labelFormatter() { return `${this.name} <span style="opacity:.6">(${fmt(this.options.n || 0)})</span>`; } },
+    mapNavigation: { enabled: true, enableMouseWheelZoom: false, buttonOptions: { align: 'right', verticalAlign: 'top',
+      theme: { fill: '#0F141C', stroke: '#1E2632', style: { color: '#EEF2F7' }, states: { hover: { fill: '#18202c' } } } } },
+    accessibility: { description: `Map of nuclear power plants in ${CFG.short}, showing which reactors operate, are under construction or are shut down at each date.` },
+    tooltip: { useHTML: true, backgroundColor: '#0F141C', borderColor: '#2a3646', style: { color: '#EEF2F7', fontSize: '12.5px' }, outside: true,
+      formatter() { const s = SITES[this.point.options.si]; return `<b style="font-size:13.5px">${s.name}</b><br>${tipUnits(s, now)}`; } },
+    plotOptions: { series: { animation: false, states: { inactive: { opacity: 1 } } },
+      mappoint: { stickyTracking: false, findNearestPointBy: 'xy', legendSymbol: 'rectangle', marker: { symbol: 'circle', states: { hover: { lineWidth: 1.5, lineColor: '#fff' } } },
+        dataLabels: { enabled: true, allowOverlap: false, formatter() { return this.point.options.lab || ''; }, y: -9, style: { color: '#E6EAF0', fontSize: '11px', fontWeight: '600', textOutline: '2px #03050A' } } } },
+    series: [
+      { type: 'map', name: 'Land', mapData: topo, allAreas: true, showInLegend: false, enableMouseTracking: false, nullColor: '#0B0F16', borderColor: '#2a3444', borderWidth: 0.6,
+        data: [{ 'hc-key': CFG.key, color: '#121924', borderColor: '#4A5A70' }], joinBy: 'hc-key' },
+      { type: 'mappoint', id: 'off', name: UNITS.some(u => u.st === 'suspended') ? 'Shut down or suspended' : 'Shut down', color: COL.off, marker: { radius: 3, fillOpacity: 0.8, lineWidth: 0 }, data: [] },
+      { type: 'mappoint', id: 'build', name: 'Under construction', className: 'hc-build', color: COL.build, marker: { fillColor: 'rgba(92,211,255,0.15)', lineColor: COL.build, lineWidth: 1.5 }, data: [] },
+      { type: 'mappoint', id: 'on', name: 'Operating', className: 'hc-on', color: COL.on, marker: { lineWidth: 0, fillOpacity: 0.85 }, data: [] }
+    ]
+  });
+  const S = id => chart.get(id);
+
+  let now = T0;
+  function drawMap(t) {
+    K = Math.max(0.45, Math.min(1, chart.plotWidth / 800));
+    const A = { on: [], build: [], off: [] }, mwOn = SITES.map(() => 0);
+    UNITS.forEach(u => { if (on(u, t)) mwOn[u.s] += u.mw; });
+    const top = new Set(mwOn.map((m, i) => [m, i]).sort((a, b) => b[0] - a[0]).slice(0, CFG.labels || 6).filter(x => x[0] > 0).map(x => x[1]));
+    SITES.forEach((s, i) => { const us = UNITS.filter(u => u.s === i), base = { lon: s.lon, lat: s.lat, si: i };
+      if (us.some(u => on(u, t))) A.on.push({ ...base, marker: { radius: radius(mwOn[i]) }, lab: top.has(i) ? s.name.replace(/ (Nuclear|Atomic|Electric|Energy|Power|Generating|Plant|Station|Center|Centre|Steam).*$/i, '') : '' });
+      else if (us.some(u => building(u, t))) A.build.push({ ...base, marker: { radius: radius(us.filter(u => building(u, t)).reduce((a, u) => a + u.mw, 0)) } });
+      else if (us.some(u => off(u, t))) A.off.push(base); });
+    ['on', 'build', 'off'].forEach(k => S(k).setData(A[k], false, false, false));
+    chart.redraw(false);
+    return A;
+  }
+
+  /* ---------- charts ---------- */
+  const months = []; for (let t = T0; t <= T1 + 1e-6; t += 1 / 12) months.push(+t.toFixed(4));
+  const capAt = t => UNITS.reduce((a, u) => a + (on(u, t) ? u.mw : 0), 0) / 1000;
+  const yr0 = Math.floor(T0), YEARS = []; for (let y = yr0; y < T1; y++) YEARS.push(y);
+  const axisX = { lineColor: '#1E2632', tickColor: '#1E2632', labels: { style: { color: '#8A93A1' } } };
+  const axisY = { title: { text: null }, gridLineColor: 'rgba(138,147,161,0.12)', labels: { style: { color: '#8A93A1' } } };
+  const base = { chart: { backgroundColor: 'transparent', spacing: [14, 14, 8, 6], animation: false, style: { fontFamily: 'Archivo, system-ui, sans-serif' } },
+    title: { text: null }, credits: { enabled: false }, legend: { enabled: false },
+    tooltip: { useHTML: true, backgroundColor: '#0F141C', borderColor: '#2a3646', style: { color: '#EEF2F7', fontSize: '13px' }, outside: true } };
+  const nowLine = v => ({ id: 'now', value: v, color: 'rgba(255,255,255,0.85)', width: 1.5, zIndex: 5 });
+  const cap = Highcharts.chart('cap', Highcharts.merge(base, {
+    xAxis: Highcharts.merge(axisX, { min: T0, max: T1, plotLines: [nowLine(T0)] }), yAxis: Highcharts.merge(axisY, { min: 0 }),
+    tooltip: { formatter() { return `<b>${ym(this.x)}</b><br>${fmt(this.y, 1)} GW in operation`; } },
+    plotOptions: { area: { animation: false, lineWidth: 1.8, color: COL.on, marker: { enabled: false }, states: { hover: { lineWidthPlus: 0 } },
+      fillColor: { linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 }, stops: [[0, 'rgba(217,181,74,0.42)'], [1, 'rgba(217,181,74,0.02)']] } } },
+    series: [{ type: 'area', name: 'Net capacity', data: months.map(t => [t, +capAt(t).toFixed(2)]) }]
+  }));
+  const cnt = (f) => YEARS.map(y => [y, UNITS.filter(u => f(u) != null && Math.floor(f(u) + 1e-6) === y).length]);
+  const flow = Highcharts.chart('flow', Highcharts.merge(base, {
+    chart: { type: 'column' },
+    xAxis: Highcharts.merge(axisX, { min: yr0 - 0.5, max: T1 - 0.5, plotLines: [nowLine(yr0)] }), yAxis: Highcharts.merge(axisY, { labels: { formatter() { return Math.abs(this.value); } } }),
+    legend: { enabled: true, align: 'left', verticalAlign: 'top', floating: true, x: 30, y: -10, itemStyle: { color: '#E6EAF0', fontWeight: '500', fontSize: '12px' }, itemHoverStyle: { color: '#fff' } },
+    tooltip: { shared: true, formatter() { return `<b>${this.x}</b><br>` + this.points.map(p => `<span style="color:${p.color}">●</span> ${p.series.name}: <b>${Math.abs(p.y)}</b>`).join('<br>'); } },
+    plotOptions: { column: { animation: false, borderWidth: 0, pointPadding: 0.05, groupPadding: 0, stacking: 'normal' } },
+    series: [{ name: 'Connected', color: COL.on, data: cnt(u => u.g) }, { name: 'Shut down', color: COL.off, data: cnt(u => u.e).map(([y, n]) => [y, -n]) }]
+  }));
+  const BU = UNITS.filter(u => u.c != null && u.g != null);
+  const build = Highcharts.chart('build', Highcharts.merge(base, {
+    chart: { type: 'scatter' },
+    xAxis: Highcharts.merge(axisX, { min: T0, max: T1, plotLines: [nowLine(T0)] }), yAxis: Highcharts.merge(axisY, { min: 0, labels: { format: '{value} y' } }),
+    tooltip: { formatter() { const u = this.point.u; return `<b>${u.name}</b><br>${SITES[u.s].name}<br>Construction ${ym(u.c)} → grid ${ym(u.g)}<br><b>${fmt(u.g - u.c, 1)} years</b>`; } },
+    plotOptions: { scatter: { animation: false, marker: { radius: 3.5, symbol: 'circle', lineWidth: 0 }, states: { inactive: { opacity: 1 } } } },
+    series: [{ name: 'Reactors', color: COL.on, data: BU.map(u => ({ x: u.g, y: +(u.g - u.c).toFixed(2), u, color: u.e != null ? 'rgba(154,163,175,0.85)' : 'rgba(217,181,74,0.9)' })) }]
+  }));
+
+  if (UNITS.some(u => u.st === 'suspended')) $('offK').textContent = 'Shut down or suspended';
+  /* ---------- readouts ---------- */
+  const moveLine = (c, v) => { const x = c.xAxis[0]; x.removePlotLine('now'); x.addPlotLine(nowLine(v)); };
+  function readout(t, A) {
+    $('yr').textContent = Math.floor(t + 1e-6); $('yr').title = ym(t);
+    const nOn = UNITS.filter(u => on(u, t)), nB = UNITS.filter(u => building(u, t)), nOff = UNITS.filter(u => off(u, t));
+    $('sOn').textContent = fmt(nOn.length); $('sOnS').textContent = `${fmt(capAt(t), 1)} GW net, at ${A.on.length} plants`;
+    $('sB').textContent = fmt(nB.length); $('sBS').textContent = nB.length ? `${fmt(nB.reduce((a, u) => a + u.mw, 0) / 1000, 1)} GW planned` : '—';
+    $('sOff').textContent = fmt(nOff.length); $('sOffS').textContent = nOff.length ? `${fmt(nOff.reduce((a, u) => a + u.mw, 0) / 1000, 1)} GW retired` : '—';
+    const ev = UNITS.filter(u => u.g != null && u.g <= t && u.g > t - 1).sort((a, b) => b.mw - a.mw)[0];
+    const sd = UNITS.filter(u => u.e != null && u.e <= t && u.e > t - 1).sort((a, b) => b.mw - a.mw)[0];
+    $('ynote').textContent = [ev && `${ev.name} connected`, sd && `${sd.name} shut down`].filter(Boolean).join(' · ');
+    S('on').options.n = nOn.length; S('build').options.n = nB.length; S('off').options.n = nOff.length;
+    chart.series.forEach(se => { const li = se.legendItem && se.legendItem.label; if (li && se.options.id) li.attr({ text: chart.legend.options.labelFormatter.call(se) }); });
+    moveLine(cap, t); moveLine(build, t); moveLine(flow, Math.floor(t + 1e-6));
+  }
+
+  /* ---------- timeline ---------- */
+  const TK = []; for (let y = Math.ceil(T0 / 10) * 10; y <= 2020; y += 10) TK.push(y);
+  TK.forEach((y, k) => { const e = document.createElement('span'); e.style.left = ((y - T0) / (T1 - T0) * 100) + '%'; e.textContent = y; if (k % 2) e.className = 'odd'; $('ticks').appendChild(e); });
+  let lastM = -1;
+  function setT(t) { now = Math.max(T0, Math.min(T1, t)); $('t').value = now; const m = Math.floor(now * 12 + 1e-6); if (m === lastM) return; lastM = m; readout(now, drawMap(now)); }
+  let playing = false, raf = 0, last = 0; const RATE = 2.5;     // years per second at 1x
+  function frame(ts) { const dt = Math.min(0.1, (ts - last) / 1000); last = ts; setT(now + dt * RATE * parseFloat($('speed').value));
+    if (now >= T1) return stop(); raf = requestAnimationFrame(frame); }
+  function play() { if (now >= T1 - 0.01) { lastM = -1; setT(T0); } playing = true; $('play').textContent = '❚❚ Pause'; $('play').setAttribute('aria-pressed', 'true'); last = performance.now(); raf = requestAnimationFrame(frame); }
+  function stop() { playing = false; cancelAnimationFrame(raf); $('play').textContent = '▶ Play'; $('play').setAttribute('aria-pressed', 'false'); }
+  $('play').addEventListener('click', () => playing ? stop() : play());
+  $('t').addEventListener('input', e => { stop(); setT(+e.target.value); });
+  [cap, build].forEach(c => c.update({ chart: { events: { click(e) { stop(); setT(e.xAxis[0].value); } } } }, true));
+  flow.update({ plotOptions: { column: { cursor: 'pointer', point: { events: { click() { stop(); setT(this.x + 11 / 12); } } } } } });
+
+  const q = new URLSearchParams(location.search);
+  if (q.has('year')) setT(+q.get('year') + 11 / 12);
+  else if (reduce || q.has('end')) setT(T1);
+  else { setT(T0); setTimeout(play, 900); }
+})();
+</script>
+</body>
+</html>
