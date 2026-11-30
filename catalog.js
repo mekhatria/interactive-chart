@@ -1,29 +1,35 @@
 /* ONE list of every collection and chart on mekhatria.github.io/interactive-chart/.
    The main page, the collection pages (/energy/, /anatomy/) and the "All charts" menu are all built from it.
    To add a chart: add one entry to `charts`. To add a collection: add one entry to `categories`
-   and create its repo with an index.html like /anatomy/index.html. */
+   and create its repo with an index.html like /anatomy/index.html.
+   `tiles` fixes the three pictures on a collection's home-page tile (frozen 2026-11-30: new charts must not change them until Mustapha has checked). */
 window.CATALOG = {
   base: '/interactive-chart',   // the repo name: mekhatria.github.io/interactive-chart/
   categories: [
     {
       id: 'energy', name: 'Energy', title: 'Energy', accent: '#5B95FA', page: '/energy/',
-      blurb: 'How electricity is made and used: power plants, AI data centers, night lights, and where energy is lost.'
+      blurb: 'How electricity is made and used: power plants, AI data centers, night lights, and where energy is lost.',
+      tiles: ['china-dams', 'us-dams', 'oil-gas-flows']
     },
     {
       id: 'anatomy', name: 'Anatomy', title: 'Anatomy', accent: '#F2A65A', page: '/anatomy/',
-      blurb: 'Take things apart. Interactive diagrams you can turn and explore, part by part.'
+      blurb: 'Take things apart. Interactive diagrams you can turn and explore, part by part.',
+      tiles: ['iss', 'ai-data-center', 'ak-12']
     },
     {
       id: 'history', name: 'History', title: 'History', accent: '#3FBFAD', page: '/history/',
-      blurb: 'The past, mapped. Follow famous journeys and events across the world, year by year.'
+      blurb: 'The past, mapped. Follow famous journeys and events across the world, year by year.',
+      tiles: ['dakar-rally', 'mars-rovers', 'great-explorers']
     },
     {
       id: 'transport', name: 'Transport', title: 'Transport', accent: '#C77DFF', page: '/transport/',
-      blurb: 'How people, goods and data move: metros, railways and the networks that shape cities.'
+      blurb: 'How people, goods and data move: metros, railways and the networks that shape cities.',
+      tiles: ['us-airfields', 'africa-fibre-backbone', 'usa-railways']
     },
     {
       id: 'nature', name: 'Nature', title: 'Nature', accent: '#7BC86C', page: '/nature/',
-      blurb: 'Wildfires, wildlife and the forces that shape the land, mapped from real data.'
+      blurb: 'Wildfires, wildlife and the forces that shape the land, mapped from real data.',
+      tiles: ['harrier-migration', 'shorebird-migration', 'us-wildfires']
     }
   ],
 
