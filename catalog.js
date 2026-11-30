@@ -29,6 +29,21 @@ window.CATALOG = {
 
   charts: [
     {
+      id: 'out-of-africa', title: "Out of Africa: How Modern Humans Reached Every Continent", cats: ['history'], isNew: true,
+      tags: ['Map', 'Animated'], thumb: '/thumbs/out-of-africa.jpg', href: '/history/out-of-africa/',
+      desc: "The oldest dated evidence of Homo sapiens in each region, from Morocco 315,000 years ago to New Zealand, every date from a peer-reviewed study."
+    },
+    {
+      id: 'human-traces', title: "Four Million Years of Human Traces in Africa, Asia and Europe", cats: ['history'], isNew: true,
+      tags: ['Map', 'Animated'], thumb: '/thumbs/human-traces.jpg', href: '/history/human-traces/',
+      desc: "1,347 dated sites with human fossils or stone tools from the ROAD database, spreading out of Africa over four million years."
+    },
+    {
+      id: 'ancient-dna', title: "Ancient DNA: 17,540 People Who Lived Before Us, Mapped", cats: ['history'], isNew: true,
+      tags: ['Map', 'Animated'], thumb: '/thumbs/ancient-dna.jpg', href: '/history/ancient-dna/',
+      desc: "Every ancient person in the Allen Ancient DNA Resource, appearing on a world map at the age of their remains, from Neanderthals to the Middle Ages."
+    },
+    {
       id: 'harrier-migration', title: "Europe to Africa and Back: A Year of Montagu's Harrier Migration", cats: ['nature'], isNew: true,
       tags: ['Map', 'Animated'], thumb: '/thumbs/harrier-migration.jpg', href: '/nature/harrier-migration/',
       desc: '29 Montagu\'s harriers tracked by satellite fly from their nests in northern Europe to West Africa and back, drawn as trails of light over one year.'
