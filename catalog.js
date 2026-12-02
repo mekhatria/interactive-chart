@@ -35,6 +35,11 @@ window.CATALOG = {
 
   charts: [
     {
+      id: 'whale-migration', title: "Giants on the Move: A Year of Whale Migration", cats: ['nature'], isNew: true,
+      tags: ['Map', 'Animated'], thumb: '/thumbs/whale-migration.jpg', href: '/nature/whale-migration/',
+      desc: '135 satellite-tagged humpback and blue whales as trails of light: from the Great Barrier Reef to Antarctica, and from California to the Costa Rica Dome.'
+    },
+    {
       id: 'out-of-africa', title: "Out of Africa: How Modern Humans Reached Every Continent", cats: ['history'], isNew: true,
       tags: ['Map', 'Animated'], thumb: '/thumbs/out-of-africa.jpg', href: '/history/out-of-africa/',
       desc: "The oldest dated evidence of Homo sapiens in each region, from Morocco 315,000 years ago to New Zealand, every date from a peer-reviewed study."
