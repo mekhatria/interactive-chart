@@ -35,6 +35,11 @@ window.CATALOG = {
 
   charts: [
     {
+      id: 'tax-map', title: "How Much Do Countries Tax? The World Map, 1990–2024", cats: ['history'], isNew: true,
+      tags: ['Map', 'Animated'], thumb: '/thumbs/tax-map.jpg', href: '/history/tax-map/',
+      desc: 'Tax revenue as a share of GDP in 143 countries, year by year from 1990, coloured from white through blue to red, with the 38 OECD countries since 1965.'
+    },
+    {
       id: 'blue-whale-migration', title: "California to the Costa Rica Dome: A Year of Blue Whale Migration", cats: ['nature'], isNew: true,
       tags: ['Map', 'Animated'], thumb: '/thumbs/blue-whale-migration.jpg', href: '/nature/blue-whale-migration/',
       desc: '87 satellite-tagged blue whales as trails of light, feeding off California and Oregon and migrating to the Costa Rica Dome off Central America.'
