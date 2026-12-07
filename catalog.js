@@ -170,6 +170,11 @@ window.CATALOG = {
       desc: 'How Earth\'s magnetic field shields us from the solar wind, and what a solar flare and a CME do to it: radio blackouts, squeezed shield, auroras and power grids.'
     },
     {
+      id: 'dna', title: 'Anatomy of DNA: the Double Helix in 3D', cats: ['anatomy'], isNew: true,
+      tags: ['3D', 'Interactive'], thumb: '/thumbs/dna.jpg', href: '/anatomy/dna/',
+      desc: 'Spin it, unzip it, hover any part. Built on the first 30 letters of the human β-globin gene, including the one-letter change behind sickle-cell disease.'
+    },
+    {
       id: 'iss', title: 'Anatomy of the International Space Station', cats: ['anatomy'], isNew: true,
       tags: ['3D', 'Exploded view'], thumb: '/thumbs/iss.jpg', href: '/anatomy/iss/',
       desc: 'A 3D International Space Station you can turn and take apart. Hover any module, solar wing or robotic arm to see what it does and when it was added.'
