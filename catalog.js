@@ -170,6 +170,11 @@ window.CATALOG = {
       desc: 'How Earth\'s magnetic field shields us from the solar wind, and what a solar flare and a CME do to it: radio blackouts, squeezed shield, auroras and power grids.'
     },
     {
+      id: 'hemoglobin', title: 'Anatomy of Hemoglobin: the Oxygen Carrier in 3D', cats: ['anatomy'], isNew: true,
+      tags: ['3D', 'Interactive'], thumb: '/thumbs/hemoglobin.jpg', href: '/anatomy/hemoglobin/',
+      desc: 'Real human hemoglobin from X-ray crystal structures: take its four chains apart, give it oxygen and watch one half turn 13°, then see the sickle-cell valine plug into the next molecule.'
+    },
+    {
       id: 'dna', title: 'Anatomy of DNA: the Double Helix in 3D', cats: ['anatomy'], isNew: true,
       tags: ['3D', 'Interactive'], thumb: '/thumbs/dna.jpg', href: '/anatomy/dna/',
       desc: 'Spin it, unzip it, hover any part. Built on the first 30 letters of the human β-globin gene, including the one-letter change behind sickle-cell disease.'
