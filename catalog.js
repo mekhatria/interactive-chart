@@ -35,6 +35,21 @@ window.CATALOG = {
 
   charts: [
     {
+      id: 'moscow-metro-3d', title: "Moscow's Metro in 3D: How Deep Every Station Goes", cats: ['transport'], isNew: true,
+      tags: ["3D"], thumb: '/thumbs/moscow-metro-3d.jpg', href: '/transport/moscow-metro-3d/',
+      desc: "Every Moscow Metro line from 1 to 15 at the published depth of its stations, in a 3D chart you can turn: Maryina Roshcha is 74 metres down."
+    },
+    {
+      id: 'nyc-subway-3d', title: "New York's Subway in 3D: Underground, Open Cut or Elevated", cats: ['transport'], isNew: true,
+      tags: ["3D"], thumb: '/thumbs/nyc-subway-3d.jpg', href: '/transport/nyc-subway-3d/',
+      desc: "Every NYC Subway line raised or lowered to its MTA structure type, in a 3D chart you can turn: 155 of 475 stations are elevated or on viaducts."
+    },
+    {
+      id: 'beijing-subway-3d', title: "Beijing's Subway in 3D: Which Floor Every Platform Is On", cats: ['transport'], isNew: true,
+      tags: ["3D"], thumb: '/thumbs/beijing-subway-3d.jpg', href: '/transport/beijing-subway-3d/',
+      desc: "Every Beijing Subway line drawn on the floor its platforms occupy, B1 to B5 or elevated, in a 3D chart you can turn: most platforms are on B2."
+    },
+    {
       id: 'london-tube-3d', title: "London's Tube in 3D: How Deep Every Station Goes", cats: ['transport'], isNew: true,
       tags: ["3D"], thumb: '/thumbs/london-tube-3d.jpg', href: '/transport/london-tube-3d/',
       desc: "Every Underground line drawn at the real depth of its platforms, in a 3D chart you can turn: Hampstead's platforms are 58.5 m below the street."

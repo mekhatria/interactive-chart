@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="https://mekhatria.github.io/interactive-chart/assets/logo.svg">
+<link rel="apple-touch-icon" href="https://mekhatria.github.io/interactive-chart/assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moscow's Metro in 3D: How Deep Every Station Goes</title>
+<link rel="canonical" href="https://mekhatria.github.io/interactive-chart/transport/moscow-metro-3d/">
+<meta name="description" content="Moscow Metro lines 1 to 15 drawn at the published depth of each station in a 3D chart you can turn: Maryina Roshcha is 74 m down and Park Pobedy 73 m, while Vorobyovy Gory sits 10 m up on a river bridge.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Interactive Charts">
+<meta property="og:title" content="Moscow's Metro in 3D: How Deep Every Station Goes">
+<meta property="og:description" content="Moscow Metro lines 1 to 15 drawn at the published depth of each station in a 3D chart you can turn: Maryina Roshcha is 74 m down and Park Pobedy 73 m, while Vorobyovy Gory sits 10 m up on a river bridge.">
+<meta property="og:url" content="https://mekhatria.github.io/interactive-chart/transport/moscow-metro-3d/">
+<meta property="og:image" content="https://mekhatria.github.io/interactive-chart/thumbs/moscow-metro-3d.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="450">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Mustapha Mekhatria">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--page:#05070B;--card:#0A0D13;--panel:#0F141C;--line:#1E2632;--ink:#EEF2F7;--muted:#8A93A1;--soft:#B7BFCB}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;padding:24px 16px 40px}
+main{max-width:1320px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 28px 20px}
+@media (max-width:600px){.card{padding:18px 14px 14px}}
+h1{margin:0;font-stretch:62%;font-weight:700;font-size:clamp(32px,4.6vw,54px);line-height:1.02;color:#fff;text-shadow:0 0 2px rgba(255,255,255,.7),0 0 18px rgba(220,230,255,.3)}
+.lede{margin:10px 0 0;max-width:860px;font-size:15px;line-height:1.5;color:var(--soft)}
+h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hint{font-weight:400;letter-spacing:0;text-transform:none;color:var(--soft);margin-left:6px}
+footer{margin-top:16px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+footer a{color:var(--soft)}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-top:16px}
+.stats{display:flex;flex-wrap:wrap;gap:22px}.stats b{display:block;font-stretch:70%;font-size:30px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}.stats span{font-size:12px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:36px}
+.chips button[aria-pressed="true"]{background:#E9EEF5;color:#0A0D13;border-color:#E9EEF5;font-weight:600}
+.panel{margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stage{margin-top:12px;background:radial-gradient(ellipse at 50% 40%,#101826 0%,#070A10 75%);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
+#c3d{height:min(720px,80vh);min-height:460px;touch-action:none;cursor:grab}
+#c3d:active{cursor:grabbing}
+.drag{position:absolute;right:14px;bottom:10px;font-size:12px;color:var(--muted);pointer-events:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.two>*{min-width:0}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+#deep,#range{height:460px}
+.note{font-size:13px;line-height:1.5;color:var(--soft);margin:8px 0 0;max-width:900px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.ctl>span{font-size:12px;color:var(--muted)}
+html.thumb,html.thumb body{margin:0;padding:0;overflow:hidden;background:#070A10}
+html.thumb .home-nav,html.thumb .card>*:not(.stage),html.thumb .drag{display:none!important}
+html.thumb main,html.thumb .card{max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none}
+html.thumb .stage{position:fixed;inset:0;margin:0;border:0;border-radius:0;overflow:hidden}
+html.thumb #c3d{width:100vw;height:100vh;min-height:0}
+</style>
+<style>.home-nav{position:sticky;top:12px;z-index:50;max-width:1320px;margin:0 auto 14px;font:500 14px/1.4 "Archivo",system-ui,sans-serif}.home-nav a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 13px;border:0;border-radius:999px;font-weight:650;font-size:14.5px;letter-spacing:.01em;background:#2F6FEF;box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 4px 14px rgba(0,0,0,.45)}.home-nav a:hover{background:#3D7BFF}.home-nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}@media (max-width:1000px){.home-nav{position:static}}</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Site"><a href="https://mekhatria.github.io/interactive-chart/transport/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>All transport charts</span></a></nav>
+
+<main>
+  <div class="card">
+    <h1>Moscow's Metro in 3D: How Deep Every Station Goes</h1>
+    <p class="lede">Every Moscow Metro line from 1 to 15, drawn at the published depth of each station. The deepest are Maryina Roshcha on the Big Circle Line, 74 metres down, and Park Pobedy, 73 metres. At the other end, Vorobyovy Gory is 10 metres above the ground, on a bridge over the Moskva river. Drag the chart to turn it.</p>
+
+    <div class="top">
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="ctl">
+      <span>View</span>
+      <div class="chips" id="views">
+        <button data-a="16" data-b="-24" aria-pressed="true">3D</button>
+        <button data-a="0" data-b="0" aria-pressed="false">From the south</button>
+        <button data-a="0" data-b="90" aria-pressed="false">From the east</button>
+        <button data-a="88" data-b="0" aria-pressed="false">From above</button>
+      </div>
+      <span>Show</span>
+      <div class="chips">
+        <button id="o-drop" aria-pressed="true">Shafts to the street</button>
+        <button id="o-floor" aria-pressed="true">Street-level map</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div id="c3d" role="img" aria-label="3D chart of the Moscow Metro: each line is drawn at the published depth of its stations."></div>
+      <div class="drag">Hover a line to see its stations · drag to turn · click a line in the legend to hide it</div>
+    </div>
+    <p class="note">Height is each station's published depth (глубина заложения) in metres, as listed by Russian Wikipedia from the Moscow construction department's depth map; heights are stretched several hundred times against distances so the depths can be seen. Each thin vertical line joins a station to the ground above it, and the faint lines at 0 m trace the network at street level.</p>
+
+    <div class="two">
+      <div><h2>The deepest platforms <span class="hint">· metres below the street</span></h2>
+        <div class="panel"><div id="deep" role="img" aria-label="Bar chart of the deepest stations"></div></div></div>
+      <div><h2>How deep each line runs <span class="hint">· shallowest to deepest station</span></h2>
+        <div class="panel"><div id="range" role="img" aria-label="Range chart of the shallowest and deepest station on each line"></div></div></div>
+    </div>
+
+    <footer>Depths: Russian Wikipedia, <a href="https://ru.wikipedia.org/w/index.php?title=%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B9_%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BC%D0%B5%D1%82%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D0%B8%D1%82%D0%B5%D0%BD%D0%B0&amp;oldid=156650726">list of Moscow Metro stations</a> (revision 156650726, CC BY-SA 4.0), whose depth column cites the Moscow construction department's station depth map (<a href="https://web.archive.org/web/20210830224022/https://stroi.mos.ru/specprojects/metro/assets/images/map/map_deep.png">stroi.mos.ru, archived 2021</a>), checked against that map: most values agree to within a metre or two, Big Circle Line values are less certain. Park Pobedy uses the map's 73 m (the list's 73.6 m is an editor's estimate). The source does not say whether depth is measured to the rails or the platform. Fiztekh, Lianozovo and Yakhromskaya (line 10) have no published depth and are left out, so line 10 has gaps there. Lines 16 and 17, the MCC and the monorail are not drawn.
+      · Station positions, the order of stations on each line: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), retrieved 14 December 2026. Lines are drawn as curves through the stations, not along the exact tunnels; depth between two stations is not measured.
+      · 3D lines drawn with a spline3d series built on <a href="https://www.highcharts.com" target="_blank" rel="noopener">Highcharts</a> 3D.
+    </footer>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.1/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.1/highcharts-more.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.1/highcharts-3d.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.1/modules/accessibility.js"></script>
+<script src="../../assets/highcharts-line3d.js"></script>
+<script>
+{
+const D = {"lines":[{"name":"1 Sokolnicheskaya","color":"#E42313","paths":[[{"n":"Bulvar Rokossovskogo","ru":"Бульвар Рокоссовского","d":-8.0,"lon":37.73429,"lat":55.81463},{"n":"Cherkizovskaya","ru":"Черкизовская","d":-9.0,"lon":37.74493,"lat":55.80388},{"n":"Preobrazhenskaya Ploshchad","ru":"Преображенская площадь","d":-8.0,"lon":37.71531,"lat":55.79643},{"n":"Sokolniki","ru":"Сокольники","d":-9.0,"lon":37.68018,"lat":55.78885},{"n":"Krasnoselskaya","ru":"Красносельская","d":-8.0,"lon":37.6676,"lat":55.78039},{"n":"Komsomolskaya","ru":"Комсомольская","d":-8.0,"lon":37.65597,"lat":55.77526},{"n":"Красные Ворота","ru":"Красные Ворота","d":-31.0,"lon":37.64887,"lat":55.76911},{"n":"Chistye Prudy metro station","ru":"Чистые пруды","d":-35.0,"lon":37.6389,"lat":55.76594},{"n":"Lubyanka","ru":"Лубянка","d":-32.5,"lon":37.62785,"lat":55.75999},{"n":"Okhotny Ryad","ru":"Охотный Ряд","d":-15.0,"lon":37.61637,"lat":55.75785},{"n":"Biblioteka Imeni Lenina","ru":"Библиотека имени Ленина","d":-12.0,"lon":37.61025,"lat":55.75152},{"n":"Kropotkinskaya","ru":"Кропоткинская","d":-13.0,"lon":37.60368,"lat":55.74548},{"n":"Park Kultury","ru":"Парк культуры","d":-10.5,"lon":37.59404,"lat":55.73529},{"n":"Frunzenskaya","ru":"Фрунзенская","d":-42.0,"lon":37.57827,"lat":55.72698},{"n":"Sportivnaya","ru":"Спортивная","d":-42.0,"lon":37.5641,"lat":55.72348},{"n":"Vorobyovy Gory","ru":"Воробьёвы горы","d":10.0,"lon":37.55914,"lat":55.7104},{"n":"Universitet","ru":"Университет","d":-26.5,"lon":37.53315,"lat":55.69274},{"n":"Prospekt Vernadskogo","ru":"Проспект Вернадского","d":-8.0,"lon":37.50599,"lat":55.67726},{"n":"Yugo-Zapadnaya","ru":"Юго-Западная","d":-8.0,"lon":37.48312,"lat":55.66367},{"n":"Troparyovo","ru":"Тропарёво","d":-12.0,"lon":37.47245,"lat":55.64591},{"n":"Rumyantsevo","ru":"Румянцево","d":-12.0,"lon":37.44156,"lat":55.63302},{"n":"Salaryevo","ru":"Саларьево","d":-12.0,"lon":37.42409,"lat":55.62196},{"n":"Filatov Lug","ru":"Филатов Луг","d":0.0,"lon":37.40759,"lat":55.60135},{"n":"Prokshino","ru":"Прокшино","d":0.0,"lon":37.43379,"lat":55.58617},{"n":"Olkhovaya","ru":"Ольховая","d":-12.0,"lon":37.45917,"lat":55.56872},{"n":"Novomoskovskaya","ru":"Новомосковская","d":-8.0,"lon":37.4679,"lat":55.56052},{"n":"Potapovo","ru":"Потапово","d":0.0,"lon":37.49263,"lat":55.55258}]]},{"name":"2 Zamoskvoretskaya","color":"#4FB04F","paths":[[{"n":"Alma-Atinskaya","ru":"Алма-Атинская","d":-10.0,"lon":37.76584,"lat":55.63277},{"n":"Krasnogvardeyskaya","ru":"Красногвардейская","d":-9.0,"lon":37.74441,"lat":55.61375},{"n":"Domodedovskaya","ru":"Домодедовская","d":-9.5,"lon":37.71862,"lat":55.6109},{"n":"Orekhovo","ru":"Орехово","d":-9.0,"lon":37.69505,"lat":55.61318},{"n":"Tsaritsyno","ru":"Царицыно","d":-8.0,"lon":37.66933,"lat":55.62151},{"n":"Kantemirovskaya","ru":"Кантемировская","d":-8.0,"lon":37.65663,"lat":55.63576},{"n":"Kashirskaya","ru":"Каширская","d":-7.0,"lon":37.64874,"lat":55.65503},{"n":"Kolomenskaya","ru":"Коломенская","d":-9.0,"lon":37.66403,"lat":55.67848},{"n":"Tekhnopark","ru":"Технопарк","d":0.0,"lon":37.66447,"lat":55.69362},{"n":"Avtozavodskaya","ru":"Автозаводская","d":-11.0,"lon":37.65786,"lat":55.70732},{"n":"Paveletskaya","ru":"Павелецкая","d":-33.5,"lon":37.63794,"lat":55.73055},{"n":"Novokuznetskaya","ru":"Новокузнецкая","d":-37.5,"lon":37.62937,"lat":55.74142},{"n":"Teatralnaya","ru":"Театральная","d":-33.9,"lon":37.61936,"lat":55.75756},{"n":"Tverskaya","ru":"Тверская","d":-42.0,"lon":37.6061,"lat":55.76512},{"n":"Mayakovskaya","ru":"Маяковская","d":-33.1,"lon":37.59519,"lat":55.77022},{"n":"Belorusskaya","ru":"Белорусская","d":-33.1,"lon":37.58371,"lat":55.77679},{"n":"Dinamo","ru":"Динамо","d":-39.6,"lon":37.55833,"lat":55.78983},{"n":"Aeroport","ru":"Аэропорт","d":-10.0,"lon":37.5332,"lat":55.80043},{"n":"Sokol","ru":"Сокол","d":-9.6,"lon":37.51516,"lat":55.80529},{"n":"Voykovskaya","ru":"Войковская","d":-7.0,"lon":37.49813,"lat":55.81908},{"n":"Vodny Stadion","ru":"Водный стадион","d":-6.0,"lon":37.48682,"lat":55.84008},{"n":"Rechnoy Vokzal","ru":"Речной вокзал","d":-6.0,"lon":37.47631,"lat":55.85503},{"n":"Belomorskaya","ru":"Беломорская","d":-18.0,"lon":37.47518,"lat":55.86504},{"n":"Khovrino","ru":"Ховрино","d":-14.0,"lon":37.48062,"lat":55.87881}]]},{"name":"3 Arbatsko-Pokrovskaya","color":"#0072BA","paths":[[{"n":"Shchyolkovskaya","ru":"Щёлковская","d":-8.0,"lon":37.79847,"lat":55.80934},{"n":"Pervomayskaya","ru":"Первомайская","d":-7.0,"lon":37.79929,"lat":55.7947},{"n":"Izmaylovskaya","ru":"Измайловская","d":0.0,"lon":37.78165,"lat":55.78781},{"n":"Partizanskaya","ru":"Партизанская","d":-9.0,"lon":37.75096,"lat":55.78861},{"n":"Semyonovskaya","ru":"Семёновская","d":-40.0,"lon":37.7212,"lat":55.78342},{"n":"Elektrozavodskaya","ru":"Электрозаводская","d":-31.5,"lon":37.70371,"lat":55.78182},{"n":"Baumanskaya","ru":"Бауманская","d":-32.5,"lon":37.6804,"lat":55.77312},{"n":"Kurskaya","ru":"Курская","d":-30.7,"lon":37.65831,"lat":55.75812},{"n":"Ploshchad Revolyutsii","ru":"Площадь Революции","d":-33.6,"lon":37.62179,"lat":55.75677},{"n":"Arbatskaya","ru":"Арбатская","d":-41.0,"lon":37.60697,"lat":55.75219},{"n":"Smolenskaya","ru":"Смоленская","d":-50.0,"lon":37.58232,"lat":55.74759},{"n":"Kiyevskaya","ru":"Киевская","d":-38.0,"lon":37.56486,"lat":55.74427},{"n":"Park Pobedy","ru":"Парк Победы","d":-73.0,"lon":37.51812,"lat":55.73644},{"n":"Slavyansky Bulvar","ru":"Славянский бульвар","d":-8.5,"lon":37.47075,"lat":55.72965},{"n":"Kuntsevskaya","ru":"Кунцевская","d":0.0,"lon":37.44601,"lat":55.7307},{"n":"Molodyozhnaya","ru":"Молодёжная","d":-6.5,"lon":37.417,"lat":55.7408},{"n":"Krylatskoye","ru":"Крылатское","d":-9.5,"lon":37.40824,"lat":55.75659},{"n":"Strogino","ru":"Строгино","d":-8.0,"lon":37.40313,"lat":55.80376},{"n":"Myakinino","ru":"Мякинино","d":0.0,"lon":37.38536,"lat":55.8252},{"n":"Volokolamskaya","ru":"Волоколамская","d":-14.0,"lon":37.38233,"lat":55.83555},{"n":"Mitino","ru":"Митино","d":-14.0,"lon":37.36151,"lat":55.84611},{"n":"Pyatnitskoye Shosse","ru":"Пятницкое шоссе","d":-11.0,"lon":37.35468,"lat":55.85656}]]},{"name":"4 Filyovskaya","color":"#1EBCEF","paths":[[{"n":"Aleksandrovsky Sad","ru":"Александровский сад","d":-7.0,"lon":37.60867,"lat":55.75242},{"n":"Arbatskaya","ru":"Арбатская","d":-8.0,"lon":37.60066,"lat":55.75191},{"n":"Smolenskaya","ru":"Смоленская","d":-8.0,"lon":37.5827,"lat":55.74886},{"n":"Kiyevskaya","ru":"Киевская","d":-8.7,"lon":37.56516,"lat":55.74361},{"n":"Studencheskaya","ru":"Студенческая","d":0.0,"lon":37.54837,"lat":55.73884},{"n":"Kutuzovskaya","ru":"Кутузовская","d":0.0,"lon":37.53439,"lat":55.74003},{"n":"Fili","ru":"Фили","d":0.0,"lon":37.51483,"lat":55.74615},{"n":"Bagrationovskaya Metro","ru":"Багратионовская","d":0.0,"lon":37.49771,"lat":55.74378},{"n":"Filyovsky Park","ru":"Филёвский парк","d":0.0,"lon":37.48333,"lat":55.73957},{"n":"Pionerskaya","ru":"Пионерская","d":0.0,"lon":37.46714,"lat":55.73605},{"n":"Kuntsevskaya","ru":"Кунцевская","d":0.0,"lon":37.44596,"lat":55.73082}]]},{"name":"4A Filyovskaya (Vystavochnaya branch)","color":"#1EBCEF","paths":[[{"n":"Aleksandrovsky Sad","ru":"Александровский сад","d":-7.0,"lon":37.60867,"lat":55.75242},{"n":"Arbatskaya","ru":"Арбатская","d":-8.0,"lon":37.60066,"lat":55.75191},{"n":"Smolenskaya","ru":"Смоленская","d":-8.0,"lon":37.5827,"lat":55.74886},{"n":"Kiyevskaya","ru":"Киевская","d":-8.7,"lon":37.56516,"lat":55.74361},{"n":"Delovoy Tsentr","ru":"Деловой центр","d":-25.0,"lon":37.54132,"lat":55.75014},{"n":"Moskva-City","ru":"Москва-Сити","d":-25.0,"lon":37.53424,"lat":55.74836}]]},{"name":"5 Koltsevaya","color":"#A35539","paths":[[{"n":"Belorusskaya","ru":"Белорусская","d":-42.5,"lon":37.58421,"lat":55.77605},{"n":"Novoslobodskaya","ru":"Новослободская","d":-40.0,"lon":37.60352,"lat":55.77974},{"n":"Prospekt Mira","ru":"Проспект Мира","d":-40.0,"lon":37.63175,"lat":55.77952},{"n":"Komsomolskaya","ru":"Комсомольская","d":-37.0,"lon":37.65433,"lat":55.77459},{"n":"Kurskaya","ru":"Курская","d":-40.0,"lon":37.65917,"lat":55.75726},{"n":"Taganskaya","ru":"Таганская","d":-53.0,"lon":37.6512,"lat":55.74176},{"n":"Paveletskaya","ru":"Павелецкая","d":-40.0,"lon":37.63803,"lat":55.73241},{"n":"Dobryninskaya","ru":"Добрынинская","d":-35.5,"lon":37.6244,"lat":55.72922},{"n":"Oktyabrskaya","ru":"Октябрьская","d":-40.0,"lon":37.6095,"lat":55.72988},{"n":"Park Kultury","ru":"Парк культуры","d":-40.0,"lon":37.59141,"lat":55.73591},{"n":"Kiyevskaya","ru":"Киевская","d":-53.0,"lon":37.56571,"lat":55.74472},{"n":"Krasnopresnenskaya","ru":"Краснопресненская","d":-35.5,"lon":37.57751,"lat":55.76118},{"n":"Belorusskaya","ru":"Белорусская","d":-42.5,"lon":37.58421,"lat":55.77605}]]},{"name":"6 Kaluzhsko-Rizhskaya","color":"#F07E23","paths":[[{"n":"Medvedkovo","ru":"Медведково","d":-10.0,"lon":37.66144,"lat":55.88718},{"n":"Babushkinskaya","ru":"Бабушкинская","d":-10.0,"lon":37.664,"lat":55.86965},{"n":"Sviblovo","ru":"Свиблово","d":-8.0,"lon":37.65264,"lat":55.85525},{"n":"Botanichesky Sad","ru":"Ботанический сад","d":-7.0,"lon":37.63815,"lat":55.84487},{"n":"VDNKh","ru":"ВДНХ","d":-53.5,"lon":37.64122,"lat":55.82112},{"n":"Alekseyevskaya","ru":"Алексеевская","d":-51.0,"lon":37.63881,"lat":55.8091},{"n":"Rizhskaya","ru":"Рижская","d":-46.0,"lon":37.63631,"lat":55.79372},{"n":"Prospekt Mira","ru":"Проспект Мира","d":-50.0,"lon":37.63181,"lat":55.78091},{"n":"Sukharevskaya","ru":"Сухаревская","d":-43.0,"lon":37.63107,"lat":55.77289},{"n":"Turgenevskaya","ru":"Тургеневская","d":-49.0,"lon":37.63728,"lat":55.7665},{"n":"Kitay-gorod","ru":"Китай-город","d":-29.0,"lon":37.6332,"lat":55.75561},{"n":"Tretyakovskaya","ru":"Третьяковская","d":-46.0,"lon":37.62713,"lat":55.74118},{"n":"Oktyabrskaya","ru":"Октябрьская","d":-50.0,"lon":37.61082,"lat":55.73058},{"n":"Shabolovskaya","ru":"Шаболовская","d":-46.5,"lon":37.60751,"lat":55.71998},{"n":"Leninsky Prospekt","ru":"Ленинский проспект","d":-16.0,"lon":37.58612,"lat":55.70766},{"n":"Akademicheskaya","ru":"Академическая","d":-8.5,"lon":37.57343,"lat":55.68784},{"n":"Profsoyuznaya","ru":"Профсоюзная","d":-7.0,"lon":37.56282,"lat":55.67796},{"n":"Novye Cheryomushki","ru":"Новые Черёмушки","d":-7.0,"lon":37.5546,"lat":55.67031},{"n":"Kaluzhskaya","ru":"Калужская","d":-10.0,"lon":37.54057,"lat":55.65725},{"n":"Belyayevo","ru":"Беляево","d":-12.0,"lon":37.52558,"lat":55.6428},{"n":"Konkovo","ru":"Коньково","d":-8.0,"lon":37.51888,"lat":55.63317},{"n":"Tyoply Stan","ru":"Тёплый Стан","d":-8.0,"lon":37.50816,"lat":55.6188},{"n":"Yasenevo","ru":"Ясенево","d":-8.0,"lon":37.53337,"lat":55.60625},{"n":"Novoyasenevskaya","ru":"Новоясеневская","d":-7.0,"lon":37.55407,"lat":55.60095}]]},{"name":"7 Tagansko-Krasnopresnenskaya","color":"#943E90","paths":[[{"n":"Planernaya","ru":"Планерная","d":-6.0,"lon":37.43642,"lat":55.86065},{"n":"Skhodnenskaya","ru":"Сходненская","d":-6.0,"lon":37.43967,"lat":55.85048},{"n":"Tushinskaya","ru":"Тушинская","d":-10.5,"lon":37.43686,"lat":55.82654},{"n":"Spartak","ru":"Спартак","d":-10.0,"lon":37.43566,"lat":55.81829},{"n":"Shchukinskaya","ru":"Щукинская","d":-13.0,"lon":37.46465,"lat":55.80843},{"n":"Октябрьское Поле","ru":"Октябрьское Поле","d":-9.0,"lon":37.49376,"lat":55.79333},{"n":"Polezhayevskaya","ru":"Полежаевская","d":-10.0,"lon":37.51929,"lat":55.77751},{"n":"Begovaya","ru":"Беговая","d":-9.0,"lon":37.54665,"lat":55.77366},{"n":"Ulitsa 1905 Goda","ru":"Улица 1905 года","d":-11.0,"lon":37.56125,"lat":55.76483},{"n":"Barrikadnaya","ru":"Баррикадная","d":-30.0,"lon":37.57925,"lat":55.76103},{"n":"Pushkinskaya","ru":"Пушкинская","d":-51.0,"lon":37.60739,"lat":55.76534},{"n":"Кузнецкий Мост","ru":"Кузнецкий Мост","d":-39.5,"lon":37.62603,"lat":55.76069},{"n":"Kitay-gorod","ru":"Китай-город","d":-29.0,"lon":37.63292,"lat":55.75557},{"n":"Taganskaya","ru":"Таганская","d":-36.0,"lon":37.65172,"lat":55.74041},{"n":"Proletarskaya","ru":"Пролетарская","d":-9.0,"lon":37.66587,"lat":55.7318},{"n":"Volgogradsky Prospekt","ru":"Волгоградский проспект","d":-8.0,"lon":37.68684,"lat":55.7252},{"n":"Tekstilshchiki","ru":"Текстильщики","d":-13.0,"lon":37.7315,"lat":55.70876},{"n":"Kuzminki","ru":"Кузьминки","d":-8.0,"lon":37.76576,"lat":55.70556},{"n":"Ryazansky Prospekt","ru":"Рязанский проспект","d":-6.0,"lon":37.79339,"lat":55.71693},{"n":"Vykhino","ru":"Выхино","d":0.0,"lon":37.81791,"lat":55.71563},{"n":"Lermontovsky Prospekt","ru":"Лермонтовский проспект","d":-12.0,"lon":37.85189,"lat":55.70158},{"n":"Zhulebino","ru":"Жулебино","d":-15.0,"lon":37.85619,"lat":55.68547},{"n":"Kotelniki","ru":"Котельники","d":-15.0,"lon":37.85844,"lat":55.67417}]]},{"name":"8 Kalininskaya","color":"#FFCD1C","paths":[[{"n":"Tretyakovskaya","ru":"Третьяковская","d":-46.0,"lon":37.62749,"lat":55.74102},{"n":"Marksistskaya","ru":"Марксистская","d":-60.0,"lon":37.65349,"lat":55.74124},{"n":"Ploshchad Ilyicha","ru":"Площадь Ильича","d":-46.0,"lon":37.68338,"lat":55.74708},{"n":"Aviamotornaya","ru":"Авиамоторная","d":-53.0,"lon":37.72011,"lat":55.75246},{"n":"Shosse Entuziastov","ru":"Шоссе Энтузиастов","d":-53.0,"lon":37.7495,"lat":55.75747},{"n":"Perovo","ru":"Перово","d":-9.0,"lon":37.78653,"lat":55.75114},{"n":"Novogireyevo","ru":"Новогиреево","d":-9.0,"lon":37.81671,"lat":55.75171},{"n":"Novokosino","ru":"Новокосино","d":-9.0,"lon":37.86381,"lat":55.74502}]]},{"name":"8A Solntsevskaya","color":"#FFCD1C","paths":[[{"n":"Aeroport Vnukovo","ru":"Аэропорт Внуково","d":0.0,"lon":37.28735,"lat":55.60735},{"n":"Pykhtino","ru":"Пыхтино","d":0.0,"lon":37.29571,"lat":55.62445},{"n":"Rasskazovka","ru":"Рассказовка","d":-12.0,"lon":37.33512,"lat":55.63396},{"n":"Novoperedelkino","ru":"Новопеределкино","d":-16.0,"lon":37.35518,"lat":55.63958},{"n":"Borovskoye Shosse","ru":"Боровское шоссе","d":-20.0,"lon":37.37048,"lat":55.64769},{"n":"Solntsevo","ru":"Солнцево","d":-13.0,"lon":37.39133,"lat":55.64967},{"n":"Govorovo","ru":"Говорово","d":-14.0,"lon":37.41724,"lat":55.65948},{"n":"Ozyornaya","ru":"Озёрная","d":-25.0,"lon":37.4488,"lat":55.67045},{"n":"Michurinsky Prospekt","ru":"Мичуринский проспект","d":-13.0,"lon":37.48292,"lat":55.68927},{"n":"Ramenki","ru":"Раменки","d":-15.0,"lon":37.49864,"lat":55.69753},{"n":"Lomonosovsky Prospekt","ru":"Ломоносовский проспект","d":-15.0,"lon":37.51631,"lat":55.7071},{"n":"Minskaya","ru":"Минская","d":-15.0,"lon":37.49693,"lat":55.72481},{"n":"Park Pobedy","ru":"Парк Победы","d":-73.0,"lon":37.51663,"lat":55.73632},{"n":"Delovoy Tsentr","ru":"Деловой центр","d":-25.0,"lon":37.53926,"lat":55.74904}]]},{"name":"9 Serpukhovsko-Timiryazevskaya","color":"#ADACAC","paths":[[{"n":"Altufyevo","ru":"Алтуфьево","d":-9.0,"lon":37.58726,"lat":55.89792},{"n":"Bibirevo","ru":"Бибирево","d":-9.5,"lon":37.60349,"lat":55.88383},{"n":"Otradnoye","ru":"Отрадное","d":-9.0,"lon":37.60457,"lat":55.86322},{"n":"Vladykino","ru":"Владыкино","d":-10.5,"lon":37.58982,"lat":55.8472},{"n":"Petrovsko-Razumovskaya","ru":"Петровско-Разумовская","d":-61.0,"lon":37.57428,"lat":55.83502},{"n":"Timiryazevskaya","ru":"Тимирязевская","d":-63.5,"lon":37.57628,"lat":55.81711},{"n":"Dmitrovskaya","ru":"Дмитровская","d":-59.0,"lon":37.58174,"lat":55.80654},{"n":"Savyolovskaya","ru":"Савёловская","d":-52.0,"lon":37.58866,"lat":55.79245},{"n":"Mendeleyevskaya","ru":"Менделеевская","d":-48.5,"lon":37.6019,"lat":55.78087},{"n":"Tsvetnoy Bulvar","ru":"Цветной бульвар","d":-50.0,"lon":37.61774,"lat":55.7709},{"n":"Chekhovskaya","ru":"Чеховская","d":-62.0,"lon":37.60894,"lat":55.76488},{"n":"Borovitskaya","ru":"Боровицкая","d":-46.5,"lon":37.60688,"lat":55.75096},{"n":"Polyanka","ru":"Полянка","d":-36.5,"lon":37.61704,"lat":55.7381},{"n":"Serpukhovskaya","ru":"Серпуховская","d":-43.0,"lon":37.62468,"lat":55.72793},{"n":"Tulskaya","ru":"Тульская","d":-9.5,"lon":37.62271,"lat":55.70866},{"n":"Nagatinskaya","ru":"Нагатинская","d":-13.5,"lon":37.62232,"lat":55.68299},{"n":"Nagornaya","ru":"Нагорная","d":-9.0,"lon":37.61018,"lat":55.67196},{"n":"Nakhimovsky Prospekt","ru":"Нахимовский проспект","d":-9.5,"lon":37.60554,"lat":55.66268},{"n":"Sevastopolskaya","ru":"Севастопольская","d":-13.0,"lon":37.59834,"lat":55.65267},{"n":"Chertanovskaya","ru":"Чертановская","d":-10.5,"lon":37.60662,"lat":55.64041},{"n":"Yuzhnaya","ru":"Южная","d":-10.0,"lon":37.60913,"lat":55.62227},{"n":"Prazhskaya","ru":"Пражская","d":-9.5,"lon":37.60443,"lat":55.61239},{"n":"Ulitsa Akademika Yangelya","ru":"Улица Академика Янгеля","d":-8.0,"lon":37.60031,"lat":55.595},{"n":"Annino","ru":"Аннино","d":-8.0,"lon":37.59637,"lat":55.58254},{"n":"Bulvar Dmitriya Donskogo","ru":"Бульвар Дмитрия Донского","d":-10.0,"lon":37.57676,"lat":55.56927}]]},{"name":"10 Lyublinsko-Dmitrovskaya","color":"#BED12C","paths":[[null,null,null,{"n":"Seligerskaya","ru":"Селигерская","d":-20.0,"lon":37.54714,"lat":55.86628},{"n":"Verkhniye Likhobory","ru":"Верхние Лихоборы","d":-65.0,"lon":37.56146,"lat":55.85588},{"n":"Okruzhnaya","ru":"Окружная","d":-65.0,"lon":37.57366,"lat":55.84601},{"n":"Petrovsko-Razumovskaya","ru":"Петровско-Разумовская","d":-61.0,"lon":37.57457,"lat":55.83496},{"n":"Fonvizinskaya","ru":"Фонвизинская","d":-65.0,"lon":37.5875,"lat":55.82286},{"n":"Butyrskaya","ru":"Бутырская","d":-60.0,"lon":37.60234,"lat":55.81333},{"n":"Maryina Roshcha","ru":"Марьина Роща","d":-60.0,"lon":37.61613,"lat":55.79552},{"n":"Dostoyevskaya","ru":"Достоевская","d":-60.0,"lon":37.61493,"lat":55.78148},{"n":"Trubnaya","ru":"Трубная","d":-60.0,"lon":37.61944,"lat":55.76906},{"n":"Sretensky Bulvar","ru":"Сретенский бульвар","d":-60.0,"lon":37.64007,"lat":55.76689},{"n":"Chkalovskaya","ru":"Чкаловская","d":-51.0,"lon":37.65717,"lat":55.75648},{"n":"Rimskaya","ru":"Римская","d":-54.0,"lon":37.68307,"lat":55.74641},{"n":"Крестьянская Застава","ru":"Крестьянская Застава","d":-47.0,"lon":37.6675,"lat":55.73332},{"n":"Dubrovka","ru":"Дубровка","d":-62.0,"lon":37.6754,"lat":55.71918},{"n":"Kozhukhovskaya","ru":"Кожуховская","d":-12.0,"lon":37.68461,"lat":55.70746},{"n":"Pechatniki","ru":"Печатники","d":-5.0,"lon":37.7269,"lat":55.69344},{"n":"Volzhskaya","ru":"Волжская","d":-8.0,"lon":37.75305,"lat":55.69077},{"n":"Lyublino","ru":"Люблино","d":-8.0,"lon":37.76181,"lat":55.67574},{"n":"Bratislavskaya","ru":"Братиславская","d":-8.0,"lon":37.7506,"lat":55.6598},{"n":"Maryino","ru":"Марьино","d":-8.0,"lon":37.74305,"lat":55.65},{"n":"Borisovo","ru":"Борисово","d":-10.0,"lon":37.74366,"lat":55.63333},{"n":"Shipilovskaya","ru":"Шипиловская","d":-10.0,"lon":37.74354,"lat":55.62102},{"n":"Zyablikovo","ru":"Зябликово","d":-15.0,"lon":37.74508,"lat":55.61224}]]},{"name":"11 Bolshaya Koltsevaya (Big Circle)","color":"#78C7C9","paths":[[{"n":"Sokolniki","ru":"Сокольники","d":-34.0,"lon":37.67915,"lat":55.79014},{"n":"Electrozavodskaya","ru":"Электрозаводская","d":-20.0,"lon":37.70288,"lat":55.78026},{"n":"Lefortovo","ru":"Лефортово","d":-26.0,"lon":37.70662,"lat":55.76473},{"n":"Aviamotornaya","ru":"Авиамоторная","d":-19.4,"lon":37.71888,"lat":55.7539},{"n":"Nizhegorodskaya","ru":"Нижегородская","d":-21.8,"lon":37.72972,"lat":55.73163},{"n":"Tekstilshchiki","ru":"Текстильщики","d":-22.0,"lon":37.72844,"lat":55.70705},{"n":"Pechatniki","ru":"Печатники","d":-30.0,"lon":37.72734,"lat":55.69462},{"n":"Nagatinsky Zaton","ru":"Нагатинский Затон","d":-27.0,"lon":37.70429,"lat":55.68435},{"n":"Klenovy Bulvar","ru":"Кленовый бульвар","d":-24.3,"lon":37.68072,"lat":55.6745},{"n":"Kashirskaya","ru":"Каширская","d":-7.0,"lon":37.64853,"lat":55.65513},{"n":"Varshavskaya","ru":"Варшавская","d":-9.0,"lon":37.6195,"lat":55.65339},{"n":"Kakhovskaya","ru":"Каховская","d":-8.0,"lon":37.5984,"lat":55.65296},{"n":"Zyuzino","ru":"Зюзино","d":-17.5,"lon":37.57361,"lat":55.65583},{"n":"Vorontsovskaya","ru":"Воронцовская","d":-21.0,"lon":37.53954,"lat":55.65889},{"n":"Novatorskaya","ru":"Новаторская","d":-11.0,"lon":37.52186,"lat":55.67012},{"n":"Prospekt Vernadskogo","ru":"Проспект Вернадского","d":-16.0,"lon":37.50401,"lat":55.67848},{"n":"Michurinsky Prospekt","ru":"Мичуринский проспект","d":-19.0,"lon":37.48528,"lat":55.68835},{"n":"Aminyevskaya","ru":"Аминьевская","d":-14.0,"lon":37.46506,"lat":55.69721},{"n":"Davydkovo","ru":"Давыдково","d":-33.0,"lon":37.45177,"lat":55.71515},{"n":"Kuntsevskaya","ru":"Кунцевская","d":-31.2,"lon":37.44601,"lat":55.72887},{"n":"Terekhovo","ru":"Терехово","d":-22.0,"lon":37.45967,"lat":55.74802},{"n":"Mnyovniki","ru":"Мнёвники","d":-27.0,"lon":37.47151,"lat":55.76117},{"n":"Narodnoye Opolcheniye","ru":"Народное ополчение","d":-28.0,"lon":37.48574,"lat":55.77567},{"n":"Khoroshyovskaya","ru":"Хорошёвская","d":-21.0,"lon":37.51915,"lat":55.77663},{"n":"CSKA","ru":"ЦСКА","d":-28.0,"lon":37.53329,"lat":55.78652},{"n":"Petrovsky Park","ru":"Петровский парк","d":-25.0,"lon":37.55719,"lat":55.79189},{"n":"Savyolovskaya","ru":"Савёловская","d":-65.0,"lon":37.58615,"lat":55.79223},{"n":"Maryina Roshcha","ru":"Марьина Роща","d":-74.0,"lon":37.61642,"lat":55.79643},{"n":"Rizhskaya","ru":"Рижская","d":-63.5,"lon":37.63432,"lat":55.79379},{"n":"Sokolniki","ru":"Сокольники","d":-34.0,"lon":37.67915,"lat":55.79014}]]},{"name":"12 Butovskaya","color":"#bac8e8","paths":[[{"n":"Buninskaya Alleya","ru":"Бунинская аллея","d":9.6,"lon":37.51658,"lat":55.5381},{"n":"Ulitsa Gorchakova","ru":"Улица Горчакова","d":9.6,"lon":37.53077,"lat":55.54165},{"n":"Bulvar Admirala Ushakova","ru":"Бульвар Адмирала Ушакова","d":9.6,"lon":37.54327,"lat":55.54537},{"n":"Ulitsa Skobelevskaya","ru":"Улица Скобелевская","d":9.6,"lon":37.55466,"lat":55.54806},{"n":"Ulitsa Starokachalovskaya","ru":"Улица Старокачаловская","d":-10.0,"lon":37.5769,"lat":55.56889},{"n":"Lesoparkovaya","ru":"Лесопарковая","d":-10.0,"lon":37.57692,"lat":55.58215},{"n":"Bittsevsky Park","ru":"Битцевский парк","d":-10.0,"lon":37.55645,"lat":55.60028}]]},{"name":"15 Nekrasovskaya","color":"#F088B6","paths":[[{"n":"Nekrasovka","ru":"Некрасовка","d":-16.0,"lon":37.92833,"lat":55.70289},{"n":"Lukhmanovskaya","ru":"Лухмановская","d":-15.0,"lon":37.89985,"lat":55.70853},{"n":"Ulitsa Dmitriyevskogo","ru":"Улица Дмитриевского","d":-18.0,"lon":37.88023,"lat":55.71017},{"n":"Kosino","ru":"Косино","d":-27.0,"lon":37.85102,"lat":55.70348},{"n":"Yugo-Vostochnaya","ru":"Юго-Восточная","d":-20.0,"lon":37.81899,"lat":55.70505},{"n":"Okskaya","ru":"Окская","d":-21.0,"lon":37.78179,"lat":55.71835},{"n":"Stakhanovskaya","ru":"Стахановская","d":-19.0,"lon":37.75326,"lat":55.72704},{"n":"Nizhegorodskaya","ru":"Нижегородская","d":-21.8,"lon":37.72991,"lat":55.73184}]]}]};
+const CFG = { aria: "3D chart of the Moscow Metro: each line is drawn at the published depth of its stations.", tick: 10, tipExtra: (c) => '', tileUrl: null, tileZoom: 11, mapName: "Street map", yTitle: null, levels: null, levelColors: {}, measWord: "measured", thumb: {"a": 24, "b": -20, "w": 170, "h": 215, "x": -35, "y": -47} };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const m1 = (v) => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1).replace('-', '−');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const THUMB = /[?&]thumb\b/.test(location.search);   // text-free view for thumbnails
+if (THUMB) document.documentElement.classList.add('thumb');
+
+// Plane coordinates in km around the network's centre
+const all = D.lines.flatMap(l => l.paths.flat().filter(Boolean));
+const lat0 = (Math.min(...all.map(p => p.lat)) + Math.max(...all.map(p => p.lat))) / 2;
+const lon0 = (Math.min(...all.map(p => p.lon)) + Math.max(...all.map(p => p.lon))) / 2;
+const kx = 111.32 * Math.cos(lat0 * Math.PI / 180), kz = 110.57;
+const X = (p) => (p.lon - lon0) * kx, Z = (p) => (p.lat - lat0) * kz;
+const xs = all.map(X), zs = all.map(Z), ds = all.map(p => p.d);
+const xr = [Math.min(...xs), Math.max(...xs)], zr = [Math.min(...zs), Math.max(...zs)];
+const dMin = Math.min(...ds), dMax = Math.max(...ds);
+
+// One record per station and line, for the bar charts and the figures
+const pairs = new Map();
+D.lines.forEach(l => l.paths.flat().filter(Boolean).forEach(p => pairs.set(p.n + '|' + l.name, Object.assign({ line: l.name, color: l.color }, p))));
+const P = [...pairs.values()];
+
+const LEVELS = CFG.levels || null;   // level mode: [[value, axis label], ...] from lowest to highest
+const below = (d) => d < 0 ? m1(-d) + ' m below the street' : d > 0 ? m1(d) + ' m above the street' : 'at street level';
+const what = (c) => LEVELS ? c.lv + (c.m != null ? (CFG.measWord === 'measured' ? ', measured ' + below(c.m) : ', ' + CFG.measWord + ' ' + m1(Math.abs(c.m)) + ' m') : '') : below(c.d);
+function tip() {
+  const p = this.point, c = p.custom;
+  if (!c) return false;
+  return `<b>${esc(c.n)}</b><br><span style="color:${this.series.color}">●</span> ${esc(this.series.name)}<br>`
+    + `Platform ${below(c.d)}` + CFG.tipExtra(c, esc, m1);
+}
+
+// Street-level reference map (flat, at 0 m): river and district boundaries, each a series with a legend checkbox
+// Street map at 0 m: OpenStreetMap tiles laid on the ground of the 3D box. Each tile is an SVG image placed
+// with an affine transform from three of its corners, projected with the chart's own 3D camera.
+const TZ = CFG.tileZoom || 11, N = 2 ** TZ, R = Math.PI / 180;
+const lonT = (lon) => (lon + 180) / 360 * N;
+const latT = (lat) => (1 - Math.log(Math.tan(lat * R) + 1 / Math.cos(lat * R)) / Math.PI) / 2 * N;
+const tLon = (x) => x / N * 360 - 180;
+const tLat = (y) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / N))) / R;
+const box = { x0: xr[0] - 1, x1: xr[1] + 1, z0: zr[0] - 1, z1: zr[1] + 1 };
+const tiles = [];
+{
+  const lonA = lon0 + box.x0 / kx, lonB = lon0 + box.x1 / kx, latA = lat0 + box.z0 / kz, latB = lat0 + box.z1 / kz;
+  for (let x = Math.floor(lonT(lonA)); x <= Math.floor(lonT(lonB)); x++)
+    for (let y = Math.floor(latT(latB)); y <= Math.floor(latT(latA)); y++) tiles.push({ x, y });
+}
+function ground(c, X, Z) { return { x: c.xAxis[0].translate(X), y: c.yAxis[0].translate(0, 0, 1, 0, 1), z: c.zAxis[0].translate(Z) }; }
+function drawTiles() {
+  if (!CFG.tileUrl) return;   // no street map (OSM tile servers block these requests)
+  const c = this, ms = c.series.find(s => s.options.isTiles);
+  if (!c.tileGroup) {
+    c.tileGroup = c.renderer.g('basemap').attr({ zIndex: 0.05 }).add();
+    const id = 'tclip' + c.index;
+    const cp = c.renderer.createElement('clipPath').attr({ id }).add(c.renderer.defs);
+    c.tileClip = c.renderer.path(['M', 0, 0]).add(cp);
+    c.tileGroup.attr({ 'clip-path': `url(#${id})` });
+    tiles.forEach(t => { t.img = c.renderer.image(CFG.tileUrl.replace('{z}', TZ).replace('{x}', t.x).replace('{y}', t.y), 0, 0, 256, 256).attr({ preserveAspectRatio: 'none' }).add(c.tileGroup); });
+  }
+  c.tileGroup.attr({ visibility: ms && ms.visible ? 'inherit' : 'hidden' }).translate(c.plotLeft, c.plotTop);
+  const P = (X, Z) => H3(c, [ground(c, X, Z)])[0];
+  const cr = [P(box.x0, box.z0), P(box.x1, box.z0), P(box.x1, box.z1), P(box.x0, box.z1)];
+  c.tileClip.attr({ d: cr.map((p, i) => [i ? 'L' : 'M', p.plotX, p.plotY]).concat([['Z']]) });
+  tiles.forEach(t => {
+    const ll = [[tLon(t.x), tLat(t.y)], [tLon(t.x + 1), tLat(t.y)], [tLon(t.x), tLat(t.y + 1)]];
+    const [a, b, d] = H3(c, ll.map(([lon, lat]) => ground(c, (lon - lon0) * kx, (lat - lat0) * kz)));
+    const k = 1 / 255.5;   // a hair over 1/256 hides seams between tiles
+    t.img.element.setAttribute('transform', `matrix(${(b.plotX - a.plotX) * k},${(b.plotY - a.plotY) * k},${(d.plotX - a.plotX) * k},${(d.plotY - a.plotY) * k},${a.plotX},${a.plotY})`);
+  });
+}
+const H3 = (c, pts) => Highcharts.project3d(c, pts);
+function mapSeries() {
+  if (!CFG.tileUrl) return [];
+  return [{ type: 'line3d', isMap: true, isTiles: true, name: CFG.mapName || 'Street map', color: '#9AA5B5', data: [],
+    showCheckbox: true, selected: state.map.tiles !== false, visible: state.map.tiles !== false, legendSymbol: 'lineMarker',
+    events: {
+      checkboxClick(e) { this.setVisible(e.checked); state.map.tiles = e.checked; return false; },
+      legendItemClick() { const v = !this.visible; this.select(v); state.map.tiles = v; }
+    } }];
+}
+
+let chart;
+const state = { map: THUMB ? { tiles: false } : {}, drop: true, floor: true, a: 16, b: -24 };
+// Thumbnail pose: view angle plus an enlarged, shifted chart box (vw/vh) so the network fills the frame.
+const TP = THUMB && (location.search.match(/[?&]pose=([-\d.,]+)/) ? (([a, b, w, h, x, y]) => ({ a, b, w, h, x, y }))(RegExp.$1.split(',').map(Number)) : CFG.thumb);
+if (TP) {
+  state.a = TP.a; state.b = TP.b;
+  Object.assign($('c3d').style, { width: TP.w + 'vw', height: TP.h + 'vh', transform: 'translate(' + (TP.x || 0) + 'vw,' + (TP.y || 0) + 'vh)' });
+}
+
+function build() {
+  hot = null; hotPt = null; label = null;
+  if (chart) chart.destroy();
+  const el = $('c3d');
+  chart = Highcharts.chart(el, {
+    chart: {
+      backgroundColor: 'transparent', animation: false, spacing: [16, 10, 10, 10],
+      style: { fontFamily: 'Archivo, system-ui, sans-serif' },
+      options3d: {
+        enabled: true, alpha: state.a, beta: state.b, depth: 500, viewDistance: 25, fitToPlot: true,
+        frame: { bottom: { size: 1, color: 'rgba(255,255,255,0.025)' }, back: { size: 1, color: 'rgba(255,255,255,0.015)' }, side: { size: 1, color: 'rgba(255,255,255,0.015)' } }
+      },
+      events: { load: fit, render() { this.series.forEach(s => markers(s, s === hot)); drawTiles.call(this); } }
+    },
+    title: { text: null }, credits: { enabled: false },
+    accessibility: { description: CFG.aria },
+    legend: { enabled: !THUMB, align: 'left', verticalAlign: 'top', itemDistance: 34, itemStyle: { color: '#EEF2F7', fontWeight: '500', fontSize: '12.5px' }, itemHiddenStyle: { color: '#4a5260' }, itemHoverStyle: { color: '#fff' }, symbolWidth: 22 },
+    tooltip: { enabled: false },
+    xAxis: { min: xr[0] - 1, max: xr[1] + 1, labels: { enabled: false }, title: { text: null }, gridLineWidth: 0, lineWidth: 0, tickLength: 0 },
+    zAxis: { min: zr[0] - 1, max: zr[1] + 1, labels: { enabled: false }, title: { text: null }, gridLineWidth: 0, lineWidth: 0, tickLength: 0 },
+    yAxis: {
+      ...(LEVELS ? { min: LEVELS[0][0] - 0.3, max: LEVELS[LEVELS.length - 1][0] + 0.3, tickPositions: LEVELS.map(l => l[0]) }
+        : { min: Math.floor((dMin - 4) / 10) * 10, max: Math.max(10, Math.ceil((dMax + 2) / 10) * 10), tickInterval: CFG.tick || 10 }),
+      title: { text: THUMB ? null : (CFG.yTitle || 'Platform depth (m)'), style: { color: '#8A93A1' } },
+      labels: { enabled: !THUMB, style: { color: '#8A93A1', fontSize: '11px' }, formatter() { return LEVELS ? (LEVELS.find(l => l[0] === this.value) || [0, ''])[1] : this.value > 0 ? '+' + this.value : String(this.value).replace('-', '−'); } },
+      gridLineColor: 'rgba(255,255,255,0.07)',
+      plotLines: []
+    },
+    plotOptions: {
+      series: {
+        animation: false, threshold: 0, lineWidth: 2.4, enableMouseTracking: false,
+        marker: { enabled: true, radius: 3.6, symbol: 'circle', fillColor: '#0A0D13', lineWidth: 2, lineColor: null, states: { hover: { radiusPlus: 2.5, lineWidthPlus: 1 } } },
+        states: { hover: { lineWidthPlus: 1.5 }, inactive: { opacity: 0.25 } },
+        dropLines: { enabled: state.drop, every: 1, width: 0.7, opacity: 0.28, dashStyle: 'Solid' },
+        floorProjection: { enabled: state.floor, width: 1.2, opacity: 0.3 }
+      }
+    },
+    series: mapSeries().concat(D.lines.map(l => ({
+      type: 'spline3d', name: l.name, color: l.color, splineResolution: 8, monotoneY: true,
+      data: l.paths.flatMap((path, i) => (i ? [null] : []).concat(path.map(p => p ? { x: X(p), y: p.d, z: Z(p), custom: p } : null)))
+    })))
+  });
+}
+
+// Hover: our own hit test on the drawn 3D curves (no tooltip). Near a line, its station
+// points appear; near a station point, its name appears beside it.
+let hot = null, hotPt = null, label = null;
+function markers(s, on) { if (s.markerGroup) s.markerGroup.attr({ visibility: on ? 'inherit' : 'hidden' }); }
+function hideAll() { if (chart) chart.series.forEach(s => markers(s, false)); }
+function setHot(s) {
+  if (s === hot) return;
+  hot = s;
+  chart.series.forEach(x => { markers(x, x === s); if (!x.options.isMap) x.setState(s ? (x === s ? 'hover' : 'inactive') : ''); });
+}
+function setPt(p) {
+  if (p === hotPt) return;
+  if (hotPt && hotPt.graphic) hotPt.setState('');
+  hotPt = p;
+  if (label) label = label.destroy();
+  if (!p) return;
+  p.setState('hover');
+  const c = p.custom, x = chart.plotLeft + p.plotX, y = chart.plotTop + p.plotY;
+  label = chart.renderer.label(esc(c.n) + '<span style="color:#B7BFCB"> · ' + esc(what(c)) + '</span>', x, y - 40, 'rect', void 0, void 0, true)
+    .attr({ fill: 'rgba(10,13,19,0.94)', stroke: p.series.color, 'stroke-width': 1.5, r: 6, padding: 7, zIndex: 20 })
+    .css({ color: '#fff', fontSize: '13px', fontWeight: '600', pointerEvents: 'none' }).add();
+  const w = label.width || 0;
+  label.attr({ x: Math.max(4, Math.min(chart.chartWidth - w - 4, x - w / 2)) });
+}
+function segDist(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
+  let t = l ? ((px - ax) * dx + (py - ay) * dy) / l : 0; t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+}
+function hitTest(mx, my) {
+  let best = null, bd = 9;
+  chart.series.forEach(s => {
+    if (!s.visible || !s.graphPath || s.options.isMap) return;
+    let prev = null;
+    for (const seg of s.graphPath) {
+      const cur = [seg[1], seg[2]];
+      if (seg[0] === 'L' && prev) { const d = segDist(mx, my, prev[0], prev[1], cur[0], cur[1]); if (d < bd) { bd = d; best = s; } }
+      prev = cur;
+    }
+  });
+  // Keep the current line while the pointer is on one of its stations
+  if (!best && hot) best = hot.points.some(p => p.plotX !== undefined && Math.hypot(mx - p.plotX, my - p.plotY) < 10) ? hot : null;
+  setHot(best);
+  let pt = null, pd = 9;
+  if (best) best.points.forEach(p => { if (p.isNull || p.plotX === undefined) return; const d = Math.hypot(mx - p.plotX, my - p.plotY); if (d < pd) { pd = d; pt = p; } });
+  setPt(pt);
+}
+let dragging = false;
+$('c3d').addEventListener('mousemove', (e) => {
+  if (!chart || dragging) return;
+  const n = chart.pointer.normalize(e);
+  hitTest(n.chartX - chart.plotLeft, n.chartY - chart.plotTop);
+});
+$('c3d').addEventListener('mouseleave', () => { if (chart) { setPt(null); setHot(null); } });
+window.__hitTest = (x, y) => hitTest(x, y);
+
+// Same scale east-west and north-south: depth of the 3D box follows the map's shape
+function fit() {
+  const c = this || chart;
+  const depth = c.plotWidth * (zr[1] - zr[0] + 2) / (xr[1] - xr[0] + 2);
+  if (Math.abs(depth - c.options.chart.options3d.depth) > 2) {
+    setTimeout(() => c.update({ chart: { options3d: { depth } } }), 0);
+  }
+}
+
+function drag(e0) {
+  const e = chart.pointer.normalize(e0), x0 = e.chartX, y0 = e.chartY, a0 = state.a, b0 = state.b;
+  dragging = true; setPt(null); setHot(null);
+  const move = (ev) => {
+    const n = chart.pointer.normalize(ev.touches ? ev.touches[0] : ev);
+    state.b = b0 + (x0 - n.chartX) / 4;
+    state.a = Math.max(-5, Math.min(88, a0 + (n.chartY - y0) / 4));
+    chart.update({ chart: { options3d: { alpha: state.a, beta: state.b } } }, true, false, false);
+    document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  };
+  const up = () => { dragging = false; ['mousemove', 'touchmove'].forEach(t => document.removeEventListener(t, move)); ['mouseup', 'touchend'].forEach(t => document.removeEventListener(t, up)); };
+  document.addEventListener('mousemove', move); document.addEventListener('touchmove', move, { passive: true });
+  document.addEventListener('mouseup', up); document.addEventListener('touchend', up);
+}
+$('c3d').addEventListener('mousedown', (e) => { if (e.target.closest('.highcharts-legend')) return; drag(e); });
+$('c3d').addEventListener('touchstart', (e) => { if (e.target.closest('.highcharts-legend')) return; drag(e.touches[0]); }, { passive: true });
+
+document.querySelectorAll('#views button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#views button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  state.a = +b.dataset.a; state.b = +b.dataset.b;
+  chart.update({ chart: { options3d: { alpha: state.a, beta: state.b } } }, true, false, reduce ? false : { duration: 500 });
+}));
+const toggle = (id, key, opt) => $(id).addEventListener('click', () => {
+  state[key] = !state[key]; $(id).setAttribute('aria-pressed', String(state[key]));
+  chart.update({ plotOptions: { series: { [opt]: { enabled: state[key] } } } });
+});
+toggle('o-drop', 'drop', 'dropLines');
+toggle('o-floor', 'floor', 'floorProjection');
+
+// Figures and the two charts below the 3D view
+const uniq = (arr) => new Set(arr.map(p => p.n + '|' + p.lon.toFixed(3) + '|' + p.lat.toFixed(3))).size;
+const axisStyle = { color: '#B7BFCB', fontSize: '12px' };
+const tipStyle = { backgroundColor: 'rgba(10,13,19,0.96)', borderColor: '#2a3444', style: { color: '#EEF2F7' } };
+const base2 = { backgroundColor: 'transparent', style: { fontFamily: 'Archivo, system-ui, sans-serif' }, spacing: [14, 14, 10, 6] };
+if (!LEVELS) {
+  const deepest = P.reduce((a, b) => (b.d < a.d ? b : a));
+  const highest = P.reduce((a, b) => (b.d > a.d ? b : a));
+  const stats = [
+    [m1(-deepest.d) + ' m', `below the street at ${deepest.n} (${deepest.line})`],
+    [String(uniq(P)), 'stations drawn, all with a published depth'],
+    [String(uniq(P.filter(p => p.d <= -20))), 'stations 20 m or more below the street'],
+    [(highest.d > 0 ? '+' : '') + m1(highest.d) + ' m', `highest platform: ${highest.n} (${highest.line})`]
+  ];
+  $('stats').innerHTML = stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
+
+  const byStation = new Map();
+  P.forEach(p => { const o = byStation.get(p.n); if (!o || p.d < o.d) byStation.set(p.n, p); });
+  const top = [...byStation.values()].sort((a, b) => a.d - b.d).slice(0, 15);
+  Highcharts.chart('deep', {
+    chart: Object.assign({ type: 'bar' }, base2), title: { text: null }, credits: { enabled: false }, legend: { enabled: false },
+    xAxis: { categories: top.map(p => p.n), labels: { style: axisStyle }, lineColor: '#1E2632', tickLength: 0 },
+    yAxis: { title: { text: null }, labels: { style: { color: '#8A93A1' }, format: '{value} m' }, gridLineColor: '#1E2632' },
+    tooltip: Object.assign({ formatter() { const p = this.point.custom; return `<b>${esc(p.n)}</b><br>${esc(p.line)}: ${below(p.d)}`; } }, tipStyle),
+    plotOptions: { bar: { borderWidth: 0, borderRadius: 3, dataLabels: { enabled: true, format: '{y:.1f} m', style: { color: '#EEF2F7', textOutline: 'none', fontWeight: '500' } } } },
+    series: [{ name: 'Depth', data: top.map(p => ({ y: -p.d, color: p.color, custom: p })) }]
+  });
+
+  const lines = D.lines.map(l => {
+    const v = P.filter(p => p.line === l.name);
+    const lo = v.reduce((a, b) => (b.d < a.d ? b : a)), hi = v.reduce((a, b) => (b.d > a.d ? b : a));
+    return { name: l.name, color: l.color, lo, hi };
+  }).sort((a, b) => a.lo.d - b.lo.d);
+  Highcharts.chart('range', {
+    chart: Object.assign({ type: 'columnrange', inverted: true }, base2), title: { text: null }, credits: { enabled: false }, legend: { enabled: false },
+    xAxis: { categories: lines.map(l => l.name), labels: { style: axisStyle }, lineColor: '#1E2632', tickLength: 0 },
+    yAxis: { title: { text: null }, max: Math.max(10, Math.ceil(dMax / 10) * 10), endOnTick: false, labels: { style: { color: '#8A93A1' }, formatter() { return (this.value > 0 ? '+' : '') + String(this.value).replace('-', '−') + ' m'; } }, gridLineColor: '#1E2632',
+      plotLines: [{ value: 0, color: '#8A93A1', width: 1, zIndex: 3, label: { text: 'street', style: { color: '#8A93A1' }, rotation: 0, y: -4, x: 4 } }] },
+    tooltip: Object.assign({ formatter() { const l = lines[this.point.index]; return `<b>${esc(l.name)}</b><br>Deepest: ${esc(l.lo.n)}, ${below(l.lo.d)}<br>Highest: ${esc(l.hi.n)}, ${below(l.hi.d)}`; } }, tipStyle),
+    plotOptions: { columnrange: { borderWidth: 0, borderRadius: 4, pointPadding: 0.12, groupPadding: 0 } },
+    series: [{ name: 'Depth range', data: lines.map(l => ({ low: l.lo.d, high: l.hi.d, color: l.color })) }]
+  });
+} else {
+  // Level mode: one station counted once per level it has platforms on
+  const st = new Map();
+  P.forEach(p => st.set(p.n + '|' + p.lon.toFixed(3) + '|' + p.lat.toFixed(3) + '|' + p.d, p));
+  const S = [...st.values()];
+  const n = uniq(P), under = uniq(P.filter(p => p.d < 0)), above = uniq(P.filter(p => p.d > 0)), meas = uniq(P.filter(p => p.m != null));
+  const stats = [
+    [String(n), 'stations drawn'],
+    [Math.round(under / n * 100) + '%', 'have platforms below the street'],
+    [Math.round(above / n * 100) + '%', 'have platforms above the street'],
+    [String(meas), 'also have a measured depth (in their labels)']
+  ];
+  $('stats').innerHTML = stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
+  const cols = CFG.levelColors;
+  Highcharts.chart('deep', {
+    chart: Object.assign({ type: 'bar' }, base2), title: { text: null }, credits: { enabled: false }, legend: { enabled: false },
+    xAxis: { categories: LEVELS.slice().reverse().map(l => l[1]), labels: { style: axisStyle }, lineColor: '#1E2632', tickLength: 0 },
+    yAxis: { title: { text: null }, labels: { style: { color: '#8A93A1' } }, gridLineColor: '#1E2632' },
+    tooltip: { enabled: false },
+    plotOptions: { bar: { borderWidth: 0, borderRadius: 3, colorByPoint: true, colors: LEVELS.slice().reverse().map(l => cols[l[0]]), dataLabels: { enabled: true, style: { color: '#EEF2F7', textOutline: 'none', fontWeight: '500' } } } },
+    series: [{ name: 'Stations', data: LEVELS.slice().reverse().map(l => S.filter(p => p.d === l[0]).length) }]
+  });
+  Highcharts.chart('range', {
+    chart: Object.assign({ type: 'bar' }, base2), title: { text: null }, credits: { enabled: false },
+    legend: { itemStyle: { color: '#B7BFCB', fontWeight: '500' }, itemHoverStyle: { color: '#fff' }, reversed: false },
+    xAxis: { categories: D.lines.map(l => l.name), labels: { style: axisStyle }, lineColor: '#1E2632', tickLength: 0 },
+    yAxis: { title: { text: null }, max: 100, labels: { style: { color: '#8A93A1' }, format: '{value}%' }, gridLineColor: '#1E2632', reversedStacks: false },
+    tooltip: Object.assign({ shared: false, pointFormat: '<span style="color:{point.color}">●</span> {series.name}: <b>{point.y}</b> stations ({point.percentage:.0f}%)' }, tipStyle),
+    plotOptions: { bar: { stacking: 'percent', borderWidth: 0, groupPadding: 0.08 } },
+    series: LEVELS.map(l => ({ name: l[1], color: cols[l[0]],
+      data: D.lines.map(line => P.filter(p => p.line === line.name && p.d === l[0]).length) }))
+  });
+}
+
+build();
+let lastW = $('c3d').clientWidth;
+const ro = new ResizeObserver(() => { const w = $('c3d').clientWidth; if (w !== lastW) { lastW = w; build(); } });
+ro.observe($('c3d'));
+}
+</script>
+</body>
+</html>

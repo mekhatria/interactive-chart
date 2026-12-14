@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="https://mekhatria.github.io/interactive-chart/assets/logo.svg">
+<link rel="apple-touch-icon" href="https://mekhatria.github.io/interactive-chart/assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beijing's Subway in 3D: Which Floor Every Platform Is On</title>
+<link rel="canonical" href="https://mekhatria.github.io/interactive-chart/transport/beijing-subway-3d/">
+<meta name="description" content="Every Beijing Subway line in a 3D chart you can turn, with each platform on the floor it occupies, from B5 below the street to elevated: most are two floors down, 14 stations reach B4 or B5.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Interactive Charts">
+<meta property="og:title" content="Beijing's Subway in 3D: Which Floor Every Platform Is On">
+<meta property="og:description" content="Every Beijing Subway line in a 3D chart you can turn, with each platform on the floor it occupies, from B5 below the street to elevated: most are two floors down, 14 stations reach B4 or B5.">
+<meta property="og:url" content="https://mekhatria.github.io/interactive-chart/transport/beijing-subway-3d/">
+<meta property="og:image" content="https://mekhatria.github.io/interactive-chart/thumbs/beijing-subway-3d.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="450">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Mustapha Mekhatria">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--page:#05070B;--card:#0A0D13;--panel:#0F141C;--line:#1E2632;--ink:#EEF2F7;--muted:#8A93A1;--soft:#B7BFCB}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;padding:24px 16px 40px}
+main{max-width:1320px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 28px 20px}
+@media (max-width:600px){.card{padding:18px 14px 14px}}
+h1{margin:0;font-stretch:62%;font-weight:700;font-size:clamp(32px,4.6vw,54px);line-height:1.02;color:#fff;text-shadow:0 0 2px rgba(255,255,255,.7),0 0 18px rgba(220,230,255,.3)}
+.lede{margin:10px 0 0;max-width:860px;font-size:15px;line-height:1.5;color:var(--soft)}
+h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hint{font-weight:400;letter-spacing:0;text-transform:none;color:var(--soft);margin-left:6px}
+footer{margin-top:16px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+footer a{color:var(--soft)}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-top:16px}
+.stats{display:flex;flex-wrap:wrap;gap:22px}.stats b{display:block;font-stretch:70%;font-size:30px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}.stats span{font-size:12px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:36px}
+.chips button[aria-pressed="true"]{background:#E9EEF5;color:#0A0D13;border-color:#E9EEF5;font-weight:600}
+.panel{margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stage{margin-top:12px;background:radial-gradient(ellipse at 50% 40%,#101826 0%,#070A10 75%);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
+#c3d{height:min(720px,80vh);min-height:460px;touch-action:none;cursor:grab}
+#c3d:active{cursor:grabbing}
+.drag{position:absolute;right:14px;bottom:10px;font-size:12px;color:var(--muted);pointer-events:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.two>*{min-width:0}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+#deep,#range{height:460px}
+.note{font-size:13px;line-height:1.5;color:var(--soft);margin:8px 0 0;max-width:900px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.ctl>span{font-size:12px;color:var(--muted)}
+html.thumb,html.thumb body{margin:0;padding:0;overflow:hidden;background:#070A10}
+html.thumb .home-nav,html.thumb .card>*:not(.stage),html.thumb .drag{display:none!important}
+html.thumb main,html.thumb .card{max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none}
+html.thumb .stage{position:fixed;inset:0;margin:0;border:0;border-radius:0;overflow:hidden}
+html.thumb #c3d{width:100vw;height:100vh;min-height:0}
+</style>
+<style>.home-nav{position:sticky;top:12px;z-index:50;max-width:1320px;margin:0 auto 14px;font:500 14px/1.4 "Archivo",system-ui,sans-serif}.home-nav a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 13px;border:0;border-radius:999px;font-weight:650;font-size:14.5px;letter-spacing:.01em;background:#2F6FEF;box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 4px 14px rgba(0,0,0,.45)}.home-nav a:hover{background:#3D7BFF}.home-nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}@media (max-width:1000px){.home-nav{position:static}}</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Site"><a href="https://mekhatria.github.io/interactive-chart/transport/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>All transport charts</span></a></nav>
+
+<main>
+  <div class="card">
+    <h1>Beijing's Subway in 3D: Which Floor Every Platform Is On</h1>
+    <p class="lede">Every Beijing Subway line, with each platform drawn on the floor it occupies: B1 to B5 below the street, at grade, or elevated. Most platforms are two floors down, on B2. Fourteen stations have a platform on B4 or B5, among them Dongsi Shitiao and Workers' Stadium on B5. Beijing publishes floors, not depths, so the height here is a floor, not metres. Drag the chart to turn it.</p>
+
+    <div class="top">
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="ctl">
+      <span>View</span>
+      <div class="chips" id="views">
+        <button data-a="16" data-b="-24" aria-pressed="true">3D</button>
+        <button data-a="0" data-b="0" aria-pressed="false">From the south</button>
+        <button data-a="0" data-b="90" aria-pressed="false">From the east</button>
+        <button data-a="88" data-b="0" aria-pressed="false">From above</button>
+      </div>
+      <span>Show</span>
+      <div class="chips">
+        <button id="o-drop" aria-pressed="true">Shafts to the street</button>
+        <button id="o-floor" aria-pressed="true">Street-level map</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div id="c3d" role="img" aria-label="3D chart of the Beijing Subway: each platform is placed on its floor, from B5 underground to elevated."></div>
+      <div class="drag">Hover a line to see its stations · drag to turn · click a line in the legend to hide it</div>
+    </div>
+    <p class="note">Height is the floor each platform is on, not to scale: B1 to B5 below the street, at grade, or elevated. For 34 stations a depth in metres has been published, usually the depth of the bottom of the station structure, which is a few metres below the platform; hover a station to see it. Stations whose floor is not published are left out, so some lines have gaps.</p>
+
+    <div class="two">
+      <div><h2>Platforms by floor <span class="hint">· a station is counted once per floor</span></h2>
+        <div class="panel"><div id="deep" role="img" aria-label="Bar chart of the deepest stations"></div></div></div>
+      <div><h2>Each line by floor <span class="hint">· share of its platforms</span></h2>
+        <div class="panel"><div id="range" role="img" aria-label="Range chart of the shallowest and deepest station on each line"></div></div></div>
+    </div>
+
+    <footer>Floors and structure: Chinese Wikipedia, <a href="https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&amp;oldid=96032622">list of Beijing Subway stations</a> (revision 96032622) and each station's article (station layout and infobox), CC BY-SA 4.0. Structure depths in metres come from figures in those articles with their cited references (news reports, journals, tender and environmental documents); uncited infobox depths are not used. Stations shown as semi-underground are drawn at grade.
+      · Station positions, the order of stations on each line: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), retrieved 14 December 2026. Lines are drawn as curves through the stations, not along the exact tunnels; depth between two stations is not measured.
+      · 3D lines drawn with a spline3d series built on <a href="https://www.highcharts.com" target="_blank" rel="noopener">Highcharts</a> 3D.
+    </footer>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.1/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.1/highcharts-more.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.1/highcharts-3d.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.1/modules/accessibility.js"></script>
+<script src="../../assets/highcharts-line3d.js"></script>
+<script>
+{
+const D = {"lines":[{"name":"Line 1","color":"#A12830","paths":[[null,{"n":"Huazhuang","zh":"花庄","d":-2,"lv":"Underground, floor B2","lon":116.68918,"lat":39.85534},{"n":"Tu Qiao","zh":"土桥","d":0,"lv":"At grade","lon":116.68028,"lat":39.87077},{"n":"Linheli","zh":"临河里","d":1,"lv":"Elevated","lon":116.67287,"lat":39.87431},{"n":"Liyuan","zh":"梨园","d":1,"lv":"Elevated","lon":116.66274,"lat":39.88256},{"n":"Jiukeshu","zh":"九棵树","d":1,"lv":"Elevated","lon":116.65163,"lat":39.88918},{"n":"Guoyuan","zh":"果园","d":1,"lv":"Elevated","lon":116.64076,"lat":39.8923},{"n":"Tongzhou Beiyuan","zh":"通州北苑","d":1,"lv":"Elevated","lon":116.63144,"lat":39.90272},{"n":"Bali Qiao","zh":"八里桥","d":1,"lv":"Elevated","lon":116.61278,"lat":39.90509},{"n":"Guaanzhuang","zh":"管庄","d":1,"lv":"Elevated","lon":116.59314,"lat":39.9081},{"n":"Shuang Qiao","zh":"双桥","d":1,"lv":"Elevated","lon":116.57098,"lat":39.90909},{"n":"Communication Univ. of China","zh":"传媒大学","d":0,"lv":"At grade","lon":116.54884,"lat":39.90807},{"n":"Gaobeidian","zh":"高碑店","d":1,"lv":"Elevated","lon":116.52554,"lat":39.90827},{"n":"Sihui Dong (E)","zh":"四惠东","d":0,"lv":"At grade","lon":116.50948,"lat":39.90724},{"n":"Sihui","zh":"四惠","d":0,"lv":"At grade","lon":116.48939,"lat":39.90771},{"n":"Dawang Lu","zh":"大望路","d":-2,"lv":"Underground, floor B2","lon":116.46949,"lat":39.907},{"n":"Guomao","zh":"国贸","d":-2,"lv":"Underground, floor B2","m":-16.85,"mm":"excavation_depth","lon":116.45329,"lat":39.90709},{"n":"Yong'an Li","zh":"永安里","d":-2,"lv":"Underground, floor B2","lon":116.44415,"lat":39.90714},{"n":"Jianguomen","zh":"建国门","d":-2,"lv":"Underground, floor B2","lon":116.42872,"lat":39.90721},{"n":"Dongdan","zh":"东单","d":-3,"lv":"Underground, floor B3","lon":116.41397,"lat":39.90696},null,{"n":"Tian'anmendong","zh":"天安门东","d":-3,"lv":"Underground, floor B3","lon":116.39491,"lat":39.90641},{"n":"Tian'anmenxi","zh":"天安门西","d":-2,"lv":"Underground, floor B2","lon":116.38516,"lat":39.90604},{"n":"Xidan","zh":"西单","d":-2,"lv":"Underground, floor B2","lon":116.36992,"lat":39.90583},{"n":"Fuxingmen","zh":"复兴门","d":-3,"lv":"Underground, floor B3","lon":116.35132,"lat":39.90588},{"n":"Nanlishi Lu","zh":"南礼士路","d":-2,"lv":"Underground, floor B2","lon":116.34657,"lat":39.90592},null,{"n":"Military Museum","zh":"军事博物馆","d":-2,"lv":"Underground, floor B2","lon":116.31782,"lat":39.90619},{"n":"Gongzhufen","zh":"公主坟","d":-2,"lv":"Underground, floor B2","lon":116.30412,"lat":39.90622},{"n":"Wanshou Lu","zh":"万寿路","d":-2,"lv":"Underground, floor B2","lon":116.28877,"lat":39.90626},{"n":"Wukesong","zh":"五棵松","d":-2,"lv":"Underground, floor B2","lon":116.26803,"lat":39.90626},{"n":"Yuquan Lu","zh":"玉泉路","d":-2,"lv":"Underground, floor B2","lon":116.2469,"lat":39.90623},null,null,{"n":"Pingguoyuan","zh":"苹果园","d":-2,"lv":"Underground, floor B2","lon":116.17196,"lat":39.92485}]]},{"name":"Line 2","color":"#00529b","paths":[[{"n":"Xizhimen","zh":"西直门","d":-3,"lv":"Underground, floor B3","lon":116.3494,"lat":39.93914},{"n":"Jishuitan","zh":"积水潭","d":-2,"lv":"Underground, floor B2","lon":116.36706,"lat":39.94727},{"n":"Gulou Dajie","zh":"鼓楼大街","d":-2,"lv":"Underground, floor B2","lon":116.38792,"lat":39.94748},{"n":"Anding Men","zh":"安定门","d":-2,"lv":"Underground, floor B2","lon":116.40207,"lat":39.94761},{"n":"Yonghegong Lama Temple","zh":"雍和宫","d":-2,"lv":"Underground, floor B2","lon":116.41155,"lat":39.94787},{"n":"Dongzhimen","zh":"东直门","d":-2,"lv":"Underground, floor B2","lon":116.42761,"lat":39.9397},{"n":"Dongsi Shitiao","zh":"东四十条","d":-2,"lv":"Underground, floor B2","lon":116.42792,"lat":39.93229},{"n":"Chaoyang Men","zh":"朝阳门","d":-2,"lv":"Underground, floor B2","lon":116.4283,"lat":39.92305},{"n":"Jianguomen","zh":"建国门","d":-1,"lv":"Underground, floor B1","lon":116.42949,"lat":39.90717},{"n":"Beijing Zhan (Beijing Railway Station)","zh":"北京站","d":-2,"lv":"Underground, floor B2","lon":116.42094,"lat":39.90364},{"n":"Chongwen Men","zh":"崇文门","d":-2,"lv":"Underground, floor B2","lon":116.4107,"lat":39.89974},null,{"n":"Heping Men","zh":"和平门","d":-2,"lv":"Underground, floor B2","lon":116.37799,"lat":39.89876},{"n":"Xuanwu Men","zh":"宣武门","d":-2,"lv":"Underground, floor B2","lon":116.36803,"lat":39.89845},{"n":"Changchun Jie","zh":"长椿街","d":-2,"lv":"Underground, floor B2","lon":116.35721,"lat":39.89811},{"n":"Fuxingmen","zh":"复兴门","d":-2,"lv":"Underground, floor B2","lon":116.35056,"lat":39.90583},{"n":"Fucheng Men","zh":"阜成门","d":-2,"lv":"Underground, floor B2","lon":116.35013,"lat":39.92231},{"n":"Chegongzhuang","zh":"车公庄","d":-2,"lv":"Underground, floor B2","lon":116.34974,"lat":39.93101},{"n":"Xizhimen","zh":"西直门","d":-3,"lv":"Underground, floor B3","lon":116.3494,"lat":39.93914}]]},{"name":"Line 3","color":"#D90627","paths":[[{"n":"Dongbabei","zh":"东坝北","d":-2,"lv":"Underground, floor B2","lon":116.55193,"lat":39.97473},{"n":"Dongba","zh":"东坝","d":-2,"lv":"Underground, floor B2","lon":116.54128,"lat":39.96465},{"n":"Dongbanan","zh":"东坝南","d":-2,"lv":"Underground, floor B2","lon":116.54107,"lat":39.95079},{"n":"Yaojiayuan","zh":"姚家园","d":-2,"lv":"Underground, floor B2","lon":116.52128,"lat":39.94667},{"n":"Chaoyang Railway Station","zh":"朝阳站","d":-3,"lv":"Underground, floor B3","lon":116.49983,"lat":39.943},null,{"n":"Chaoyang Park","zh":"朝阳公园","d":-3,"lv":"Underground, floor B3","lon":116.4734,"lat":39.93248},{"n":"Tuanjiehu","zh":"团结湖","d":-3,"lv":"Underground, floor B3","lon":116.45546,"lat":39.93243},{"n":"Workers' Stadium","zh":"工人体育场","d":-5,"lv":"Underground, floor B5","lon":116.44485,"lat":39.93241},{"n":"Dongsi Shitiao","zh":"东四十条","d":-5,"lv":"Underground, floor B5","lon":116.42802,"lat":39.93231}]]},{"name":"Line 4","color":"#008994","paths":[[{"n":"Anheqiao Bei (N)","zh":"安河桥北","d":0,"lv":"At grade","lon":116.26398,"lat":40.01103},{"n":"Beigongmen","zh":"北宫门","d":-2,"lv":"Underground, floor B2","lon":116.27134,"lat":40.00116},{"n":"Xi Yuan","zh":"西苑","d":-2,"lv":"Underground, floor B2","lon":116.28551,"lat":39.99665},{"n":"Yuanmingyuan Park","zh":"圆明园","d":-2,"lv":"Underground, floor B2","lon":116.3037,"lat":39.99824},{"n":"Peking Univ. East Gate","zh":"北京大学东门","d":-2,"lv":"Underground, floor B2","lon":116.30959,"lat":39.99081},{"n":"Zhongguancun","zh":"中关村","d":-2,"lv":"Underground, floor B2","lon":116.31025,"lat":39.98269},{"n":"Haidian Huangzhuang","zh":"海淀黄庄","d":-2,"lv":"Underground, floor B2","lon":116.31143,"lat":39.97471},{"n":"Renmin Univ.","zh":"人民大学","d":-2,"lv":"Underground, floor B2","lon":116.31562,"lat":39.96576},{"n":"Weigongcun","zh":"魏公村","d":-2,"lv":"Underground, floor B2","lon":116.31707,"lat":39.95633},{"n":"Guojia Tushuguan (National Library)","zh":"国家图书馆","d":-2,"lv":"Underground, floor B2","lon":116.31887,"lat":39.94182},{"n":"Dongwuyuan (Beijing Zoo)","zh":"动物园","d":-3,"lv":"Underground, floor B3","m":-29.0,"mm":"base_slab_depth_approx","lon":116.33272,"lat":39.93689},{"n":"Xizhimen","zh":"西直门","d":-4,"lv":"Underground, floor B4","lon":116.34933,"lat":39.93909},{"n":"Xinjie Kou","zh":"新街口","d":-2,"lv":"Underground, floor B2","lon":116.36134,"lat":39.93938},{"n":"Ping'anli","zh":"平安里","d":-2,"lv":"Underground, floor B2","lon":116.36639,"lat":39.93232},{"n":"Xisi","zh":"西四","d":-2,"lv":"Underground, floor B2","lon":116.36672,"lat":39.92255},{"n":"Lingjing Hutong","zh":"灵境胡同","d":-2,"lv":"Underground, floor B2","lon":116.36716,"lat":39.91495},{"n":"Xidan","zh":"西单","d":-3,"lv":"Underground, floor B3","lon":116.36766,"lat":39.90575},{"n":"Xuanwu Men","zh":"宣武门","d":-3,"lv":"Underground, floor B3","lon":116.36793,"lat":39.89839},{"n":"Caishi Kou","zh":"菜市口","d":-2,"lv":"Underground, floor B2","lon":116.36811,"lat":39.8879},{"n":"Taoranting","zh":"陶然亭","d":-2,"lv":"Underground, floor B2","lon":116.36808,"lat":39.87743},null,{"n":"Majiapu","zh":"马家堡","d":-2,"lv":"Underground, floor B2","lon":116.36509,"lat":39.85164},{"n":"Jiaomen Xi (W)","zh":"角门西","d":-2,"lv":"Underground, floor B2","lon":116.36485,"lat":39.8444},{"n":"Gongyi Xiqiao","zh":"公益西桥","d":-2,"lv":"Underground, floor B2","lon":116.36464,"lat":39.83527},null,{"n":"Xihong Men","zh":"西红门","d":1,"lv":"Elevated","lon":116.32265,"lat":39.78839},{"n":"Gaomidian Bei (N)","zh":"高米店北","d":-2,"lv":"Underground, floor B2","lon":116.32438,"lat":39.77303},{"n":"Gaomidian Nan (S)","zh":"高米店南","d":-2,"lv":"Underground, floor B2","lon":116.32558,"lat":39.76228},{"n":"Zaoyuan","zh":"枣园","d":-2,"lv":"Underground, floor B2","lon":116.32592,"lat":39.7518},{"n":"Qingyuan Lu","zh":"清源路","d":-2,"lv":"Underground, floor B2","lon":116.32625,"lat":39.74175},{"n":"Huangcun Xidajie","zh":"黄村西大街","d":-2,"lv":"Underground, floor B2","lon":116.32648,"lat":39.73042},{"n":"Huangcun Railway Station","zh":"黄村火车","d":-2,"lv":"Underground, floor B2","lon":116.32661,"lat":39.7215},{"n":"Yihezhuang","zh":"义和庄","d":-2,"lv":"Underground, floor B2","lon":116.31298,"lat":39.7111},{"n":"Biomedical Base","zh":"生物医药基地","d":-1,"lv":"Underground, floor B1","lon":116.31563,"lat":39.68512},{"n":"Tiangong Yuan","zh":"天宫院","d":-2,"lv":"Underground, floor B2","lon":116.31387,"lat":39.66899}]]},{"name":"Line 5","color":"#ae005f","paths":[[{"n":"Tiantongyuan Bei (N)","zh":"天通苑北","d":1,"lv":"Elevated","lon":116.40675,"lat":40.08209},{"n":"Tiantongyuan","zh":"天通苑","d":1,"lv":"Elevated","lon":116.40661,"lat":40.07378},{"n":"Tiantongyuan Nan (S)","zh":"天通苑南","d":1,"lv":"Elevated","lon":116.40649,"lat":40.06513},{"n":"Lishui Qiao","zh":"立水桥","d":0,"lv":"At grade","lon":116.40615,"lat":40.05164},{"n":"Lishuiqiao Nan (S)","zh":"立水桥南","d":1,"lv":"Elevated","lon":116.40828,"lat":40.04049},{"n":"Beiyuanlu Bei (N)","zh":"北苑路北","d":1,"lv":"Elevated","lon":116.41187,"lat":40.02902},{"n":"Datunludong","zh":"大屯路东","d":1,"lv":"Elevated","lon":116.41102,"lat":40.00254},{"n":"Huixin Xijie Beikou","zh":"惠新西街北口","d":-2,"lv":"Underground, floor B2","lon":116.41089,"lat":39.98618},{"n":"Huixin Xijie Nankou","zh":"惠新西街南口","d":-2,"lv":"Underground, floor B2","lon":116.41127,"lat":39.97596},{"n":"Heping Xiqiao","zh":"和平西桥","d":-2,"lv":"Underground, floor B2","lon":116.41171,"lat":39.96668},{"n":"Hepingli Beijie","zh":"和平里北街","d":-2,"lv":"Underground, floor B2","lon":116.41215,"lat":39.95739},{"n":"Yonghegong Lama Temple","zh":"雍和宫","d":-3,"lv":"Underground, floor B3","lon":116.41008,"lat":39.94697},{"n":"Beixinqiao","zh":"北新桥","d":-3,"lv":"Underground, floor B3","lon":116.4108,"lat":39.93941},{"n":"Zhangzizhong Lu","zh":"张自忠路","d":-2,"lv":"Underground, floor B2","lon":116.41121,"lat":39.93229},{"n":"Dongsi","zh":"东四","d":-3,"lv":"Underground, floor B3","m":-27.0,"mm":"max_base_slab_depth","lon":116.41157,"lat":39.92307},{"n":"Dengshi Kou","zh":"灯市口","d":-2,"lv":"Underground, floor B2","lon":116.41174,"lat":39.91541},{"n":"Dongdan","zh":"东单","d":-2,"lv":"Underground, floor B2","lon":116.41225,"lat":39.90687},{"n":"Chongwen Men","zh":"崇文门","d":-3,"lv":"Underground, floor B3","lon":116.41227,"lat":39.89949},{"n":"Ciqi Kou","zh":"磁器口","d":-2,"lv":"Underground, floor B2","lon":116.41254,"lat":39.8917},{"n":"Temple of Heaven East Gate","zh":"天坛东门","d":-2,"lv":"Underground, floor B2","lon":116.41448,"lat":39.88226},{"n":"Puhuangyu","zh":"蒲黄榆","d":-2,"lv":"Underground, floor B2","lon":116.41536,"lat":39.86412},{"n":"Liujiayao","zh":"刘家窑","d":-2,"lv":"Underground, floor B2","lon":116.41553,"lat":39.85594},{"n":"Songjiazhuang","zh":"宋家庄","d":-2,"lv":"Underground, floor B2","lon":116.42201,"lat":39.84436}]]},{"name":"Line 6","color":"#BB8900","paths":[[{"n":"Luyang","zh":"潞阳","d":-2,"lv":"Underground, floor B2","lon":116.75131,"lat":39.88882},{"n":"Lucheng","zh":"潞城","d":-2,"lv":"Underground, floor B2","lon":116.74192,"lat":39.90163},{"n":"Dongxia Yuan","zh":"东夏园","d":-2,"lv":"Underground, floor B2","lon":116.72744,"lat":39.90226},{"n":"Haojia Fu","zh":"郝家府","d":-2,"lv":"Underground, floor B2","lon":116.71136,"lat":39.90218},{"n":"Beiyunhe Dong (E)","zh":"北运河东","d":-2,"lv":"Underground, floor B2","lon":116.70182,"lat":39.90221},{"n":"Beiyunhe Xi (W)","zh":"北运河西","d":-2,"lv":"Underground, floor B2","lon":116.68222,"lat":39.90184},{"n":"Tongyun Men","zh":"通运门","d":-3,"lv":"Underground, floor B3","lon":116.66701,"lat":39.91003},{"n":"Tongzhou Beiguan","zh":"通州北关","d":-2,"lv":"Underground, floor B2","lon":116.6556,"lat":39.91747},{"n":"Wuzi Xueyuan Lu","zh":"物资学院路","d":-2,"lv":"Underground, floor B2","lon":116.6335,"lat":39.92596},{"n":"Caofang","zh":"草房","d":-2,"lv":"Underground, floor B2","lon":116.61027,"lat":39.92358},null,{"n":"Huangqu","zh":"黄渠","d":-2,"lv":"Underground, floor B2","lon":116.57305,"lat":39.92289},{"n":"Dalianpo","zh":"褡裢坡","d":-2,"lv":"Underground, floor B2","lon":116.55835,"lat":39.9227},{"n":"Qingnian Lu","zh":"青年路","d":-2,"lv":"Underground, floor B2","lon":116.51111,"lat":39.92179},{"n":"Shilipu","zh":"十里堡","d":-2,"lv":"Underground, floor B2","lon":116.49595,"lat":39.92171},{"n":"Jintai Lu","zh":"金台路","d":-2,"lv":"Underground, floor B2","lon":116.47248,"lat":39.92171},{"n":"Hujialou","zh":"呼家楼","d":-2,"lv":"Underground, floor B2","lon":116.45552,"lat":39.92197},{"n":"Dongdaqiao","zh":"东大桥","d":-2,"lv":"Underground, floor B2","lon":116.44555,"lat":39.92152},{"n":"Chaoyang Men","zh":"朝阳门","d":-3,"lv":"Underground, floor B3","lon":116.42741,"lat":39.92315},{"n":"Dongsi","zh":"东四","d":-4,"lv":"Underground, floor B4","m":-34.0,"mm":"max_base_slab_depth","lon":116.41025,"lat":39.92304},null,{"n":"Beihai Bei (N)","zh":"北海北","d":-2,"lv":"Underground, floor B2","lon":116.38021,"lat":39.93183},{"n":"Ping'anli","zh":"平安里","d":-3,"lv":"Underground, floor B3","lon":116.36517,"lat":39.93136},{"n":"Chegongzhuang","zh":"车公庄","d":-3,"lv":"Underground, floor B3","lon":116.34863,"lat":39.9311},{"n":"Chegongzhuang Xi (W)","zh":"车公庄西","d":-2,"lv":"Underground, floor B2","lon":116.33799,"lat":39.9311},{"n":"Erligou","zh":"二里沟","d":-3,"lv":"Underground, floor B3","lon":116.32731,"lat":39.93112},{"n":"Baishiqiaonan","zh":"白石桥南","d":-3,"lv":"Underground, floor B3","lon":116.3186,"lat":39.9313},{"n":"Huayuan Qiao","zh":"花园桥","d":-3,"lv":"Underground, floor B3","lon":116.30411,"lat":39.93118},{"n":"Cishou Si","zh":"慈寿寺","d":-3,"lv":"Underground, floor B3","lon":116.28858,"lat":39.93171},{"n":"Haidian Wuluju","zh":"海淀五路居","d":-2,"lv":"Underground, floor B2","lon":116.27089,"lat":39.93144},{"n":"Tiancun","zh":"田村","d":-2,"lv":"Underground, floor B2","m":-29.0,"mm":"base_slab_depth","lon":116.24689,"lat":39.92845},{"n":"Liaogongzhuang","zh":"廖公庄","d":-2,"lv":"Underground, floor B2","m":-23.0,"mm":"base_slab_depth_approx","lon":116.22088,"lat":39.93149},{"n":"Xihuangcun","zh":"西黄村","d":-2,"lv":"Underground, floor B2","lon":116.20062,"lat":39.93257},{"n":"Yangzhuang","zh":"杨庄","d":-2,"lv":"Underground, floor B2","m":-27.1,"mm":"max_structure_depth","lon":116.17955,"lat":39.92651},{"n":"Pingguoyuan","zh":"苹果园","d":-3,"lv":"Underground, floor B3","lon":116.17129,"lat":39.92442},null],[null,{"n":"Pingguoyuan","zh":"苹果园","d":-3,"lv":"Underground, floor B3","lon":116.17133,"lat":39.92432},{"n":"Yangzhuang","zh":"杨庄","d":-2,"lv":"Underground, floor B2","m":-27.1,"mm":"max_structure_depth","lon":116.17955,"lat":39.92641},{"n":"Xihuangcun","zh":"西黄村","d":-2,"lv":"Underground, floor B2","lon":116.20061,"lat":39.93241},{"n":"Liaogongzhuang","zh":"廖公庄","d":-2,"lv":"Underground, floor B2","m":-23.0,"mm":"base_slab_depth_approx","lon":116.22089,"lat":39.93137},{"n":"Tiancun","zh":"田村","d":-2,"lv":"Underground, floor B2","m":-29.0,"mm":"base_slab_depth","lon":116.24689,"lat":39.92835},{"n":"Haidian Wuluju","zh":"海淀五路居","d":-2,"lv":"Underground, floor B2","lon":116.27089,"lat":39.93133},{"n":"Cishou Si","zh":"慈寿寺","d":-3,"lv":"Underground, floor B3","lon":116.28859,"lat":39.93152},{"n":"Huayuan Qiao","zh":"花园桥","d":-3,"lv":"Underground, floor B3","lon":116.30411,"lat":39.93107},{"n":"Baishiqiaonan","zh":"白石桥南","d":-3,"lv":"Underground, floor B3","lon":116.31861,"lat":39.93121},{"n":"Erligou","zh":"二里沟","d":-3,"lv":"Underground, floor B3","lon":116.32731,"lat":39.93104},{"n":"Chegongzhuang Xi (W)","zh":"车公庄西","d":-2,"lv":"Underground, floor B2","lon":116.33799,"lat":39.93102},{"n":"Chegongzhuang","zh":"车公庄","d":-3,"lv":"Underground, floor B3","lon":116.34863,"lat":39.93095},{"n":"Ping'anli","zh":"平安里","d":-3,"lv":"Underground, floor B3","lon":116.36517,"lat":39.93128},{"n":"Beihai Bei (N)","zh":"北海北","d":-2,"lv":"Underground, floor B2","lon":116.38022,"lat":39.93178},null,{"n":"Dongsi","zh":"东四","d":-4,"lv":"Underground, floor B4","m":-34.0,"mm":"max_base_slab_depth","lon":116.41025,"lat":39.92292},{"n":"Chaoyang Men","zh":"朝阳门","d":-3,"lv":"Underground, floor B3","lon":116.4274,"lat":39.92303},{"n":"Dongdaqiao","zh":"东大桥","d":-2,"lv":"Underground, floor B2","lon":116.44557,"lat":39.92143},{"n":"Hujialou","zh":"呼家楼","d":-2,"lv":"Underground, floor B2","lon":116.45552,"lat":39.92192},{"n":"Jintai Lu","zh":"金台路","d":-2,"lv":"Underground, floor B2","lon":116.47248,"lat":39.92151},{"n":"Shilipu","zh":"十里堡","d":-2,"lv":"Underground, floor B2","lon":116.49558,"lat":39.92156},{"n":"Qingnian Lu","zh":"青年路","d":-2,"lv":"Underground, floor B2","lon":116.51113,"lat":39.92165},{"n":"Dalianpo","zh":"褡裢坡","d":-2,"lv":"Underground, floor B2","lon":116.55837,"lat":39.92264},{"n":"Huangqu","zh":"黄渠","d":-2,"lv":"Underground, floor B2","lon":116.57309,"lat":39.92278},null,{"n":"Caofang","zh":"草房","d":-2,"lv":"Underground, floor B2","lon":116.61033,"lat":39.92342},{"n":"Wuzi Xueyuan Lu","zh":"物资学院路","d":-2,"lv":"Underground, floor B2","lon":116.6335,"lat":39.9259},{"n":"Tongzhou Beiguan","zh":"通州北关","d":-2,"lv":"Underground, floor B2","lon":116.65546,"lat":39.91746},{"n":"Tongyun Men","zh":"通运门","d":-3,"lv":"Underground, floor B3","lon":116.6669,"lat":39.90993},{"n":"Beiyunhe Xi (W)","zh":"北运河西","d":-2,"lv":"Underground, floor B2","lon":116.68218,"lat":39.90173},{"n":"Beiyunhe Dong (E)","zh":"北运河东","d":-2,"lv":"Underground, floor B2","lon":116.70182,"lat":39.90203},{"n":"Haojia Fu","zh":"郝家府","d":-2,"lv":"Underground, floor B2","lon":116.71136,"lat":39.90209},{"n":"Dongxia Yuan","zh":"东夏园","d":-2,"lv":"Underground, floor B2","lon":116.72744,"lat":39.90218},{"n":"Lucheng","zh":"潞城","d":-2,"lv":"Underground, floor B2","lon":116.74188,"lat":39.90152},{"n":"Luyang","zh":"潞阳","d":-2,"lv":"Underground, floor B2","lon":116.75086,"lat":39.88891}]]},{"name":"Line 7","color":"#FFC66E","paths":[[null,{"n":"Huazhuang","zh":"花庄","d":-2,"lv":"Underground, floor B2","lon":116.689,"lat":39.85539},{"n":"Gaoloujin","zh":"高楼金","d":-2,"lv":"Underground, floor B2","lon":116.67953,"lat":39.86167},{"n":"Qunfang","zh":"群芳","d":-2,"lv":"Underground, floor B2","lon":116.66471,"lat":39.86237},{"n":"Wansheng Dong (E)","zh":"万盛东","d":-2,"lv":"Underground, floor B2","lon":116.65091,"lat":39.86238},{"n":"Wansheng Xi (W)","zh":"万盛西","d":-2,"lv":"Underground, floor B2","lon":116.62671,"lat":39.86246},{"n":"Heizhuanghu","zh":"黑庄户","d":-2,"lv":"Underground, floor B2","lon":116.59277,"lat":39.85776},{"n":"Langxinzhuang","zh":"郎辛庄","d":-2,"lv":"Underground, floor B2","lon":116.56409,"lat":39.85557},{"n":"Huangchang","zh":"黄厂","d":-2,"lv":"Underground, floor B2","lon":116.54752,"lat":39.84802},{"n":"Jiaohua Chang","zh":"焦化厂","d":-2,"lv":"Underground, floor B2","lon":116.53165,"lat":39.85434},{"n":"Shuanghe","zh":"双合","d":-2,"lv":"Underground, floor B2","m":-16.96,"mm":"base_slab_depth","lon":116.52236,"lat":39.85824},{"n":"Fatou","zh":"垡头","d":-2,"lv":"Underground, floor B2","lon":116.50571,"lat":39.85964},{"n":"Happy Valley","zh":"欢乐谷景区","d":-2,"lv":"Underground, floor B2","lon":116.49316,"lat":39.86565},{"n":"Nanlouzi Zhuang","zh":"南楼梓庄","d":-2,"lv":"Underground, floor B2","lon":116.49555,"lat":39.87333},{"n":"Huagong","zh":"化工","d":-2,"lv":"Underground, floor B2","lon":116.49759,"lat":39.88401},{"n":"Baiziwan","zh":"百子湾","d":-2,"lv":"Underground, floor B2","lon":116.49004,"lat":39.89144},{"n":"Dajiaoting","zh":"大郊亭","d":-2,"lv":"Underground, floor B2","lon":116.48135,"lat":39.89223},{"n":"Jiulongshan","zh":"九龙山","d":-3,"lv":"Underground, floor B3","lon":116.47143,"lat":39.89194},{"n":"Shuangjing","zh":"双井","d":-2,"lv":"Underground, floor B2","lon":116.45523,"lat":39.89214},{"n":"Guangqumen Wai","zh":"广渠门外","d":-2,"lv":"Underground, floor B2","lon":116.44305,"lat":39.89237},{"n":"Guangqumen Nei","zh":"广渠门内","d":-2,"lv":"Underground, floor B2","m":-18.1,"mm":"base_slab_depth","lon":116.42773,"lat":39.89235},{"n":"Ciqi Kou","zh":"磁器口","d":-3,"lv":"Underground, floor B3","lon":116.41261,"lat":39.89179},{"n":"Qiaowan","zh":"桥湾","d":-2,"lv":"Underground, floor B2","lon":116.40132,"lat":39.89132},{"n":"Zhushi Kou","zh":"珠市口","d":-3,"lv":"Underground, floor B3","lon":116.39126,"lat":39.88977},{"n":"Hufangqiao","zh":"虎坊桥","d":-2,"lv":"Underground, floor B2","lon":116.37738,"lat":39.88846},{"n":"Caishi Kou","zh":"菜市口","d":-1,"lv":"Underground, floor B1","lon":116.36749,"lat":39.88803},{"n":"Guang'anmen Nei","zh":"广安门内","d":-2,"lv":"Underground, floor B2","lon":116.35174,"lat":39.88867},{"n":"Daguanying","zh":"达官营","d":-2,"lv":"Underground, floor B2","lon":116.33171,"lat":39.88828},{"n":"Wanzi","zh":"湾子","d":-2,"lv":"Underground, floor B2","lon":116.32136,"lat":39.88897},{"n":"Beijingxi Zhan (Beijing West Railway Station)","zh":"北京西站","d":-3,"lv":"Underground, floor B3","lon":116.31514,"lat":39.89354}]]},{"name":"Line 8","color":"#00997A","paths":[[{"n":"Yinghai","zh":"瀛海","d":1,"lv":"Elevated","lon":116.44277,"lat":39.75989},{"n":"Demao","zh":"德茂","d":1,"lv":"Elevated","lon":116.4351,"lat":39.7717},{"n":"Wufutang","zh":"五福堂","d":-2,"lv":"Underground, floor B2","lon":116.41692,"lat":39.78417},{"n":"Huojian Wanyuan","zh":"火箭万源","d":-2,"lv":"Underground, floor B2","lon":116.41243,"lat":39.7985},{"n":"Donggaodi","zh":"东高地","d":-2,"lv":"Underground, floor B2","lon":116.40236,"lat":39.80384},{"n":"Heyi","zh":"和义","d":-2,"lv":"Underground, floor B2","lon":116.39592,"lat":39.8141},{"n":"Dahongmen Nan (S)","zh":"大红门南","d":-2,"lv":"Underground, floor B2","lon":116.39491,"lat":39.83611},{"n":"Dahong Men","zh":"大红门","d":-3,"lv":"Underground, floor B3","lon":116.39451,"lat":39.8435},{"n":"Haihutun","zh":"海户屯","d":-2,"lv":"Underground, floor B2","lon":116.3941,"lat":39.85119},{"n":"Muxi Yuan","zh":"木樨园","d":-2,"lv":"Underground, floor B2","lon":116.39335,"lat":39.85871},{"n":"Yongdingmen Wai","zh":"永定门外","d":-4,"lv":"Underground, floor B4","m":-34.0,"mm":"max_structure_depth","lon":116.39313,"lat":39.86528},{"n":"Tianqiao","zh":"天桥","d":-2,"lv":"Underground, floor B2","lon":116.39259,"lat":39.88118},{"n":"Zhushi Kou","zh":"珠市口","d":-2,"lv":"Underground, floor B2","lon":116.39231,"lat":39.8891},null,null,null,{"n":"Zhongguo Meishuguan (National Art Museum)","zh":"中国美术馆","d":-2,"lv":"Underground, floor B2","lon":116.40464,"lat":39.92355},null,{"n":"Shichahai","zh":"什刹海","d":-2,"lv":"Underground, floor B2","lon":116.39009,"lat":39.93595},{"n":"Gulou Dajie","zh":"鼓楼大街","d":-3,"lv":"Underground, floor B3","m":-28.0,"mm":"burial_depth","lon":116.38769,"lat":39.94673},{"n":"Andeli Beijie","zh":"安德里北街","d":-2,"lv":"Underground, floor B2","lon":116.38861,"lat":39.95557},{"n":"Anhua Qiao","zh":"安华桥","d":-2,"lv":"Underground, floor B2","lon":116.38854,"lat":39.96712},{"n":"Beitucheng","zh":"北土城","d":-3,"lv":"Underground, floor B3","lon":116.38806,"lat":39.9764},{"n":"Aoti Zhongxin (Olympic Sports Center)","zh":"奥体中心","d":-2,"lv":"Underground, floor B2","lon":116.38769,"lat":39.98414},{"n":"Aolinpike Gongyuan (Olympic Park)","zh":"奥林匹克公园","d":-2,"lv":"Underground, floor B2","lon":116.38697,"lat":39.99933},{"n":"Senlin Gongyuan Nanmen (Forest Park South Gate)","zh":"森林公园南门","d":-2,"lv":"Underground, floor B2","lon":116.38652,"lat":40.0092},{"n":"Lincui Qiao","zh":"林萃桥","d":-2,"lv":"Underground, floor B2","lon":116.36679,"lat":40.02067},{"n":"Yongtaizhuang","zh":"永泰庄","d":-2,"lv":"Underground, floor B2","lon":116.3484,"lat":40.03669},{"n":"Xixiao Kou","zh":"西小口","d":-2,"lv":"Underground, floor B2","lon":116.34522,"lat":40.04608},{"n":"Yuxin","zh":"育新","d":-2,"lv":"Underground, floor B2","lon":116.34118,"lat":40.05835},null,{"n":"Huilongguan Dongdajie","zh":"回龙观东大街","d":-2,"lv":"Underground, floor B2","lon":116.35731,"lat":40.07972},{"n":"Pingxi Fu","zh":"平西府","d":-2,"lv":"Underground, floor B2","lon":116.34429,"lat":40.08871},{"n":"Yuzhi Lu","zh":"育知路","d":-2,"lv":"Underground, floor B2","lon":116.32044,"lat":40.08654},{"n":"Zhuxinzhuang","zh":"朱辛庄","d":1,"lv":"Elevated","lon":116.30764,"lat":40.103}]]},{"name":"Line 9","color":"#87D300","paths":[[{"n":"Guogongzhuang","zh":"郭公庄","d":-2,"lv":"Underground, floor B2","lon":116.29606,"lat":39.81338},{"n":"Fengtai Science Park","zh":"丰台科技园","d":-2,"lv":"Underground, floor B2","lon":116.29128,"lat":39.82377},{"n":"Keyi Lu","zh":"科怡路","d":-2,"lv":"Underground, floor B2","lon":116.29148,"lat":39.83088},{"n":"Fengtai Nanlu","zh":"丰台南路","d":-2,"lv":"Underground, floor B2","lon":116.29054,"lat":39.83957},{"n":"Fengtai Dongdajie","zh":"丰台东大街","d":-2,"lv":"Underground, floor B2","lon":116.28786,"lat":39.85417},{"n":"Qilizhuang","zh":"七里庄","d":-2,"lv":"Underground, floor B2","lon":116.28824,"lat":39.86602},{"n":"Liuli Qiao","zh":"六里桥","d":-2,"lv":"Underground, floor B2","lon":116.29814,"lat":39.8793},{"n":"Liuliqiao Dong (E)","zh":"六里桥东","d":-2,"lv":"Underground, floor B2","lon":116.30883,"lat":39.88569},{"n":"Beijingxi Zhan (Beijing West Railway Station)","zh":"北京西站","d":-3,"lv":"Underground, floor B3","lon":116.31528,"lat":39.89354},{"n":"Military Museum","zh":"军事博物馆","d":-3,"lv":"Underground, floor B3","lon":116.31537,"lat":39.90624},{"n":"Baiduizi","zh":"白堆子","d":-2,"lv":"Underground, floor B2","lon":116.31971,"lat":39.92257},{"n":"Baishiqiaonan","zh":"白石桥南","d":-2,"lv":"Underground, floor B2","lon":116.31943,"lat":39.93239},{"n":"Guojia Tushuguan (National Library)","zh":"国家图书馆","d":-2,"lv":"Underground, floor B2","lon":116.31906,"lat":39.94184}]]},{"name":"Line 10","color":"#178ABB","paths":[[{"n":"Xiju","zh":"西局","d":-3,"lv":"Underground, floor B3","lon":116.29779,"lat":39.86429},{"n":"Niwa","zh":"泥洼","d":-2,"lv":"Underground, floor B2","lon":116.29815,"lat":39.8572},{"n":"Fengtai Railway Station","zh":"丰台站","d":-2,"lv":"Underground, floor B2","lon":116.2983,"lat":39.84903},{"n":"Capital Univ. of Economics & Business","zh":"首经贸","d":-3,"lv":"Underground, floor B3","lon":116.31414,"lat":39.84314},{"n":"Jijiamiao","zh":"纪家庙","d":-2,"lv":"Underground, floor B2","lon":116.32735,"lat":39.84313},{"n":"Caoqiao","zh":"草桥","d":-3,"lv":"Underground, floor B3","lon":116.34541,"lat":39.84456},{"n":"Jiaomen Xi (W)","zh":"角门西","d":-3,"lv":"Underground, floor B3","lon":116.36504,"lat":39.84443},{"n":"Jiaomen Dong (E)","zh":"角门东","d":-2,"lv":"Underground, floor B2","lon":116.37891,"lat":39.8438},{"n":"Dahong Men","zh":"大红门","d":-2,"lv":"Underground, floor B2","lon":116.39348,"lat":39.84395},{"n":"Shiliuzhuang","zh":"石榴庄","d":-3,"lv":"Underground, floor B3","lon":116.40742,"lat":39.84445},{"n":"Songjiazhuang","zh":"宋家庄","d":-2,"lv":"Underground, floor B2","lon":116.42242,"lat":39.84464},{"n":"Chengshou Si","zh":"成寿寺","d":-2,"lv":"Underground, floor B2","lon":116.44215,"lat":39.84452},{"n":"Fenzhong Si","zh":"分钟寺","d":-2,"lv":"Underground, floor B2","lon":116.44761,"lat":39.85069},{"n":"Shilihe","zh":"十里河","d":-2,"lv":"Underground, floor B2","lon":116.45293,"lat":39.86444},{"n":"Panjia Yuan","zh":"潘家园","d":-2,"lv":"Underground, floor B2","m":-17.4,"mm":"base_slab_depth","lon":116.45508,"lat":39.8749},{"n":"Jingsong","zh":"劲松","d":-2,"lv":"Underground, floor B2","lon":116.45526,"lat":39.88312},{"n":"Shuangjing","zh":"双井","d":-3,"lv":"Underground, floor B3","lon":116.45534,"lat":39.89217},{"n":"Guomao","zh":"国贸","d":-3,"lv":"Underground, floor B3","lon":116.45599,"lat":39.90788},{"n":"Jintai Xizhao","zh":"金台夕照","d":-2,"lv":"Underground, floor B2","lon":116.45584,"lat":39.91595},{"n":"Hujialou","zh":"呼家楼","d":-3,"lv":"Underground, floor B3","lon":116.45575,"lat":39.92198},{"n":"Tuanjiehu","zh":"团结湖","d":-2,"lv":"Underground, floor B2","lon":116.45587,"lat":39.93224},{"n":"Agricultural Exhibition Center","zh":"农业展览馆","d":-2,"lv":"Underground, floor B2","lon":116.45636,"lat":39.94025},{"n":"Liangma Qiao","zh":"亮马桥","d":-2,"lv":"Underground, floor B2","lon":116.45638,"lat":39.94814},{"n":"Sanyuan Qiao","zh":"三元桥","d":-2,"lv":"Underground, floor B2","lon":116.45142,"lat":39.95976},{"n":"Taiyanggong","zh":"太阳宫","d":-2,"lv":"Underground, floor B2","lon":116.44122,"lat":39.97135},null,{"n":"Huixin Xijie Nankou","zh":"惠新西街南口","d":-1,"lv":"Underground, floor B1","lon":116.41124,"lat":39.97569},{"n":"Anzhenmen","zh":"安贞门","d":-2,"lv":"Underground, floor B2","lon":116.39918,"lat":39.97581},{"n":"Beitucheng","zh":"北土城","d":-2,"lv":"Underground, floor B2","lon":116.38796,"lat":39.97575},{"n":"Jiande Men","zh":"健德门","d":-2,"lv":"Underground, floor B2","lon":116.37494,"lat":39.97514},{"n":"Mudanyuan","zh":"牡丹园","d":-2,"lv":"Underground, floor B2","lon":116.36308,"lat":39.97496},{"n":"Xitucheng","zh":"西土城","d":-2,"lv":"Underground, floor B2","lon":116.34776,"lat":39.97495},{"n":"Zhichun Lu","zh":"知春路","d":-2,"lv":"Underground, floor B2","lon":116.33579,"lat":39.97523},{"n":"Zhichun Li","zh":"知春里","d":-2,"lv":"Underground, floor B2","lon":116.32293,"lat":39.975},{"n":"Haidian Huangzhuang","zh":"海淀黄庄","d":-1,"lv":"Underground, floor B1","lon":116.31152,"lat":39.97473},{"n":"Suzhou Jie","zh":"苏州街","d":-2,"lv":"Underground, floor B2","lon":116.30019,"lat":39.97439},{"n":"Bagou","zh":"巴沟","d":-2,"lv":"Underground, floor B2","lon":116.28752,"lat":39.97332},{"n":"Huoqiying","zh":"火器营","d":-2,"lv":"Underground, floor B2","lon":116.28342,"lat":39.96423},{"n":"Changchun Qiao","zh":"长春桥","d":-2,"lv":"Underground, floor B2","lon":116.28799,"lat":39.95738},{"n":"Chedaogou","zh":"车道沟","d":-2,"lv":"Underground, floor B2","lon":116.28781,"lat":39.94516},{"n":"Cishou Si","zh":"慈寿寺","d":-2,"lv":"Underground, floor B2","lon":116.2893,"lat":39.93208},{"n":"Xidiaoyutai","zh":"西钓鱼台","d":-2,"lv":"Underground, floor B2","lon":116.29166,"lat":39.92178},{"n":"Gongzhufen","zh":"公主坟","d":-3,"lv":"Underground, floor B3","lon":116.30348,"lat":39.90619},{"n":"Lianhua Qiao","zh":"莲花桥","d":-2,"lv":"Underground, floor B2","lon":116.30421,"lat":39.89619},{"n":"Liuli Qiao","zh":"六里桥","d":-3,"lv":"Underground, floor B3","lon":116.29672,"lat":39.87883},{"n":"Xiju","zh":"西局","d":-3,"lv":"Underground, floor B3","lon":116.29779,"lat":39.86429}]]},{"name":"Line 11","color":"#ED796A","paths":[[null,null,null,null]]},{"name":"Line 12","color":"#9B5A1A","paths":[[{"n":"Dongbabei","zh":"东坝北","d":-2,"lv":"Underground, floor B2","lon":116.55194,"lat":39.97464},{"n":"Dongbaxi","zh":"东坝西","d":-2,"lv":"Underground, floor B2","lon":116.52837,"lat":39.97338},{"n":"Tuofangying","zh":"驼房营","d":-2,"lv":"Underground, floor B2","lon":116.49948,"lat":39.97931},{"n":"Gaojiayuan","zh":"高家园","d":-2,"lv":"Underground, floor B2","lon":116.48504,"lat":39.97918},{"n":"Jiangtaixi","zh":"将台西","d":-2,"lv":"Underground, floor B2","lon":116.47393,"lat":39.97141},{"n":"Sanyuan Qiao","zh":"三元桥","d":-4,"lv":"Underground, floor B4","lon":116.45241,"lat":39.95943},{"n":"Xibahe","zh":"西坝河","d":-3,"lv":"Underground, floor B3","m":-30.51,"mm":"base_slab_depth_approx","lon":116.43609,"lat":39.96444},null,{"n":"Heping Xiqiao","zh":"和平西桥","d":-3,"lv":"Underground, floor B3","lon":116.4118,"lat":39.96783},{"n":"Anzhen Qiao","zh":"安贞桥","d":-2,"lv":"Underground, floor B2","lon":116.401,"lat":39.96755},{"n":"Anhua Qiao","zh":"安华桥","d":-3,"lv":"Underground, floor B3","m":-33.19,"mm":"base_slab_depth_approx","lon":116.38839,"lat":39.9672},{"n":"Madian Qiao","zh":"马甸桥","d":-2,"lv":"Underground, floor B2","lon":116.37583,"lat":39.9669},{"n":"Beitaipingzhuang","zh":"北太平庄","d":-2,"lv":"Underground, floor B2","m":-27.99,"mm":"base_slab_depth_approx","lon":116.36386,"lat":39.96666},{"n":"Jimen Qiao","zh":"蓟门桥","d":-3,"lv":"Underground, floor B3","lon":116.34966,"lat":39.96637},null,{"n":"Renmin Univ.","zh":"人民大学","d":-3,"lv":"Underground, floor B3","lon":116.31572,"lat":39.96577},{"n":"Suzhou Qiao","zh":"苏州桥","d":-3,"lv":"Underground, floor B3","lon":116.30157,"lat":39.96079},{"n":"Changchun Qiao","zh":"长春桥","d":-3,"lv":"Underground, floor B3","lon":116.288,"lat":39.95747},{"n":"Landianchang","zh":"蓝靛厂","d":-2,"lv":"Underground, floor B2","lon":116.2767,"lat":39.95592},{"n":"Sijiqing Qiao","zh":"四季青桥","d":-2,"lv":"Underground, floor B2","lon":116.26821,"lat":39.94252}]]},{"name":"Line 13","color":"#F9E700","paths":[[{"n":"Dongzhimen","zh":"东直门","d":-2,"lv":"Underground, floor B2","lon":116.4286,"lat":39.94163},{"n":"Liufang","zh":"柳芳","d":0,"lv":"At grade","lon":116.42664,"lat":39.95681},{"n":"Guangxi Men","zh":"光熙门","d":0,"lv":"At grade","lon":116.42567,"lat":39.96699},{"n":"Shaoyaoju","zh":"芍药居","d":0,"lv":"At grade","lon":116.42972,"lat":39.97625},{"n":"Wangjingxi","zh":"望京西","d":0,"lv":"At grade","lon":116.44116,"lat":39.99359},{"n":"Bei Yuan","zh":"北苑","d":0,"lv":"At grade","lon":116.42832,"lat":40.04164},{"n":"Lishui Qiao","zh":"立水桥","d":1,"lv":"Elevated","lon":116.40505,"lat":40.05143},{"n":"Huoying","zh":"霍营","d":0,"lv":"At grade","lon":116.35455,"lat":40.06918},{"n":"Huilong Guan","zh":"回龙观","d":0,"lv":"At grade","lon":116.32991,"lat":40.06953},{"n":"Longze","zh":"龙泽","d":1,"lv":"Elevated","lon":116.31319,"lat":40.06959},{"n":"Xi'erqi","zh":"西二旗","d":0,"lv":"At grade","lon":116.30024,"lat":40.05175},{"n":"Qinghe Zhan (Qinghe Railway Station)","zh":"清河站","d":0,"lv":"At grade","lon":116.30864,"lat":40.03976},{"n":"Shangdi","zh":"上地","d":0,"lv":"At grade","lon":116.31407,"lat":40.03176},{"n":"Wudao Kou","zh":"五道口","d":1,"lv":"Elevated","lon":116.33168,"lat":39.99158},{"n":"Zhichun Lu","zh":"知春路","d":0,"lv":"At grade","lon":116.33385,"lat":39.97514},{"n":"Dazhong Si","zh":"大钟寺","d":1,"lv":"Elevated","lon":116.339,"lat":39.96527},{"n":"Xizhimen","zh":"西直门","d":1,"lv":"Elevated","lon":116.34697,"lat":39.94028}]]},{"name":"Line 14","color":"#D4A7A1","paths":[[{"n":"Shan'gezhuang","zh":"善各庄","d":-2,"lv":"Underground, floor B2","lon":116.47255,"lat":40.02653},{"n":"Laiguangying","zh":"来广营","d":-2,"lv":"Underground, floor B2","lon":116.46069,"lat":40.01922},{"n":"Donghuqu","zh":"东湖渠","d":-2,"lv":"Underground, floor B2","lon":116.46108,"lat":40.00913},{"n":"Wangjing","zh":"望京","d":-3,"lv":"Underground, floor B3","lon":116.46198,"lat":39.99773},{"n":"Futong","zh":"阜通","d":-2,"lv":"Underground, floor B2","lon":116.46555,"lat":39.99024},{"n":"Wangjing Nan (S)","zh":"望京南","d":-2,"lv":"Underground, floor B2","lon":116.47595,"lat":39.98295},{"n":"Jiangtai","zh":"将台","d":-2,"lv":"Underground, floor B2","lon":116.484,"lat":39.9695},{"n":"Dongfeng Beiqiao","zh":"东风北桥","d":-2,"lv":"Underground, floor B2","lon":116.47893,"lat":39.95827},{"n":"Zaoying","zh":"枣营","d":-2,"lv":"Underground, floor B2","lon":116.46894,"lat":39.94293},{"n":"Chaoyang Park","zh":"朝阳公园","d":-2,"lv":"Underground, floor B2","m":-18.0,"mm":"base_slab_depth","lon":116.47237,"lat":39.93195},{"n":"Jintai Lu","zh":"金台路","d":-3,"lv":"Underground, floor B3","lon":116.47229,"lat":39.92189},null,{"n":"Dawang Lu","zh":"大望路","d":-3,"lv":"Underground, floor B3","lon":116.47193,"lat":39.90735},{"n":"Jiulongshan","zh":"九龙山","d":-2,"lv":"Underground, floor B2","lon":116.47165,"lat":39.89252},{"n":"Pingle Yuan","zh":"平乐园","d":-2,"lv":"Underground, floor B2","lon":116.47131,"lat":39.88385},{"n":"Beijing Univ. of Tech. West Gate","zh":"北工大西门","d":-2,"lv":"Underground, floor B2","m":-17.85,"mm":"base_slab_depth","lon":116.4713,"lat":39.87364},{"n":"Shilihe","zh":"十里河","d":-2,"lv":"Underground, floor B2","lon":116.452,"lat":39.86522},{"n":"Fangzhuang","zh":"方庄","d":-2,"lv":"Underground, floor B2","lon":116.43395,"lat":39.86467},{"n":"Puhuangyu","zh":"蒲黄榆","d":-3,"lv":"Underground, floor B3","lon":116.41695,"lat":39.86442},{"n":"Jingtai","zh":"景泰","d":-2,"lv":"Underground, floor B2","lon":116.40494,"lat":39.86371},{"n":"Yongdingmen Wai","zh":"永定门外","d":-3,"lv":"Underground, floor B3","lon":116.39321,"lat":39.86601},null,{"n":"Jingfengmen","zh":"景风门","d":-3,"lv":"Underground, floor B3","lon":116.36009,"lat":39.86145},{"n":"Xitieying","zh":"西铁营","d":-2,"lv":"Underground, floor B2","lon":116.3497,"lat":39.86006},{"n":"Caihuying","zh":"菜户营","d":-2,"lv":"Underground, floor B2","lon":116.33667,"lat":39.86633},{"n":"Lize Shangwuqu","zh":"丽泽商务区","d":-3,"lv":"Underground, floor B3","lon":116.32489,"lat":39.86634},{"n":"Dongguantou","zh":"东管头","d":-2,"lv":"Underground, floor B2","lon":116.31443,"lat":39.86618},{"n":"Xiju","zh":"西局","d":-2,"lv":"Underground, floor B2","lon":116.29932,"lat":39.86539},null,{"n":"Dajing","zh":"大井","d":-2,"lv":"Underground, floor B2","lon":116.26895,"lat":39.86407},{"n":"Guozhuangzi","zh":"郭庄子","d":-2,"lv":"Underground, floor B2","lon":116.24835,"lat":39.8641},{"n":"Dawayao","zh":"大瓦窑","d":-2,"lv":"Underground, floor B2","lon":116.23444,"lat":39.85835},{"n":"Garden Expo Park","zh":"园博园","d":1,"lv":"Elevated","lon":116.19577,"lat":39.86006},{"n":"Zhangguozhuang","zh":"张郭庄","d":1,"lv":"Elevated","lon":116.18092,"lat":39.85679}]]},{"name":"Line 15","color":"#653279","paths":[[{"n":"Qinghua Donglu Xikou","zh":"清华东路西口","d":-2,"lv":"Underground, floor B2","lon":116.33363,"lat":39.9993},{"n":"Liudao Kou","zh":"六道口","d":-2,"lv":"Underground, floor B2","lon":116.34664,"lat":39.9996},{"n":"Beishatan","zh":"北沙滩","d":-2,"lv":"Underground, floor B2","lon":116.36205,"lat":40.00006},{"n":"Aolinpike Gongyuan (Olympic Park)","zh":"奥林匹克公园","d":-4,"lv":"Underground, floor B4","lon":116.38533,"lat":40.00077},{"n":"Anli Lu","zh":"安立路","d":-2,"lv":"Underground, floor B2","lon":116.40161,"lat":40.00112},{"n":"Datunludong","zh":"大屯路东","d":-2,"lv":"Underground, floor B2","lon":116.41247,"lat":40.00149},{"n":"Guanzhuang","zh":"关庄","d":-3,"lv":"Underground, floor B3","m":-25.68,"mm":"excavation_depth","lon":116.42511,"lat":39.99969},{"n":"Wangjingxi","zh":"望京西","d":-2,"lv":"Underground, floor B2","lon":116.44388,"lat":39.99468},{"n":"Wangjing","zh":"望京","d":-2,"lv":"Underground, floor B2","lon":116.46343,"lat":39.99665},{"n":"Wangjing Dong (E)","zh":"望京东","d":-2,"lv":"Underground, floor B2","lon":116.48082,"lat":40.00191},{"n":"Cuigezhuang","zh":"崔各庄","d":-2,"lv":"Underground, floor B2","lon":116.48684,"lat":40.02057},{"n":"Maquanying","zh":"马泉营","d":-2,"lv":"Underground, floor B2","lon":116.49819,"lat":40.03242},{"n":"Sunhe","zh":"孙河","d":1,"lv":"Elevated","m":-18.0,"mm":"platform_height_above_ground","lon":116.5289,"lat":40.0439},{"n":"China Int'l Exhibition Center","zh":"国展","d":1,"lv":"Elevated","lon":116.54946,"lat":40.0689},{"n":"Hualikan","zh":"花梨坎","d":1,"lv":"Elevated","lon":116.55194,"lat":40.08334},{"n":"Houshayu","zh":"后沙峪","d":1,"lv":"Elevated","lon":116.55854,"lat":40.11298},{"n":"Nanfaxin","zh":"南法信","d":0,"lv":"Semi-underground","lon":116.60358,"lat":40.12735},{"n":"Shimen","zh":"石门","d":-2,"lv":"Underground, floor B2","lon":116.63522,"lat":40.12857},{"n":"Shunyi","zh":"顺义","d":-2,"lv":"Underground, floor B2","lon":116.65117,"lat":40.12874},{"n":"Fengbo","zh":"俸伯","d":-2,"lv":"Underground, floor B2","lon":116.67889,"lat":40.13128}]]},{"name":"Line 16","color":"#6DA843","paths":[[{"n":"Bei'anhe","zh":"北安河","d":-2,"lv":"Underground, floor B2","lon":116.12442,"lat":40.06682},{"n":"Wenyang Lu","zh":"温阳路","d":-2,"lv":"Underground, floor B2","lon":116.15557,"lat":40.06744},{"n":"Daoxianghu Lu","zh":"稻香湖路","d":-2,"lv":"Underground, floor B2","lon":116.18227,"lat":40.06744},{"n":"Tundian","zh":"屯佃","d":-2,"lv":"Underground, floor B2","m":-18.5,"mm":"base_slab_depth_approx","lon":116.20932,"lat":40.06726},{"n":"Yongfeng","zh":"永丰","d":-2,"lv":"Underground, floor B2","lon":116.23248,"lat":40.07061},{"n":"Yongfeng Nan (S)","zh":"永丰南","d":-2,"lv":"Underground, floor B2","lon":116.24347,"lat":40.063},{"n":"Xibeiwang","zh":"西北旺","d":-3,"lv":"Underground, floor B3","lon":116.25201,"lat":40.04789},{"n":"Malianwa","zh":"马连洼","d":-2,"lv":"Underground, floor B2","m":-24.389,"mm":"burial_depth","lon":116.26562,"lat":40.03146},{"n":"Nongda Nanlu","zh":"农大南路","d":-2,"lv":"Underground, floor B2","lon":116.27691,"lat":40.01836},{"n":"Xi Yuan","zh":"西苑","d":-3,"lv":"Underground, floor B3","lon":116.28623,"lat":39.99749},{"n":"Wanquanhe Qiao","zh":"万泉河桥","d":-2,"lv":"Underground, floor B2","m":-15.0,"mm":"max_structure_depth","lon":116.29427,"lat":39.98387},{"n":"Suzhou Jie","zh":"苏州街","d":-4,"lv":"Underground, floor B4","lon":116.29991,"lat":39.9744},null,{"n":"Wanshou Si","zh":"万寿寺","d":-3,"lv":"Underground, floor B3","m":-25.55,"mm":"base_slab_depth","lon":116.30325,"lat":39.94713},{"n":"Guojia Tushuguan (National Library)","zh":"国家图书馆","d":-3,"lv":"Underground, floor B3","lon":116.31736,"lat":39.94044},{"n":"Erligou","zh":"二里沟","d":-2,"lv":"Underground, floor B2","lon":116.32749,"lat":39.93118},{"n":"Ganjia Kou","zh":"甘家口","d":-2,"lv":"Underground, floor B2","m":-31.2,"mm":"infobox_depth_approx","lon":116.32841,"lat":39.92245},null,null,{"n":"Daguanying","zh":"达官营","d":-3,"lv":"Underground, floor B3","lon":116.3286,"lat":39.89032},{"n":"Honglian Nanlu","zh":"红莲南路","d":-2,"lv":"Underground, floor B2","lon":116.33071,"lat":39.8762},{"n":"Lize Shangwuqu","zh":"丽泽商务区","d":-4,"lv":"Underground, floor B4","lon":116.32553,"lat":39.86585},{"n":"Dongguantou Nan (S)","zh":"东管头南","d":-2,"lv":"Underground, floor B2","m":-27.0,"mm":"infobox_depth_uncited","lon":116.31698,"lat":39.85334},{"n":"Fengtai Railway Station","zh":"丰台站","d":-3,"lv":"Underground, floor B3","m":-30.7,"mm":"structure_depth","lon":116.29608,"lat":39.84963},{"n":"Fengtai Nanlu","zh":"丰台南路","d":-3,"lv":"Underground, floor B3","lon":116.29069,"lat":39.83958},{"n":"Fufengqiao","zh":"富丰桥","d":-2,"lv":"Underground, floor B2","lon":116.28109,"lat":39.83501},{"n":"Kandan","zh":"看丹","d":-2,"lv":"Underground, floor B2","lon":116.26654,"lat":39.83386},{"n":"Yushuzhuang","zh":"榆树庄","d":-1,"lv":"Underground, floor B1","lon":116.25307,"lat":39.83757},{"n":"Hongtaizhuang","zh":"洪泰庄","d":-3,"lv":"Underground, floor B3","lon":116.24298,"lat":39.8475},{"n":"Wanpingcheng","zh":"宛平城","d":-2,"lv":"Underground, floor B2","lon":116.22338,"lat":39.8478}]]},{"name":"Line 17","color":"#00A9A9","paths":[[null,null,{"n":"Tiantongyuandong","zh":"天通苑东","d":-2,"lv":"Underground, floor B2","lon":116.43578,"lat":40.06713},{"n":"Qingheying","zh":"清河营","d":-2,"lv":"Underground, floor B2","lon":116.43593,"lat":40.04967},{"n":"Hongjunying","zh":"红军营","d":-2,"lv":"Underground, floor B2","lon":116.43542,"lat":40.0331},{"n":"Wangjingxi","zh":"望京西","d":-3,"lv":"Underground, floor B3","lon":116.4416,"lat":39.9927},{"n":"Taiyanggong","zh":"太阳宫","d":-3,"lv":"Underground, floor B3","lon":116.44167,"lat":39.97248},{"n":"Xibahe","zh":"西坝河","d":-2,"lv":"Underground, floor B2","lon":116.43321,"lat":39.96368},{"n":"Zuojiɑzhuɑng","zh":"左家庄","d":-2,"lv":"Underground, floor B2","m":-26.8,"mm":"base_slab_depth","lon":116.43642,"lat":39.94849},{"n":"Workers' Stadium","zh":"工人体育场","d":-4,"lv":"Underground, floor B4","lon":116.44416,"lat":39.93237},{"n":"Dongdaqiao","zh":"东大桥","d":-3,"lv":"Underground, floor B3","lon":116.44416,"lat":39.92164},{"n":"Yong'an Li","zh":"永安里","d":-4,"lv":"Underground, floor B4","lon":116.44414,"lat":39.90834},null,{"n":"Shilihe","zh":"十里河","d":-4,"lv":"Underground, floor B4","lon":116.45442,"lat":39.86349},{"n":"Zhoujiazhuang","zh":"周家庄","d":-2,"lv":"Underground, floor B2","m":-17.45,"mm":"base_slab_depth","lon":116.47054,"lat":39.85522},{"n":"Shibalidian","zh":"十八里店","d":-2,"lv":"Underground, floor B2","m":-16.65,"mm":"base_slab_depth","lon":116.48979,"lat":39.84299},{"n":"Beishenshu","zh":"北神树","d":-2,"lv":"Underground, floor B2","lon":116.54715,"lat":39.81747},{"n":"Ciqubei","zh":"次渠北","d":-2,"lv":"Underground, floor B2","lon":116.57058,"lat":39.80855},{"n":"Ciqu","zh":"次渠","d":-3,"lv":"Underground, floor B3","m":-25.0,"mm":"base_slab_depth","lon":116.58584,"lat":39.80249},{"n":"Jiahuihu","zh":"嘉会湖","d":-2,"lv":"Underground, floor B2","lon":116.60525,"lat":39.7918}]]},{"name":"Line 18","color":"#5554a2","paths":[[{"n":"Malianwa","zh":"马连洼","d":-3,"lv":"Underground, floor B3","lon":116.26845,"lat":40.0313},{"n":"Huilongguan Dongdajie","zh":"回龙观东大街","d":-3,"lv":"Underground, floor B3","lon":116.35675,"lat":40.07968},{"n":"Huoyingdong","zh":"霍营东","d":-2,"lv":"Underground, floor B2","m":-20.6,"mm":"structure_depth_approx","lon":116.3698,"lat":40.08051},{"n":"Tiantongyuan","zh":"天通苑","d":-2,"lv":"Underground, floor B2","lon":116.40873,"lat":40.07253},{"n":"Taipingzhuang","zh":"太平庄","d":-2,"lv":"Underground, floor B2","lon":116.42028,"lat":40.07262},{"n":"Tiantongyuandong","zh":"天通苑东","d":-3,"lv":"Underground, floor B3","lon":116.43782,"lat":40.06698}]]},{"name":"Line 19","color":"#D6AAC1","paths":[[{"n":"Mudanyuan","zh":"牡丹园","d":-3,"lv":"Underground, floor B3","lon":116.36359,"lat":39.97509},{"n":"Beitaipingzhuang","zh":"北太平庄","d":-3,"lv":"Underground, floor B3","lon":116.3638,"lat":39.96692},{"n":"Jishuitan","zh":"积水潭","d":-4,"lv":"Underground, floor B4","lon":116.36576,"lat":39.94616},{"n":"Ping'anli","zh":"平安里","d":-2,"lv":"Underground, floor B2","lon":116.36169,"lat":39.93197},{"n":"Taipingqiao","zh":"太平桥","d":-2,"lv":"Underground, floor B2","lon":116.35709,"lat":39.90877},{"n":"Niujie","zh":"牛街","d":-3,"lv":"Underground, floor B3","lon":116.3573,"lat":39.88963},{"n":"Jingfengmen","zh":"景风门","d":-2,"lv":"Underground, floor B2","m":-23.0,"mm":"base_slab_depth_approx","lon":116.358,"lat":39.8626},{"n":"Caoqiao","zh":"草桥","d":-2,"lv":"Underground, floor B2","lon":116.3428,"lat":39.8461},{"n":"Xinfadi","zh":"新发地","d":-3,"lv":"Underground, floor B3","lon":116.3401,"lat":39.82258},{"n":"Xingong","zh":"新宫","d":-3,"lv":"Underground, floor B3","lon":116.36138,"lat":39.81104}]]},{"name":"Yizhuang line","color":"#D61572","paths":[[{"n":"Songjiazhuang","zh":"宋家庄","d":-2,"lv":"Underground, floor B2","lon":116.42211,"lat":39.84306},{"n":"Xiaocun","zh":"肖村","d":-2,"lv":"Underground, floor B2","lon":116.44272,"lat":39.83274},{"n":"Xiaohong Men","zh":"小红门","d":-2,"lv":"Underground, floor B2","lon":116.45313,"lat":39.82673},{"n":"Jiu Gong","zh":"旧宫","d":1,"lv":"Elevated","lon":116.45471,"lat":39.80561},{"n":"Yizhuang Qiao","zh":"亦庄桥","d":1,"lv":"Elevated","lon":116.47427,"lat":39.80173},{"n":"Yizhuang Cultural Park","zh":"亦庄文化园","d":1,"lv":"Elevated","lon":116.48467,"lat":39.80563},{"n":"Wanyuan Jie","zh":"万源街","d":1,"lv":"Elevated","lon":116.4995,"lat":39.80177},{"n":"Rongjing Dongjie","zh":"荣京东街","d":1,"lv":"Elevated","lon":116.50744,"lat":39.79201},{"n":"Rongchang Dongjie","zh":"荣昌东街","d":1,"lv":"Elevated","lon":116.51584,"lat":39.78169},{"n":"Tongji Nanlu","zh":"同济南路","d":1,"lv":"Elevated","lon":116.53408,"lat":39.77179},{"n":"Jinghai Lu","zh":"经海路","d":1,"lv":"Elevated","lon":116.55654,"lat":39.78257},{"n":"Ciqu Nan (S)","zh":"次渠南","d":-2,"lv":"Underground, floor B2","lon":116.57533,"lat":39.79372},{"n":"Ciqu","zh":"次渠","d":-2,"lv":"Underground, floor B2","lon":116.58568,"lat":39.80251},{"n":"Yizhuang Railway Station","zh":"亦庄火车站","d":-2,"lv":"Underground, floor B2","lon":116.59615,"lat":39.81153}]]},{"name":"Batong line","color":"#999999","paths":[[{"n":"Sihui","zh":"四惠","d":0,"lv":"At grade","lon":116.48937,"lat":39.90745},{"n":"Sihui Dong (E)","zh":"四惠东","d":0,"lv":"At grade","lon":116.50948,"lat":39.9072},{"n":"Gaobeidian","zh":"高碑店","d":1,"lv":"Elevated","lon":116.52554,"lat":39.90824},{"n":"Communication Univ. of China","zh":"传媒大学","d":0,"lv":"At grade","lon":116.54885,"lat":39.90801},{"n":"Shuang Qiao","zh":"双桥","d":1,"lv":"Elevated","lon":116.57099,"lat":39.90905},{"n":"Guaanzhuang","zh":"管庄","d":1,"lv":"Elevated","lon":116.59314,"lat":39.90807},{"n":"Bali Qiao","zh":"八里桥","d":1,"lv":"Elevated","lon":116.61279,"lat":39.90506},{"n":"Tongzhou Beiyuan","zh":"通州北苑","d":1,"lv":"Elevated","lon":116.63141,"lat":39.9027},{"n":"Guoyuan","zh":"果园","d":1,"lv":"Elevated","lon":116.64075,"lat":39.89227},{"n":"Jiukeshu","zh":"九棵树","d":1,"lv":"Elevated","lon":116.65162,"lat":39.88915},{"n":"Liyuan","zh":"梨园","d":1,"lv":"Elevated","lon":116.66271,"lat":39.88253},{"n":"Linheli","zh":"临河里","d":1,"lv":"Elevated","lon":116.67284,"lat":39.87429},{"n":"Tu Qiao","zh":"土桥","d":0,"lv":"At grade","lon":116.68026,"lat":39.87072},{"n":"Huazhuang","zh":"花庄","d":-2,"lv":"Underground, floor B2","lon":116.68903,"lat":39.85538},null]]},{"name":"Daxing Airport Express line","color":"#999999","paths":[[{"n":"Daxing Jichang (Daxing Airport)","zh":"大兴机场","d":-2,"lv":"Underground, floor B2","lon":116.41072,"lat":39.5125},{"n":"Daxing Xincheng","zh":"大兴新城","d":-2,"lv":"Underground, floor B2","lon":116.35959,"lat":39.73413},{"n":"Caoqiao","zh":"草桥","d":-2,"lv":"Underground, floor B2","lon":116.34248,"lat":39.84613}]]},{"name":"Daxing line","color":"#007E84","paths":[[{"n":"Xingong","zh":"新宫","d":-2,"lv":"Underground, floor B2","lon":116.35926,"lat":39.81116},{"n":"Xihong Men","zh":"西红门","d":1,"lv":"Elevated","lon":116.32265,"lat":39.78839},{"n":"Gaomidian Bei (N)","zh":"高米店北","d":-2,"lv":"Underground, floor B2","lon":116.32438,"lat":39.77303},{"n":"Gaomidian Nan (S)","zh":"高米店南","d":-2,"lv":"Underground, floor B2","lon":116.32558,"lat":39.76228},{"n":"Zaoyuan","zh":"枣园","d":-2,"lv":"Underground, floor B2","lon":116.32592,"lat":39.7518},{"n":"Qingyuan Lu","zh":"清源路","d":-2,"lv":"Underground, floor B2","lon":116.32625,"lat":39.74175},{"n":"Huangcun Xidajie","zh":"黄村西大街","d":-2,"lv":"Underground, floor B2","lon":116.32648,"lat":39.73042},{"n":"Huangcun Railway Station","zh":"黄村火车站","d":-2,"lv":"Underground, floor B2","lon":116.32661,"lat":39.7215},{"n":"Yihezhuang","zh":"义和庄","d":-2,"lv":"Underground, floor B2","lon":116.31298,"lat":39.7111},{"n":"Biomedical Base","zh":"生物医药基地","d":-1,"lv":"Underground, floor B1","lon":116.31563,"lat":39.68512},{"n":"Tiangong Yuan","zh":"天宫院","d":-2,"lv":"Underground, floor B2","lon":116.31387,"lat":39.66899}]]},{"name":"Fangshan line","color":"#D85F26","paths":[[{"n":"Dongguantou Nan (S)","zh":"东管头南","d":-3,"lv":"Underground, floor B3","m":-27.0,"mm":"infobox_depth_uncited","lon":116.31677,"lat":39.85447},{"n":"Capital Univ. of Economics & Business","zh":"首经贸","d":-5,"lv":"Underground, floor B5","lon":116.31379,"lat":39.84298},{"n":"Huaxiang Dongqiao","zh":"花乡东桥","d":-2,"lv":"Underground, floor B2","lon":116.31379,"lat":39.82787},{"n":"Baipenyao","zh":"白盆窑","d":-2,"lv":"Underground, floor B2","lon":116.30679,"lat":39.81836},{"n":"Guogongzhuang","zh":"郭公庄","d":-2,"lv":"Underground, floor B2","lon":116.29581,"lat":39.81338},{"n":"Dabaotai","zh":"大葆台","d":0,"lv":"Semi-underground","lon":116.28546,"lat":39.80647},{"n":"Daotian","zh":"稻田","d":1,"lv":"Elevated","lon":116.21278,"lat":39.79365},{"n":"Changyang","zh":"长阳","d":1,"lv":"Elevated","lon":116.2065,"lat":39.76258},{"n":"Libafang","zh":"篱笆房","d":1,"lv":"Elevated","lon":116.1833,"lat":39.75939},{"n":"Guangyang Cheng","zh":"广阳城","d":1,"lv":"Elevated","lon":116.17873,"lat":39.7466},{"n":"Liangxiang Univ. Town North","zh":"良乡大学城北","d":1,"lv":"Elevated","lon":116.17723,"lat":39.72847},{"n":"Liangxiang Univ. Town","zh":"良乡大学城","d":1,"lv":"Elevated","lon":116.17029,"lat":39.72197},{"n":"Liangxiang Univ. Town West","zh":"良乡大学城西","d":1,"lv":"Elevated","lon":116.15002,"lat":39.72193},{"n":"Liangxiang Nanguan","zh":"良乡南关","d":1,"lv":"Elevated","lon":116.13448,"lat":39.72191},{"n":"Suzhuang","zh":"苏庄","d":1,"lv":"Elevated","lon":116.11897,"lat":39.72187},{"n":"Yancun Dong (E)","zh":"阎村东","d":1,"lv":"Elevated","lon":116.09455,"lat":39.72759}]]},{"name":"Changping line","color":"#D47DAA","paths":[[{"n":"Changping Xishankou","zh":"昌平西山口","d":-2,"lv":"Underground, floor B2","lon":116.1895,"lat":40.24323},{"n":"Ming Tombs","zh":"十三陵景区","d":-2,"lv":"Underground, floor B2","lon":116.20171,"lat":40.23866},{"n":"Changping","zh":"昌平","d":-2,"lv":"Underground, floor B2","m":-22.4,"mm":"base_slab_depth_approx","lon":116.22749,"lat":40.21926},{"n":"Changping Dongguan","zh":"昌平东关","d":-2,"lv":"Underground, floor B2","lon":116.25671,"lat":40.22053},{"n":"Beishaowa","zh":"北邵洼","d":-2,"lv":"Underground, floor B2","lon":116.27544,"lat":40.22064},{"n":"Nanshao","zh":"南邵","d":-2,"lv":"Underground, floor B2","lon":116.28187,"lat":40.20664},{"n":"Shahe Univ. Park","zh":"沙河高教园","d":1,"lv":"Elevated","lon":116.27431,"lat":40.16338},{"n":"Shahe","zh":"沙河","d":1,"lv":"Elevated","lon":116.28272,"lat":40.14701},{"n":"Gonghua Cheng","zh":"巩华城","d":1,"lv":"Elevated","lon":116.2878,"lat":40.12967},{"n":"Zhuxinzhuang","zh":"朱辛庄","d":1,"lv":"Elevated","lon":116.30738,"lat":40.10299},{"n":"Life Science Park","zh":"生命科学园","d":1,"lv":"Elevated","lon":116.28817,"lat":40.09363},{"n":"Xi'erqi","zh":"西二旗","d":1,"lv":"Elevated","lon":116.30003,"lat":40.05168},{"n":"Qinghe Zhan (Qinghe Railway Station)","zh":"清河站","d":-2,"lv":"Underground, floor B2","lon":116.30888,"lat":40.03988},{"n":"Zhufangbei","zh":"朱房北","d":-2,"lv":"Underground, floor B2","lon":116.32581,"lat":40.03468},null,{"n":"Xuezhiyuan","zh":"学知园","d":-2,"lv":"Underground, floor B2","lon":116.34569,"lat":40.01363},{"n":"Liudao Kou","zh":"六道口","d":-3,"lv":"Underground, floor B3","lon":116.34657,"lat":39.99894},{"n":"Xueyuanqiao","zh":"学院桥","d":-2,"lv":"Underground, floor B2","lon":116.34721,"lat":39.9868},{"n":"Xitucheng","zh":"西土城","d":-3,"lv":"Underground, floor B3","lon":116.34816,"lat":39.97386},{"n":"Jimen Qiao","zh":"蓟门桥","d":-2,"lv":"Underground, floor B2","lon":116.34841,"lat":39.96643}]]},{"name":"Yanfang line","color":"#999999","paths":[[{"n":"Yancun Dong (E)","zh":"阎村东","d":1,"lv":"Elevated","lon":116.09455,"lat":39.72769},{"n":"Zicaowu","zh":"紫草坞","d":1,"lv":"Elevated","lon":116.08044,"lat":39.72302},{"n":"Yancun","zh":"阎村","d":1,"lv":"Elevated","lon":116.07396,"lat":39.7153},{"n":"Xingcheng","zh":"星城","d":1,"lv":"Elevated","lon":116.05513,"lat":39.71234},{"n":"Dashihe Dong (E)","zh":"大石河东","d":1,"lv":"Elevated","lon":116.03399,"lat":39.7086},{"n":"Magezhuang","zh":"马各庄","d":1,"lv":"Elevated","lon":116.01054,"lat":39.70379},{"n":"Raole Fu","zh":"饶乐府","d":1,"lv":"Elevated","lon":116.00004,"lat":39.70027},{"n":"Fangshan Chengguan","zh":"房山城关","d":1,"lv":"Elevated","lon":115.98362,"lat":39.70464},{"n":"Yanshan","zh":"燕山","d":1,"lv":"Elevated","lon":115.96751,"lat":39.71849}]]},{"name":"Capital Airport Express line","color":"#9B91B1","paths":[[{"n":"Beixinqiao","zh":"北新桥","d":-4,"lv":"Underground, floor B4","lon":116.41193,"lat":39.93968},{"n":"Dongzhimen","zh":"东直门","d":-3,"lv":"Underground, floor B3","lon":116.42952,"lat":39.94002},{"n":"Sanyuan Qiao","zh":"三元桥","d":-2,"lv":"Underground, floor B2","lon":116.45082,"lat":39.96004},null,null],[null,{"n":"Sanyuan Qiao","zh":"三元桥","d":-2,"lv":"Underground, floor B2","lon":116.4507,"lat":39.96011},{"n":"Dongzhimen","zh":"东直门","d":-3,"lv":"Underground, floor B3","lon":116.42952,"lat":39.94006},{"n":"Beixinqiao","zh":"北新桥","d":-4,"lv":"Underground, floor B4","lon":116.41193,"lat":39.93972}]]}]};
+const CFG = { aria: "3D chart of the Beijing Subway: each platform is placed on its floor, from B5 underground to elevated.", tick: 1, tipExtra: (c) => '', tileUrl: null, tileZoom: 11, mapName: "Street map", yTitle: "Platform floor", levels: [[-5, "B5"], [-4, "B4"], [-3, "B3"], [-2, "B2"], [-1, "B1"], [0, "At grade"], [1, "Elevated"]], levelColors: {"-5": "#2C4A7A", "-4": "#3B5E95", "-3": "#4F74AE", "-2": "#6A8DC4", "-1": "#8CABD7", "0": "#B7BFCB", "1": "#E8A04A"}, measWord: "structure depth", thumb: {"a": 22, "b": -45, "w": 165, "h": 210, "x": -33, "y": -48} };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const m1 = (v) => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1).replace('-', '−');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const THUMB = /[?&]thumb\b/.test(location.search);   // text-free view for thumbnails
+if (THUMB) document.documentElement.classList.add('thumb');
+
+// Plane coordinates in km around the network's centre
+const all = D.lines.flatMap(l => l.paths.flat().filter(Boolean));
+const lat0 = (Math.min(...all.map(p => p.lat)) + Math.max(...all.map(p => p.lat))) / 2;
+const lon0 = (Math.min(...all.map(p => p.lon)) + Math.max(...all.map(p => p.lon))) / 2;
+const kx = 111.32 * Math.cos(lat0 * Math.PI / 180), kz = 110.57;
+const X = (p) => (p.lon - lon0) * kx, Z = (p) => (p.lat - lat0) * kz;
+const xs = all.map(X), zs = all.map(Z), ds = all.map(p => p.d);
+const xr = [Math.min(...xs), Math.max(...xs)], zr = [Math.min(...zs), Math.max(...zs)];
+const dMin = Math.min(...ds), dMax = Math.max(...ds);
+
+// One record per station and line, for the bar charts and the figures
+const pairs = new Map();
+D.lines.forEach(l => l.paths.flat().filter(Boolean).forEach(p => pairs.set(p.n + '|' + l.name, Object.assign({ line: l.name, color: l.color }, p))));
+const P = [...pairs.values()];
+
+const LEVELS = CFG.levels || null;   // level mode: [[value, axis label], ...] from lowest to highest
+const below = (d) => d < 0 ? m1(-d) + ' m below the street' : d > 0 ? m1(d) + ' m above the street' : 'at street level';
+const what = (c) => LEVELS ? c.lv + (c.m != null ? (CFG.measWord === 'measured' ? ', measured ' + below(c.m) : ', ' + CFG.measWord + ' ' + m1(Math.abs(c.m)) + ' m') : '') : below(c.d);
+function tip() {
+  const p = this.point, c = p.custom;
+  if (!c) return false;
+  return `<b>${esc(c.n)}</b><br><span style="color:${this.series.color}">●</span> ${esc(this.series.name)}<br>`
+    + `Platform ${below(c.d)}` + CFG.tipExtra(c, esc, m1);
+}
+
+// Street-level reference map (flat, at 0 m): river and district boundaries, each a series with a legend checkbox
+// Street map at 0 m: OpenStreetMap tiles laid on the ground of the 3D box. Each tile is an SVG image placed
+// with an affine transform from three of its corners, projected with the chart's own 3D camera.
+const TZ = CFG.tileZoom || 11, N = 2 ** TZ, R = Math.PI / 180;
+const lonT = (lon) => (lon + 180) / 360 * N;
+const latT = (lat) => (1 - Math.log(Math.tan(lat * R) + 1 / Math.cos(lat * R)) / Math.PI) / 2 * N;
+const tLon = (x) => x / N * 360 - 180;
+const tLat = (y) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / N))) / R;
+const box = { x0: xr[0] - 1, x1: xr[1] + 1, z0: zr[0] - 1, z1: zr[1] + 1 };
+const tiles = [];
+{
+  const lonA = lon0 + box.x0 / kx, lonB = lon0 + box.x1 / kx, latA = lat0 + box.z0 / kz, latB = lat0 + box.z1 / kz;
+  for (let x = Math.floor(lonT(lonA)); x <= Math.floor(lonT(lonB)); x++)
+    for (let y = Math.floor(latT(latB)); y <= Math.floor(latT(latA)); y++) tiles.push({ x, y });
+}
+function ground(c, X, Z) { return { x: c.xAxis[0].translate(X), y: c.yAxis[0].translate(0, 0, 1, 0, 1), z: c.zAxis[0].translate(Z) }; }
+function drawTiles() {
+  if (!CFG.tileUrl) return;   // no street map (OSM tile servers block these requests)
+  const c = this, ms = c.series.find(s => s.options.isTiles);
+  if (!c.tileGroup) {
+    c.tileGroup = c.renderer.g('basemap').attr({ zIndex: 0.05 }).add();
+    const id = 'tclip' + c.index;
+    const cp = c.renderer.createElement('clipPath').attr({ id }).add(c.renderer.defs);
+    c.tileClip = c.renderer.path(['M', 0, 0]).add(cp);
+    c.tileGroup.attr({ 'clip-path': `url(#${id})` });
+    tiles.forEach(t => { t.img = c.renderer.image(CFG.tileUrl.replace('{z}', TZ).replace('{x}', t.x).replace('{y}', t.y), 0, 0, 256, 256).attr({ preserveAspectRatio: 'none' }).add(c.tileGroup); });
+  }
+  c.tileGroup.attr({ visibility: ms && ms.visible ? 'inherit' : 'hidden' }).translate(c.plotLeft, c.plotTop);
+  const P = (X, Z) => H3(c, [ground(c, X, Z)])[0];
+  const cr = [P(box.x0, box.z0), P(box.x1, box.z0), P(box.x1, box.z1), P(box.x0, box.z1)];
+  c.tileClip.attr({ d: cr.map((p, i) => [i ? 'L' : 'M', p.plotX, p.plotY]).concat([['Z']]) });
+  tiles.forEach(t => {
+    const ll = [[tLon(t.x), tLat(t.y)], [tLon(t.x + 1), tLat(t.y)], [tLon(t.x), tLat(t.y + 1)]];
+    const [a, b, d] = H3(c, ll.map(([lon, lat]) => ground(c, (lon - lon0) * kx, (lat - lat0) * kz)));
+    const k = 1 / 255.5;   // a hair over 1/256 hides seams between tiles
+    t.img.element.setAttribute('transform', `matrix(${(b.plotX - a.plotX) * k},${(b.plotY - a.plotY) * k},${(d.plotX - a.plotX) * k},${(d.plotY - a.plotY) * k},${a.plotX},${a.plotY})`);
+  });
+}
+const H3 = (c, pts) => Highcharts.project3d(c, pts);
+function mapSeries() {
+  if (!CFG.tileUrl) return [];
+  return [{ type: 'line3d', isMap: true, isTiles: true, name: CFG.mapName || 'Street map', color: '#9AA5B5', data: [],
+    showCheckbox: true, selected: state.map.tiles !== false, visible: state.map.tiles !== false, legendSymbol: 'lineMarker',
+    events: {
+      checkboxClick(e) { this.setVisible(e.checked); state.map.tiles = e.checked; return false; },
+      legendItemClick() { const v = !this.visible; this.select(v); state.map.tiles = v; }
+    } }];
+}
+
+let chart;
+const state = { map: THUMB ? { tiles: false } : {}, drop: true, floor: true, a: 16, b: -24 };
+// Thumbnail pose: view angle plus an enlarged, shifted chart box (vw/vh) so the network fills the frame.
+const TP = THUMB && (location.search.match(/[?&]pose=([-\d.,]+)/) ? (([a, b, w, h, x, y]) => ({ a, b, w, h, x, y }))(RegExp.$1.split(',').map(Number)) : CFG.thumb);
+if (TP) {
+  state.a = TP.a; state.b = TP.b;
+  Object.assign($('c3d').style, { width: TP.w + 'vw', height: TP.h + 'vh', transform: 'translate(' + (TP.x || 0) + 'vw,' + (TP.y || 0) + 'vh)' });
+}
+
+function build() {
+  hot = null; hotPt = null; label = null;
+  if (chart) chart.destroy();
+  const el = $('c3d');
+  chart = Highcharts.chart(el, {
+    chart: {
+      backgroundColor: 'transparent', animation: false, spacing: [16, 10, 10, 10],
+      style: { fontFamily: 'Archivo, system-ui, sans-serif' },
+      options3d: {
+        enabled: true, alpha: state.a, beta: state.b, depth: 500, viewDistance: 25, fitToPlot: true,
+        frame: { bottom: { size: 1, color: 'rgba(255,255,255,0.025)' }, back: { size: 1, color: 'rgba(255,255,255,0.015)' }, side: { size: 1, color: 'rgba(255,255,255,0.015)' } }
+      },
+      events: { load: fit, render() { this.series.forEach(s => markers(s, s === hot)); drawTiles.call(this); } }
+    },
+    title: { text: null }, credits: { enabled: false },
+    accessibility: { description: CFG.aria },
+    legend: { enabled: !THUMB, align: 'left', verticalAlign: 'top', itemDistance: 34, itemStyle: { color: '#EEF2F7', fontWeight: '500', fontSize: '12.5px' }, itemHiddenStyle: { color: '#4a5260' }, itemHoverStyle: { color: '#fff' }, symbolWidth: 22 },
+    tooltip: { enabled: false },
+    xAxis: { min: xr[0] - 1, max: xr[1] + 1, labels: { enabled: false }, title: { text: null }, gridLineWidth: 0, lineWidth: 0, tickLength: 0 },
+    zAxis: { min: zr[0] - 1, max: zr[1] + 1, labels: { enabled: false }, title: { text: null }, gridLineWidth: 0, lineWidth: 0, tickLength: 0 },
+    yAxis: {
+      ...(LEVELS ? { min: LEVELS[0][0] - 0.3, max: LEVELS[LEVELS.length - 1][0] + 0.3, tickPositions: LEVELS.map(l => l[0]) }
+        : { min: Math.floor((dMin - 4) / 10) * 10, max: Math.max(10, Math.ceil((dMax + 2) / 10) * 10), tickInterval: CFG.tick || 10 }),
+      title: { text: THUMB ? null : (CFG.yTitle || 'Platform depth (m)'), style: { color: '#8A93A1' } },
+      labels: { enabled: !THUMB, style: { color: '#8A93A1', fontSize: '11px' }, formatter() { return LEVELS ? (LEVELS.find(l => l[0] === this.value) || [0, ''])[1] : this.value > 0 ? '+' + this.value : String(this.value).replace('-', '−'); } },
+      gridLineColor: 'rgba(255,255,255,0.07)',
+      plotLines: []
+    },
+    plotOptions: {
+      series: {
+        animation: false, threshold: 0, lineWidth: 2.4, enableMouseTracking: false,
+        marker: { enabled: true, radius: 3.6, symbol: 'circle', fillColor: '#0A0D13', lineWidth: 2, lineColor: null, states: { hover: { radiusPlus: 2.5, lineWidthPlus: 1 } } },
+        states: { hover: { lineWidthPlus: 1.5 }, inactive: { opacity: 0.25 } },
+        dropLines: { enabled: state.drop, every: 1, width: 0.7, opacity: 0.28, dashStyle: 'Solid' },
+        floorProjection: { enabled: state.floor, width: 1.2, opacity: 0.3 }
+      }
+    },
+    series: mapSeries().concat(D.lines.map(l => ({
+      type: 'spline3d', name: l.name, color: l.color, splineResolution: 8, monotoneY: true,
+      data: l.paths.flatMap((path, i) => (i ? [null] : []).concat(path.map(p => p ? { x: X(p), y: p.d, z: Z(p), custom: p } : null)))
+    })))
+  });
+}
+
+// Hover: our own hit test on the drawn 3D curves (no tooltip). Near a line, its station
+// points appear; near a station point, its name appears beside it.
+let hot = null, hotPt = null, label = null;
+function markers(s, on) { if (s.markerGroup) s.markerGroup.attr({ visibility: on ? 'inherit' : 'hidden' }); }
+function hideAll() { if (chart) chart.series.forEach(s => markers(s, false)); }
+function setHot(s) {
+  if (s === hot) return;
+  hot = s;
+  chart.series.forEach(x => { markers(x, x === s); if (!x.options.isMap) x.setState(s ? (x === s ? 'hover' : 'inactive') : ''); });
+}
+function setPt(p) {
+  if (p === hotPt) return;
+  if (hotPt && hotPt.graphic) hotPt.setState('');
+  hotPt = p;
+  if (label) label = label.destroy();
+  if (!p) return;
+  p.setState('hover');
+  const c = p.custom, x = chart.plotLeft + p.plotX, y = chart.plotTop + p.plotY;
+  label = chart.renderer.label(esc(c.n) + '<span style="color:#B7BFCB"> · ' + esc(what(c)) + '</span>', x, y - 40, 'rect', void 0, void 0, true)
+    .attr({ fill: 'rgba(10,13,19,0.94)', stroke: p.series.color, 'stroke-width': 1.5, r: 6, padding: 7, zIndex: 20 })
+    .css({ color: '#fff', fontSize: '13px', fontWeight: '600', pointerEvents: 'none' }).add();
+  const w = label.width || 0;
+  label.attr({ x: Math.max(4, Math.min(chart.chartWidth - w - 4, x - w / 2)) });
+}
+function segDist(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
+  let t = l ? ((px - ax) * dx + (py - ay) * dy) / l : 0; t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+}
+function hitTest(mx, my) {
+  let best = null, bd = 9;
+  chart.series.forEach(s => {
+    if (!s.visible || !s.graphPath || s.options.isMap) return;
+    let prev = null;
+    for (const seg of s.graphPath) {
+      const cur = [seg[1], seg[2]];
+      if (seg[0] === 'L' && prev) { const d = segDist(mx, my, prev[0], prev[1], cur[0], cur[1]); if (d < bd) { bd = d; best = s; } }
+      prev = cur;
+    }
+  });
+  // Keep the current line while the pointer is on one of its stations
+  if (!best && hot) best = hot.points.some(p => p.plotX !== undefined && Math.hypot(mx - p.plotX, my - p.plotY) < 10) ? hot : null;
+  setHot(best);
+  let pt = null, pd = 9;
+  if (best) best.points.forEach(p => { if (p.isNull || p.plotX === undefined) return; const d = Math.hypot(mx - p.plotX, my - p.plotY); if (d < pd) { pd = d; pt = p; } });
+  setPt(pt);
+}
+let dragging = false;
+$('c3d').addEventListener('mousemove', (e) => {
+  if (!chart || dragging) return;
+  const n = chart.pointer.normalize(e);
+  hitTest(n.chartX - chart.plotLeft, n.chartY - chart.plotTop);
+});
+$('c3d').addEventListener('mouseleave', () => { if (chart) { setPt(null); setHot(null); } });
+window.__hitTest = (x, y) => hitTest(x, y);
+
+// Same scale east-west and north-south: depth of the 3D box follows the map's shape
+function fit() {
+  const c = this || chart;
+  const depth = c.plotWidth * (zr[1] - zr[0] + 2) / (xr[1] - xr[0] + 2);
+  if (Math.abs(depth - c.options.chart.options3d.depth) > 2) {
+    setTimeout(() => c.update({ chart: { options3d: { depth } } }), 0);
+  }
+}
+
+function drag(e0) {
+  const e = chart.pointer.normalize(e0), x0 = e.chartX, y0 = e.chartY, a0 = state.a, b0 = state.b;
+  dragging = true; setPt(null); setHot(null);
+  const move = (ev) => {
+    const n = chart.pointer.normalize(ev.touches ? ev.touches[0] : ev);
+    state.b = b0 + (x0 - n.chartX) / 4;
+    state.a = Math.max(-5, Math.min(88, a0 + (n.chartY - y0) / 4));
+    chart.update({ chart: { options3d: { alpha: state.a, beta: state.b } } }, true, false, false);
+    document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  };
+  const up = () => { dragging = false; ['mousemove', 'touchmove'].forEach(t => document.removeEventListener(t, move)); ['mouseup', 'touchend'].forEach(t => document.removeEventListener(t, up)); };
+  document.addEventListener('mousemove', move); document.addEventListener('touchmove', move, { passive: true });
+  document.addEventListener('mouseup', up); document.addEventListener('touchend', up);
+}
+$('c3d').addEventListener('mousedown', (e) => { if (e.target.closest('.highcharts-legend')) return; drag(e); });
+$('c3d').addEventListener('touchstart', (e) => { if (e.target.closest('.highcharts-legend')) return; drag(e.touches[0]); }, { passive: true });
+
+document.querySelectorAll('#views button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#views button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  state.a = +b.dataset.a; state.b = +b.dataset.b;
+  chart.update({ chart: { options3d: { alpha: state.a, beta: state.b } } }, true, false, reduce ? false : { duration: 500 });
+}));
+const toggle = (id, key, opt) => $(id).addEventListener('click', () => {
+  state[key] = !state[key]; $(id).setAttribute('aria-pressed', String(state[key]));
+  chart.update({ plotOptions: { series: { [opt]: { enabled: state[key] } } } });
+});
+toggle('o-drop', 'drop', 'dropLines');
+toggle('o-floor', 'floor', 'floorProjection');
+
+// Figures and the two charts below the 3D view
+const uniq = (arr) => new Set(arr.map(p => p.n + '|' + p.lon.toFixed(3) + '|' + p.lat.toFixed(3))).size;
+const axisStyle = { color: '#B7BFCB', fontSize: '12px' };
+const tipStyle = { backgroundColor: 'rgba(10,13,19,0.96)', borderColor: '#2a3444', style: { color: '#EEF2F7' } };
+const base2 = { backgroundColor: 'transparent', style: { fontFamily: 'Archivo, system-ui, sans-serif' }, spacing: [14, 14, 10, 6] };
+if (!LEVELS) {
+  const deepest = P.reduce((a, b) => (b.d < a.d ? b : a));
+  const highest = P.reduce((a, b) => (b.d > a.d ? b : a));
+  const stats = [
+    [m1(-deepest.d) + ' m', `below the street at ${deepest.n} (${deepest.line})`],
+    [String(uniq(P)), 'stations drawn, all with a published depth'],
+    [String(uniq(P.filter(p => p.d <= -20))), 'stations 20 m or more below the street'],
+    [(highest.d > 0 ? '+' : '') + m1(highest.d) + ' m', `highest platform: ${highest.n} (${highest.line})`]
+  ];
+  $('stats').innerHTML = stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
+
+  const byStation = new Map();
+  P.forEach(p => { const o = byStation.get(p.n); if (!o || p.d < o.d) byStation.set(p.n, p); });
+  const top = [...byStation.values()].sort((a, b) => a.d - b.d).slice(0, 15);
+  Highcharts.chart('deep', {
+    chart: Object.assign({ type: 'bar' }, base2), title: { text: null }, credits: { enabled: false }, legend: { enabled: false },
+    xAxis: { categories: top.map(p => p.n), labels: { style: axisStyle }, lineColor: '#1E2632', tickLength: 0 },
+    yAxis: { title: { text: null }, labels: { style: { color: '#8A93A1' }, format: '{value} m' }, gridLineColor: '#1E2632' },
+    tooltip: Object.assign({ formatter() { const p = this.point.custom; return `<b>${esc(p.n)}</b><br>${esc(p.line)}: ${below(p.d)}`; } }, tipStyle),
+    plotOptions: { bar: { borderWidth: 0, borderRadius: 3, dataLabels: { enabled: true, format: '{y:.1f} m', style: { color: '#EEF2F7', textOutline: 'none', fontWeight: '500' } } } },
+    series: [{ name: 'Depth', data: top.map(p => ({ y: -p.d, color: p.color, custom: p })) }]
+  });
+
+  const lines = D.lines.map(l => {
+    const v = P.filter(p => p.line === l.name);
+    const lo = v.reduce((a, b) => (b.d < a.d ? b : a)), hi = v.reduce((a, b) => (b.d > a.d ? b : a));
+    return { name: l.name, color: l.color, lo, hi };
+  }).sort((a, b) => a.lo.d - b.lo.d);
+  Highcharts.chart('range', {
+    chart: Object.assign({ type: 'columnrange', inverted: true }, base2), title: { text: null }, credits: { enabled: false }, legend: { enabled: false },
+    xAxis: { categories: lines.map(l => l.name), labels: { style: axisStyle }, lineColor: '#1E2632', tickLength: 0 },
+    yAxis: { title: { text: null }, max: Math.max(10, Math.ceil(dMax / 10) * 10), endOnTick: false, labels: { style: { color: '#8A93A1' }, formatter() { return (this.value > 0 ? '+' : '') + String(this.value).replace('-', '−') + ' m'; } }, gridLineColor: '#1E2632',
+      plotLines: [{ value: 0, color: '#8A93A1', width: 1, zIndex: 3, label: { text: 'street', style: { color: '#8A93A1' }, rotation: 0, y: -4, x: 4 } }] },
+    tooltip: Object.assign({ formatter() { const l = lines[this.point.index]; return `<b>${esc(l.name)}</b><br>Deepest: ${esc(l.lo.n)}, ${below(l.lo.d)}<br>Highest: ${esc(l.hi.n)}, ${below(l.hi.d)}`; } }, tipStyle),
+    plotOptions: { columnrange: { borderWidth: 0, borderRadius: 4, pointPadding: 0.12, groupPadding: 0 } },
+    series: [{ name: 'Depth range', data: lines.map(l => ({ low: l.lo.d, high: l.hi.d, color: l.color })) }]
+  });
+} else {
+  // Level mode: one station counted once per level it has platforms on
+  const st = new Map();
+  P.forEach(p => st.set(p.n + '|' + p.lon.toFixed(3) + '|' + p.lat.toFixed(3) + '|' + p.d, p));
+  const S = [...st.values()];
+  const n = uniq(P), under = uniq(P.filter(p => p.d < 0)), above = uniq(P.filter(p => p.d > 0)), meas = uniq(P.filter(p => p.m != null));
+  const stats = [
+    [String(n), 'stations drawn'],
+    [Math.round(under / n * 100) + '%', 'have platforms below the street'],
+    [Math.round(above / n * 100) + '%', 'have platforms above the street'],
+    [String(meas), 'also have a measured depth (in their labels)']
+  ];
+  $('stats').innerHTML = stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
+  const cols = CFG.levelColors;
+  Highcharts.chart('deep', {
+    chart: Object.assign({ type: 'bar' }, base2), title: { text: null }, credits: { enabled: false }, legend: { enabled: false },
+    xAxis: { categories: LEVELS.slice().reverse().map(l => l[1]), labels: { style: axisStyle }, lineColor: '#1E2632', tickLength: 0 },
+    yAxis: { title: { text: null }, labels: { style: { color: '#8A93A1' } }, gridLineColor: '#1E2632' },
+    tooltip: { enabled: false },
+    plotOptions: { bar: { borderWidth: 0, borderRadius: 3, colorByPoint: true, colors: LEVELS.slice().reverse().map(l => cols[l[0]]), dataLabels: { enabled: true, style: { color: '#EEF2F7', textOutline: 'none', fontWeight: '500' } } } },
+    series: [{ name: 'Stations', data: LEVELS.slice().reverse().map(l => S.filter(p => p.d === l[0]).length) }]
+  });
+  Highcharts.chart('range', {
+    chart: Object.assign({ type: 'bar' }, base2), title: { text: null }, credits: { enabled: false },
+    legend: { itemStyle: { color: '#B7BFCB', fontWeight: '500' }, itemHoverStyle: { color: '#fff' }, reversed: false },
+    xAxis: { categories: D.lines.map(l => l.name), labels: { style: axisStyle }, lineColor: '#1E2632', tickLength: 0 },
+    yAxis: { title: { text: null }, max: 100, labels: { style: { color: '#8A93A1' }, format: '{value}%' }, gridLineColor: '#1E2632', reversedStacks: false },
+    tooltip: Object.assign({ shared: false, pointFormat: '<span style="color:{point.color}">●</span> {series.name}: <b>{point.y}</b> stations ({point.percentage:.0f}%)' }, tipStyle),
+    plotOptions: { bar: { stacking: 'percent', borderWidth: 0, groupPadding: 0.08 } },
+    series: LEVELS.map(l => ({ name: l[1], color: cols[l[0]],
+      data: D.lines.map(line => P.filter(p => p.line === line.name && p.d === l[0]).length) }))
+  });
+}
+
+build();
+let lastW = $('c3d').clientWidth;
+const ro = new ResizeObserver(() => { const w = $('c3d').clientWidth; if (w !== lastW) { lastW = w; build(); } });
+ro.observe($('c3d'));
+}
+</script>
+</body>
+</html>
