@@ -35,6 +35,11 @@ window.CATALOG = {
 
   charts: [
     {
+      id: 'london-tube-3d', title: "London's Tube in 3D: How Deep Every Station Goes", cats: ['transport'], isNew: true,
+      tags: ["3D"], thumb: '/thumbs/london-tube-3d.jpg', href: '/transport/london-tube-3d/',
+      desc: "Every Underground line drawn at the real depth of its platforms, under a street map you can turn: Hampstead's platforms are 58.5 m below the street."
+    },
+    {
       id: 'tax-map', title: "How Much Do Countries Tax? The World Map, 1990–2024", cats: ['history'], isNew: true,
       tags: ['Map', 'Animated'], thumb: '/thumbs/tax-map.jpg', href: '/history/tax-map/',
       desc: 'Tax revenue as a share of GDP in 143 countries, year by year from 1990, coloured from white through blue to red, with the 38 OECD countries since 1965.'
