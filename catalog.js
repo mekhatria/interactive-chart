@@ -37,7 +37,7 @@ window.CATALOG = {
     {
       id: 'london-tube-3d', title: "London's Tube in 3D: How Deep Every Station Goes", cats: ['transport'], isNew: true,
       tags: ["3D"], thumb: '/thumbs/london-tube-3d.jpg', href: '/transport/london-tube-3d/',
-      desc: "Every Underground line drawn at the real depth of its platforms, under a street map you can turn: Hampstead's platforms are 58.5 m below the street."
+      desc: "Every Underground line drawn at the real depth of its platforms, in a 3D chart you can turn: Hampstead's platforms are 58.5 m below the street."
     },
     {
       id: 'tax-map', title: "How Much Do Countries Tax? The World Map, 1990–2024", cats: ['history'], isNew: true,
