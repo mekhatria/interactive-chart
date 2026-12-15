@@ -35,6 +35,11 @@ window.CATALOG = {
 
   charts: [
     {
+      id: 'four-metros-3d', title: "Four Metros in 3D: Montreal, London, Moscow, Beijing", cats: ['transport'], isNew: true,
+      tags: ["3D"], thumb: '/thumbs/four-metros-3d.jpg', href: '/transport/four-metros-3d/',
+      desc: "Four metro networks side by side in 3D, each station at its depth: Montreal's deepest platform is 29.6 m down, Moscow's 74 m."
+    },
+    {
       id: 'moscow-metro-3d', title: "Moscow's Metro in 3D: How Deep Every Station Goes", cats: ['transport'], isNew: true,
       tags: ["3D"], thumb: '/thumbs/moscow-metro-3d.jpg', href: '/transport/moscow-metro-3d/',
       desc: "Every Moscow Metro line from 1 to 15 at the published depth of its stations, in a 3D chart you can turn: Maryina Roshcha is 74 metres down."
