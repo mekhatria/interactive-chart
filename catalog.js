@@ -35,6 +35,11 @@ window.CATALOG = {
 
   charts: [
     {
+      id: 'busiest-air-routes-3d', title: "America's 25 Busiest Air Routes in 3D", cats: ['transport'], isNew: true,
+      tags: ["3D"], thumb: '/thumbs/busiest-air-routes-3d.jpg', href: '/transport/busiest-air-routes-3d/',
+      desc: "The 25 busiest US city pairs of 2025 as 3D arcs, each as thick as its daily passenger trips: Miami to New York leads with 17,612 a day."
+    },
+    {
       id: 'four-metros-3d', title: "Four Metros in 3D: Montreal, London, Moscow, Beijing", cats: ['transport'], isNew: true,
       tags: ["3D"], thumb: '/thumbs/four-metros-3d.jpg', href: '/transport/four-metros-3d/',
       desc: "Four metro networks side by side in 3D, each station at its depth: Montreal's deepest platform is 29.6 m down, Moscow's 74 m."
