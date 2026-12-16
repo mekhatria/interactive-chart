@@ -52,7 +52,7 @@ html.thumb #chart{height:100vh;min-height:0;min-width:0}
 <main>
   <div class="card">
     <h1>Inside a Tesla Model 3: Its Electrical System in 3D</h1>
-    <p class="lede">Everything orange carries 400 volts. The battery is the floor you sit on; two cables run under it to the motors and one climbs to the charge port in the left tail light. Tesla's guide tells rescuers never to cut anything orange, and to cut the red-and-yellow loop instead, which shuts the whole thing down. The thin lines are the 12-volt wiring that runs everything else, each wire in the colour of its insulation: 702 wires between 235 parts, from Tesla's own wiring data, and 76% of them run to one of three body controllers. Drag to turn the car; click a legend item to hide it.</p>
+    <p class="lede">Everything orange carries 400 volts. The battery is the floor you sit on; two cables run under it to the motors and one climbs to the charge port in the left tail light. Tesla's guide tells rescuers never to cut anything orange, and to cut the red-and-yellow loop instead, which shuts the whole thing down. The thin lines are the 12-volt wiring that runs everything else, each wire in the colour of its insulation: 702 wires between 235 parts, from Tesla's own wiring data, and 76% of them run to one of three body controllers. Drag to turn the car, scroll or pinch to zoom, and Shift-drag (or two fingers) to move it; click a legend item to hide it.</p>
     <div class="stage"><div id="chart" role="img" aria-label="3D chart of a Tesla Model 3 seen through its body outline: the 400-volt battery under the floor, the front and rear motors, the orange high-voltage cables, the charge port, the 12-volt battery, the two cut loops, and the blue 12-volt wiring between the car's electronic parts."></div></div>
     <footer>Source: Tesla, <a href="https://www.tesla.com/firstresponders">Model 3 Emergency Response Guide</a> (Model 3 from 2020, the dual-motor car; dated April 2021): the top-view drawings of the high-voltage components, the low-voltage battery and the cut loops, and the side-view drawing of the no-cut zones, plus its text on where each part sits. Dimensions: Tesla, <a href="https://www.tesla.com/ownersmanual/2017_2023_model3/en_us/GUID-56562137-FC31-4110-A13C-9A9FC6657BF0.html">Model 3 Owner's Manual (2017–2023), Dimensions and Weights</a>: length 4,694 mm, width 1,850 mm without mirrors, height 1,443 mm, wheelbase 2,875 mm, track 1,580 mm.
       The car is Tesla's own line drawing, wrapped onto a 3D body: the lines of the side view (windows, doors, handles, lights, wheel arches) on both flanks, and those of the top view (bonnet, windscreen, glass roof, boot, mirrors) on the upper surfaces. That body is built from the two outlines, the top view's for its width and the side view's for its height, in slices, with the side windows leaning in above the waist line, so the lines lie within a few centimetres of where they are on the car. Lengthwise, the drawings were fitted to the official length and wheelbase (the side drawing on its own puts the wheel centres 2.98 m apart), across to the official width, and up to the official height. Wheels are drawn at the official wheelbase and track, with the tyre size as drawn and a plain five-spoke wheel. Everything is good to about ±10 cm: Tesla's drawings are diagrams for rescuers, not engineering plans.
@@ -449,28 +449,56 @@ function drawFaces() {
     });
 }
 
+// The view: zoom (1 = whole car) and the point of the car at the centre of
+// the plot, which is also the point the car turns around
+const ZOOM_MAX = 8,
+    home = () => [(x0 + x1) / 2, (h0 + h1) / 2 + (THUMB ? 0 : 60), (d0 + d1) / 2],
+    view = { zoom: 1, c: home() };
+
 let drawnPpm = ppm0;
 function fit(chart) {
-    const p = scaleFor(chart.plotWidth, chart.plotHeight),
+    const p0 = scaleFor(chart.plotWidth, chart.plotHeight),
+        p = p0 * view.zoom,
         halfW = chart.plotWidth / p / 2,
         halfH = chart.plotHeight / p / 2,
-        cx = (x0 + x1) / 2,
-        cy = (h0 + h1) / 2 + (THUMB ? 0 : 60);
-    if (Math.abs(p / drawnPpm - 1) > 0.03) {
+        [cx, cy, cz] = view.c,
+        halfD = (d1 - d0) / 2;
+    if (Math.abs(p0 / drawnPpm - 1) > 0.03) {
         // keep line widths in proportion when the chart is resized, within limits
         const k = Math.max(0.6, Math.min(1.6, p / 0.2));
         chart.series.forEach((s) => {
             const w0 = s.options.custom && s.options.custom.w0;
             if (w0) s.update({ lineWidth: w0 * k }, false);
         });
-        drawnPpm = p;
+        drawnPpm = p0;
     }
+    // Depth grows with the zoom, so one mm stays the same on all three axes
+    // and the perspective does not change: zooming only magnifies
     chart.update({
-        chart: { options3d: { depth: (d1 - d0) * p } },
+        chart: { options3d: { depth: 2 * halfD * p } },
         xAxis: { min: cx - halfW, max: cx + halfW },
         yAxis: { min: cy - halfH, max: cy + halfH },
-        zAxis: { min: d0, max: d1 }
+        zAxis: { min: cz - halfD, max: cz + halfD }
     }, true, false, false);
+    clipToPlot(chart);
+}
+
+// When zoomed in, keep the car off the legend: clip the series and the faces
+// to the area above it
+let clips = null;
+function clipToPlot(chart) {
+    const r = chart.renderer, w = chart.chartWidth, h = chart.plotTop + chart.plotHeight;
+    if (!clips) {
+        clips = [r.clipRect(0, 0, w, h), r.clipRect(0, 0, w, h)];
+        chart.seriesGroup.clip(clips[0]);
+    }
+    clips[0].attr({ x: 0, y: 0, width: w, height: h });
+    clips[1].attr({ x: -chart.plotLeft, y: -chart.plotTop, width: w, height: h });
+    if (shellLayer && !shellLayer.clipped) {
+        shellLayer.clip(clips[1]);
+        solidLayer.clip(clips[1]);
+        shellLayer.clipped = true;
+    }
 }
 
 const axis = { startOnTick: false, endOnTick: false, minPadding: 0, maxPadding: 0, visible: false };
@@ -580,17 +608,99 @@ function turn(alpha, beta) {
         chart.redraw(false);
     });
 }
+// Move the view so the car shifts by (dx, dy) pixels on screen: find the
+// smallest move of the centre, in mm along the three axes, that does it
+function pan(dx, dy) {
+    const c = view.c,
+        [o, ex, ey, ez] = project(chart, [c, [c[0] + 1, c[1], c[2]], [c[0], c[1] + 1, c[2]], [c[0], c[1], c[2] + 1]]),
+        J = [ex, ey, ez].map((e) => [e[0] - o[0], e[1] - o[1]]),
+        // J J^T, a 2 x 2 matrix, and its inverse applied to (dx, dy)
+        a = J.reduce((s, j) => s + j[0] * j[0], 0),
+        b = J.reduce((s, j) => s + j[0] * j[1], 0),
+        d = J.reduce((s, j) => s + j[1] * j[1], 0),
+        det = a * d - b * b;
+    if (Math.abs(det) < 1e-12) return;
+    const u = (d * dx - b * dy) / det, v = (a * dy - b * dx) / det;
+    view.c = c.map((ci, i) => ci - (J[i][0] * u + J[i][1] * v));
+}
+let viewFrame = null;
+function refit() {
+    if (viewFrame) return;
+    viewFrame = requestAnimationFrame(() => {
+        viewFrame = null;
+        fit(chart);
+    });
+}
+// Zoom by a factor, keeping the point under (px, py) in place
+function zoomBy(factor, px, py) {
+    const z = Math.max(1, Math.min(ZOOM_MAX, view.zoom * factor)), f = z / view.zoom;
+    if (f === 1) return;
+    if (z === 1) {
+        view.zoom = 1;
+        view.c = home();
+    } else {
+        const dx = (px === undefined ? 0 : px - chart.plotLeft - chart.plotWidth / 2),
+            dy = (py === undefined ? 0 : py - chart.plotTop - chart.plotHeight / 2);
+        pan(dx * (1 - f) / f, dy * (1 - f) / f);
+        view.zoom = z;
+    }
+    refit();
+}
+function resetView() {
+    view.zoom = 1;
+    view.c = home();
+    turn(20, -32);
+    refit();
+}
+
+// Drag to turn; Shift-drag or right-drag to move; two fingers to zoom and move
 function dragStart(eStart) {
-    eStart = chart.pointer.normalize(eStart);
-    const posX = eStart.chartX, posY = eStart.chartY,
+    const touches = eStart.touches,
+        panMode = eStart.shiftKey || eStart.button === 2,
+        handlers = [];
+    let last = chart.pointer.normalize(eStart),
         alpha = chart.options.chart.options3d.alpha,
         beta = chart.options.chart.options3d.beta,
-        handlers = [];
+        pinch = null;
+    const pinchOf = (e) => {
+        const [t0, t1] = e.touches, r = chart.container.getBoundingClientRect();
+        return {
+            dist: Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY),
+            x: (t0.clientX + t1.clientX) / 2 - r.left,
+            y: (t0.clientY + t1.clientY) / 2 - r.top
+        };
+    };
+    if (touches && touches.length === 2) pinch = pinchOf(eStart);
     function drag(e) {
+        if (e.touches && e.touches.length === 2) {
+            const now = pinchOf(e);
+            if (pinch) {
+                pan(now.x - pinch.x, now.y - pinch.y);
+                zoomBy(now.dist / pinch.dist, now.x, now.y);
+                refit();
+            }
+            pinch = now;
+            e.preventDefault();
+            return;
+        }
+        if (pinch) {
+            // back to one finger: carry on turning from here
+            pinch = null;
+            last = chart.pointer.normalize(e);
+            alpha = chart.options.chart.options3d.alpha;
+            beta = chart.options.chart.options3d.beta;
+            return;
+        }
         e = chart.pointer.normalize(e);
+        if (panMode) {
+            pan(e.chartX - last.chartX, e.chartY - last.chartY);
+            last = e;
+            refit();
+            return;
+        }
         turn(
-            Math.max(-90, Math.min(90, alpha + (e.chartY - posY) / 5)),
-            beta + (posX - e.chartX) / 5
+            Math.max(-90, Math.min(90, alpha + (e.chartY - last.chartY) / 5)),
+            beta + (last.chartX - e.chartX) / 5
         );
     }
     function unbindAll() {
@@ -598,9 +708,11 @@ function dragStart(eStart) {
         handlers.length = 0;
     }
     handlers.push(Highcharts.addEvent(document, 'mousemove', drag));
-    handlers.push(Highcharts.addEvent(document, 'touchmove', drag));
+    handlers.push(Highcharts.addEvent(document, 'touchmove', drag, { passive: false }));
     handlers.push(Highcharts.addEvent(document, 'mouseup', unbindAll));
-    handlers.push(Highcharts.addEvent(document, 'touchend', unbindAll));
+    handlers.push(Highcharts.addEvent(document, 'touchend', (e) => {
+        if (!e.touches || e.touches.length === 0) unbindAll();
+    }));
 }
 Highcharts.addEvent(chart, 'resize', function () {
     fit(this);
@@ -609,6 +721,40 @@ Highcharts.addEvent(chart, 'resize', function () {
 if (!THUMB) {
     Highcharts.addEvent(chart.container, 'mousedown', dragStart);
     Highcharts.addEvent(chart.container, 'touchstart', dragStart);
+    chart.container.addEventListener('contextmenu', (e) => e.preventDefault());
+    // Scroll (or pinch on a trackpad) to zoom at the pointer
+    chart.container.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const r = chart.container.getBoundingClientRect(),
+            dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+        zoomBy(Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+    chart.container.addEventListener('dblclick', (e) => {
+        const r = chart.container.getBoundingClientRect();
+        zoomBy(e.shiftKey ? 0.5 : 2, e.clientX - r.left, e.clientY - r.top);
+    });
+    // Zoom buttons, top right
+    const buttons = [['+', () => zoomBy(1.6)], ['−', () => zoomBy(1 / 1.6)], ['Reset', resetView]],
+        theme = {
+            fill: '#FFFFFF', stroke: '#C9D1DE', 'stroke-width': 1, r: 6, padding: 6,
+            style: { color: '#1E2633', fontWeight: '600', fontSize: '13px' },
+            states: { hover: { fill: '#EEF2F7' } }
+        };
+    const made = buttons.map(([text, onclick]) => chart.renderer.button(text, 0, 0, onclick, theme)
+        .attr({ zIndex: 20, 'aria-label': text === '+' ? 'Zoom in' : text === '−' ? 'Zoom out' : 'Reset the view' })
+        .css({ cursor: 'pointer' })
+        .add());
+    const place = () => {
+        let bx = chart.chartWidth - 10;
+        for (let i = made.length - 1; i >= 0; i--) {
+            const w = made[i].getBBox().width;
+            bx -= w;
+            made[i].attr({ x: bx, y: 10 });
+            bx -= 6;
+        }
+    };
+    place();
+    Highcharts.addEvent(chart, 'redraw', place);
 }
 }
 </script>
