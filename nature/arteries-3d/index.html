@@ -32,7 +32,8 @@ main{max-width:1320px;margin:0 auto}
 h1{margin:0;font-stretch:62%;font-weight:700;font-size:clamp(32px,4.6vw,54px);line-height:1.02;color:#fff;text-shadow:0 0 2px rgba(255,255,255,.7),0 0 18px rgba(220,230,255,.3)}
 .lede{margin:10px 0 0;font-size:16px;line-height:1.5;color:var(--soft)}
 .stage{margin-top:18px;background:radial-gradient(ellipse at 50% 35%,#FFFFFF 0%,#E4E8EF 75%);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-#chart{height:min(1000px,92vh);min-height:640px;touch-action:none;cursor:grab}
+.stage{overflow-x:auto}
+#chart{height:min(1000px,92vh);min-height:640px;min-width:280px;touch-action:none;cursor:grab}
 #chart:active{cursor:grabbing}
 footer{margin-top:16px;font-size:12px;line-height:1.6;color:var(--muted)}
 footer a{color:var(--soft)}
@@ -96,7 +97,8 @@ const RED = { base: '#C0182A', shine: '#F0606A' },
         ...pts.map((p) => toPoint(p)), ...(closed ? [toPoint(pts[0])] : []), gap(pts[0])
     ]);
 
-// Equal scale on all three axes: fit the body's height to the plot
+// Equal scale on all three axes: fit the body to the plot, by its height
+// or, on a narrow screen, by its width (arms out), so it is never squeezed
 const all = BODY.skin.flat(),
     ext = (i) => [Math.min(...all.map((p) => p[i])), Math.max(...all.map((p) => p[i]))],
     [x0, x1] = ext(0), [d0, d1] = ext(1), [h0, h1] = ext(2),
@@ -107,9 +109,17 @@ const all = BODY.skin.flat(),
     [y0, y1] = THUMB ? [heartTop - 430, heartTop + 160] : [h0 - pad, h1 + pad],
     margin = THUMB ? [0, 0, 0, 0] : [10, 10, 50, 10],
     container = document.getElementById('chart'),
-    // Pixels per mm, known before the chart is drawn, so that each vessel
-    // is drawn at its real width at the chart's scale
-    ppm = (container.clientHeight - margin[0] - margin[2]) / (y1 - y0),
+    // Pixels per mm. The thumbnail fits the chest to the height only.
+    scaleFor = (plotWidth, plotHeight) => Math.min(
+        plotHeight / (y1 - y0),
+        THUMB ? Infinity : plotWidth / (x1 - x0 + 2 * pad)
+    ),
+    // Known before the chart is drawn, so that each vessel is drawn at its
+    // real width at the chart's scale (rescaled when the chart is resized)
+    ppm = scaleFor(
+        container.clientWidth - margin[1] - margin[3],
+        container.clientHeight - margin[0] - margin[2]
+    ),
     widthOf = (r) => Math.max(0.55, 2 * r * ppm),
     // Group vessels of similar width into one series, for speed
     step = (w) => (w < 2 ? 0.25 : w < 6 ? 0.5 : 1),
@@ -152,7 +162,7 @@ function vesselSeries(name, id, vessels, colors, kind, layer) {
         name,
         id: i === 0 && !exists ? id : undefined,
         linkedTo: i === 0 && !exists ? undefined : id,
-        custom: { layer },
+        custom: { layer, w0: w },
         color: colors.base,
         lineWidth: w,
         data: data(groups.get(w))
@@ -165,7 +175,7 @@ function vesselSeries(name, id, vessels, colors, kind, layer) {
         color: colors.shine,
         lineWidth: w * 0.3,
         opacity: 0.7,
-        custom: { layer },
+        custom: { layer, w0: w * 0.3 },
         enableMouseTracking: false,
         data: data(groups.get(w))
     }));
@@ -184,7 +194,7 @@ series.push({
     id: 'heart',
     color: HEART,
     lineWidth: Math.max(1.6, 3.5 * ppm),
-    custom: { layer: 'heart' },
+    custom: { layer: 'heart', w0: Math.max(1.6, 3.5 * ppm) },
     data: joined(BODY.heart, true).concat(joined(BODY.heartV, false))
         .map((p) => (p.y === null ? p : Object.assign(p, { name: 'Heart', kind: 'heart' })))
 });
@@ -218,6 +228,31 @@ function layerOrder() {
     });
 }
 
+// Set the axes so one mm is the same on all three, centred on the body, and
+// rescale line widths if the scale changed (after a resize)
+let drawnPpm = ppm;
+function fit(chart) {
+    const p = scaleFor(chart.plotWidth, chart.plotHeight),
+        halfW = chart.plotWidth / p / 2,
+        halfH = chart.plotHeight / p / 2,
+        cx = (x0 + x1) / 2,
+        cy = (y0 + y1) / 2;
+    if (Math.abs(p / drawnPpm - 1) > 0.03) {
+        chart.series.forEach((s) => {
+            const w0 = s.options.custom && s.options.custom.w0;
+            if (w0) {
+                s.update({ lineWidth: Math.max(0.55, w0 * p / ppm) }, false);
+            }
+        });
+        drawnPpm = p;
+    }
+    chart.update({
+        chart: { options3d: { depth: (d1 - d0 + 2 * pad) * p } },
+        xAxis: { min: cx - halfW, max: cx + halfW },
+        yAxis: { min: cy - halfH, max: cy + halfH }
+    }, true, false, false);
+}
+
 const axis = { startOnTick: false, endOnTick: false, minPadding: 0, maxPadding: 0, visible: false };
 
 const chart = Highcharts.chart('chart', {
@@ -242,12 +277,7 @@ const chart = Highcharts.chart('chart', {
         events: {
             render: layerOrder,
             load() {
-                const halfW = this.plotWidth / ppm / 2,
-                    cx = (x0 + x1) / 2;
-                this.update({
-                    chart: { options3d: { depth: (d1 - d0 + 2 * pad) * ppm } },
-                    xAxis: { min: cx - halfW, max: cx + halfW }
-                }, true, false, false);
+                fit(this);
             }
         }
     },
@@ -340,6 +370,12 @@ function dragStart(eStart) {
     handlers.push(Highcharts.addEvent(document, 'mouseup', unbindAll));
     handlers.push(Highcharts.addEvent(document, 'touchend', unbindAll));
 }
+// Refit right after Highcharts redraws at a new size, so the body keeps its
+// shape when the window is resized
+Highcharts.addEvent(chart, 'resize', function () {
+    fit(this);
+});
+
 if (!THUMB) {
     Highcharts.addEvent(chart.container, 'mousedown', dragStart);
     Highcharts.addEvent(chart.container, 'touchstart', dragStart);
