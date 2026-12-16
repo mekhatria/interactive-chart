@@ -35,6 +35,11 @@ window.CATALOG = {
 
   charts: [
     {
+      id: 'arteries-3d', title: "The Heart, Arteries and Veins in 3D", cats: ['nature'], isNew: true,
+      tags: ["3D"], thumb: '/thumbs/arteries-3d.jpg', href: '/nature/arteries-3d/',
+      desc: "383 named arteries and 158 named veins traced from a 3D model of an adult body and drawn at their real width: the arch of the aorta is 23 mm across."
+    },
+    {
       id: 'busiest-air-routes-3d', title: "America's 25 Busiest Air Routes in 3D", cats: ['transport'], isNew: true,
       tags: ["3D"], thumb: '/thumbs/busiest-air-routes-3d.jpg', href: '/transport/busiest-air-routes-3d/',
       desc: "The 25 busiest US city pairs of 2025 as 3D arcs, each as thick as its daily passenger trips: Miami to New York leads with 17,612 a day."
