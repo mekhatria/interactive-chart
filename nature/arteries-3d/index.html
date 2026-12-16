@@ -52,7 +52,7 @@ html.thumb #chart{height:100vh;min-height:0}
 <main>
   <div class="card">
     <h1>The Heart, Arteries and Veins in 3D</h1>
-    <p class="lede">Arteries (red) carry blood out from the heart; veins (blue) bring it back. 383 named arteries and 158 named veins, traced from a 3D model of an adult body and drawn at their real width inside its outline. Drag to turn the body; click a legend item to hide it.</p>
+    <p class="lede">Arteries (red) carry blood out from the heart; veins (blue) bring it back. 383 named arteries and 158 named veins, traced from a 3D model of an adult body and drawn at their real width inside its outline. Drag to turn the body, scroll or pinch to zoom, and Shift-drag (or two fingers) to move it; click a legend item to hide it.</p>
     <div class="stage"><div id="chart" role="img" aria-label="3D chart of the human heart with 383 arteries in red and 158 veins in blue, inside the outline of the body."></div></div>
     <footer>Anatomy: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/">BodyParts3D</a> 4.0, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>: the 3D surface model of every vessel, the heart and the skin of one adult male body, in millimetres, named by the Foundational Model of Anatomy.
       Each vessel's surface was reduced to centre lines (the middle of the tube along its length), following every branch and every separate vessel in a mesh; a branch's width is its tube's typical diameter, and the branches of one named vessel within 1.5 times its main width are drawn at that width. Vessel ends are joined to the vessel they meet: 1,723 ends that lie inside another vessel's tube are extended to its centre line, and 287 ends that stop short of a vessel ahead of them (within 60° of their direction, or 72° for vessels 4 mm wide or more) are extended to it, by up to 15 mm (25 mm for the wider vessels) (4 small groups of vessels that still stood apart were joined to the nearest vessel of their kind, by up to 23 mm). The model has the internal carotid and vertebral arteries only inside the skull, so their neck sections are drawn as straight lines: each internal carotid from the top of its common carotid artery, each vertebral artery from its subclavian artery, as in standard anatomy. Each internal jugular vein is joined to its brachiocephalic vein, where it ends. Lines are drawn as smooth curves through the centre-line points, at their real width at the chart's scale (at least half a pixel), with a lighter middle stripe on the wider ones.
@@ -230,13 +230,20 @@ function layerOrder() {
 
 // Set the axes so one mm is the same on all three, centred on the body, and
 // rescale line widths if the scale changed (after a resize)
+// The view: zoom (1 = whole body) and the point at the centre of the plot,
+// which is also the point the body turns around. Zooming in also widens the
+// vessels, so they stay at their real width.
+const ZOOM_MAX = 10,
+    home = () => [(x0 + x1) / 2, (y0 + y1) / 2, (d0 + d1) / 2],
+    view = { zoom: 1, c: home() };
+
 let drawnPpm = ppm;
 function fit(chart) {
-    const p = scaleFor(chart.plotWidth, chart.plotHeight),
+    const p = scaleFor(chart.plotWidth, chart.plotHeight) * view.zoom,
         halfW = chart.plotWidth / p / 2,
         halfH = chart.plotHeight / p / 2,
-        cx = (x0 + x1) / 2,
-        cy = (y0 + y1) / 2;
+        [cx, cy, cz] = view.c,
+        halfD = (d1 - d0) / 2 + pad;
     if (Math.abs(p / drawnPpm - 1) > 0.03) {
         chart.series.forEach((s) => {
             const w0 = s.options.custom && s.options.custom.w0;
@@ -246,11 +253,42 @@ function fit(chart) {
         });
         drawnPpm = p;
     }
+    // Depth grows with the zoom, so one mm stays the same on all three axes
+    // and the perspective does not change: zooming only magnifies
     chart.update({
-        chart: { options3d: { depth: (d1 - d0 + 2 * pad) * p } },
+        chart: { options3d: { depth: 2 * halfD * p } },
         xAxis: { min: cx - halfW, max: cx + halfW },
-        yAxis: { min: cy - halfH, max: cy + halfH }
+        yAxis: { min: cy - halfH, max: cy + halfH },
+        zAxis: { min: cz - halfD, max: cz + halfD }
     }, true, false, false);
+    // keep the zoomed body off the legend
+    const h = chart.plotTop + chart.plotHeight;
+    if (!chart.zoomClip) {
+        chart.zoomClip = chart.renderer.clipRect(0, 0, chart.chartWidth, h);
+        chart.seriesGroup.clip(chart.zoomClip);
+    }
+    chart.zoomClip.attr({ x: 0, y: 0, width: chart.chartWidth, height: h });
+}
+
+// Where points land on screen, with the same math as Highcharts' 3D module
+// (Math3D perspective), relative to the plot
+function project(chart, pts) {
+    const o = chart.options.chart.options3d,
+        xA = chart.xAxis[0], yA = chart.yAxis[0], zA = chart.zAxis[0],
+        origin = { x: chart.plotWidth / 2, y: chart.plotHeight / 2, z: o.depth / 2, vd: o.depth * o.viewDistance },
+        scale = chart.scale3d || 1,
+        a = o.alpha * Math.PI / 180, b = -o.beta * Math.PI / 180,
+        cosA = Math.cos(a), sinA = Math.sin(a), cosB = Math.cos(b), sinB = Math.sin(b);
+    return pts.map((p) => {
+        const x = xA.translate(p[0], false, false, false, true) - origin.x,
+            y = yA.translate(p[1], false, true, false, true) - origin.y,
+            z = zA.translate(p[2]) - origin.z,
+            rx = cosB * x - sinB * z,
+            ry = -sinA * sinB * x + cosA * y - cosB * sinA * z,
+            rz = cosA * sinB * x + sinA * y + cosA * cosB * z,
+            f = origin.vd > 0 ? origin.vd / (rz + origin.z + origin.vd) : 1;
+        return [rx * f * scale + origin.x, ry * f * scale + origin.y];
+    });
 }
 
 const axis = { startOnTick: false, endOnTick: false, minPadding: 0, maxPadding: 0, visible: false };
@@ -348,17 +386,99 @@ function turn(alpha, beta) {
         chart.redraw(false);
     });
 }
+// Move the view so the body shifts by (dx, dy) pixels on screen: find the
+// smallest move of the centre, in mm along the three axes, that does it
+function pan(dx, dy) {
+    const c = view.c,
+        [o, ex, ey, ez] = project(chart, [c, [c[0] + 1, c[1], c[2]], [c[0], c[1] + 1, c[2]], [c[0], c[1], c[2] + 1]]),
+        J = [ex, ey, ez].map((e) => [e[0] - o[0], e[1] - o[1]]),
+        // J J^T, a 2 x 2 matrix, and its inverse applied to (dx, dy)
+        a = J.reduce((s, j) => s + j[0] * j[0], 0),
+        b = J.reduce((s, j) => s + j[0] * j[1], 0),
+        d = J.reduce((s, j) => s + j[1] * j[1], 0),
+        det = a * d - b * b;
+    if (Math.abs(det) < 1e-12) return;
+    const u = (d * dx - b * dy) / det, v = (a * dy - b * dx) / det;
+    view.c = c.map((ci, i) => ci - (J[i][0] * u + J[i][1] * v));
+}
+let viewFrame = null;
+function refit() {
+    if (viewFrame) return;
+    viewFrame = requestAnimationFrame(() => {
+        viewFrame = null;
+        fit(chart);
+    });
+}
+// Zoom by a factor, keeping the point under (px, py) in place
+function zoomBy(factor, px, py) {
+    const z = Math.max(1, Math.min(ZOOM_MAX, view.zoom * factor)), f = z / view.zoom;
+    if (f === 1) return;
+    if (z === 1) {
+        view.zoom = 1;
+        view.c = home();
+    } else {
+        const dx = (px === undefined ? 0 : px - chart.plotLeft - chart.plotWidth / 2),
+            dy = (py === undefined ? 0 : py - chart.plotTop - chart.plotHeight / 2);
+        pan(dx * (1 - f) / f, dy * (1 - f) / f);
+        view.zoom = z;
+    }
+    refit();
+}
+function resetView() {
+    view.zoom = 1;
+    view.c = home();
+    turn(8, 20);
+    refit();
+}
+
+// Drag to turn the body; Shift-drag or right-drag to move; two fingers to zoom and move
 function dragStart(eStart) {
-    eStart = chart.pointer.normalize(eStart);
-    const posX = eStart.chartX, posY = eStart.chartY,
+    const touches = eStart.touches,
+        panMode = eStart.shiftKey || eStart.button === 2,
+        handlers = [];
+    let last = chart.pointer.normalize(eStart),
         alpha = chart.options.chart.options3d.alpha,
         beta = chart.options.chart.options3d.beta,
-        handlers = [];
+        pinch = null;
+    const pinchOf = (e) => {
+        const [t0, t1] = e.touches, r = chart.container.getBoundingClientRect();
+        return {
+            dist: Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY),
+            x: (t0.clientX + t1.clientX) / 2 - r.left,
+            y: (t0.clientY + t1.clientY) / 2 - r.top
+        };
+    };
+    if (touches && touches.length === 2) pinch = pinchOf(eStart);
     function drag(e) {
+        if (e.touches && e.touches.length === 2) {
+            const now = pinchOf(e);
+            if (pinch) {
+                pan(now.x - pinch.x, now.y - pinch.y);
+                zoomBy(now.dist / pinch.dist, now.x, now.y);
+                refit();
+            }
+            pinch = now;
+            e.preventDefault();
+            return;
+        }
+        if (pinch) {
+            // back to one finger: carry on turning from here
+            pinch = null;
+            last = chart.pointer.normalize(e);
+            alpha = chart.options.chart.options3d.alpha;
+            beta = chart.options.chart.options3d.beta;
+            return;
+        }
         e = chart.pointer.normalize(e);
+        if (panMode) {
+            pan(e.chartX - last.chartX, e.chartY - last.chartY);
+            last = e;
+            refit();
+            return;
+        }
         turn(
-            Math.max(-90, Math.min(90, alpha + (e.chartY - posY) / 5)),
-            beta + (posX - e.chartX) / 5
+            Math.max(-90, Math.min(90, alpha + (e.chartY - last.chartY) / 5)),
+            beta + (last.chartX - e.chartX) / 5
         );
     }
     function unbindAll() {
@@ -366,12 +486,12 @@ function dragStart(eStart) {
         handlers.length = 0;
     }
     handlers.push(Highcharts.addEvent(document, 'mousemove', drag));
-    handlers.push(Highcharts.addEvent(document, 'touchmove', drag));
+    handlers.push(Highcharts.addEvent(document, 'touchmove', drag, { passive: false }));
     handlers.push(Highcharts.addEvent(document, 'mouseup', unbindAll));
-    handlers.push(Highcharts.addEvent(document, 'touchend', unbindAll));
+    handlers.push(Highcharts.addEvent(document, 'touchend', (e) => {
+        if (!e.touches || e.touches.length === 0) unbindAll();
+    }));
 }
-// Refit right after Highcharts redraws at a new size, so the body keeps its
-// shape when the window is resized
 Highcharts.addEvent(chart, 'resize', function () {
     fit(this);
 });
@@ -379,6 +499,40 @@ Highcharts.addEvent(chart, 'resize', function () {
 if (!THUMB) {
     Highcharts.addEvent(chart.container, 'mousedown', dragStart);
     Highcharts.addEvent(chart.container, 'touchstart', dragStart);
+    chart.container.addEventListener('contextmenu', (e) => e.preventDefault());
+    // Scroll (or pinch on a trackpad) to zoom at the pointer
+    chart.container.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const r = chart.container.getBoundingClientRect(),
+            dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+        zoomBy(Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+    chart.container.addEventListener('dblclick', (e) => {
+        const r = chart.container.getBoundingClientRect();
+        zoomBy(e.shiftKey ? 0.5 : 2, e.clientX - r.left, e.clientY - r.top);
+    });
+    // Zoom buttons, top right
+    const buttons = [['+', () => zoomBy(1.6)], ['−', () => zoomBy(1 / 1.6)], ['Reset', resetView]],
+        theme = {
+            fill: '#FFFFFF', stroke: '#C9D1DE', 'stroke-width': 1, r: 6, padding: 6,
+            style: { color: '#1E2633', fontWeight: '600', fontSize: '13px' },
+            states: { hover: { fill: '#EEF2F7' } }
+        };
+    const made = buttons.map(([text, onclick]) => chart.renderer.button(text, 0, 0, onclick, theme)
+        .attr({ zIndex: 20, 'aria-label': text === '+' ? 'Zoom in' : text === '−' ? 'Zoom out' : 'Reset the view' })
+        .css({ cursor: 'pointer' })
+        .add());
+    const place = () => {
+        let bx = chart.chartWidth - 10;
+        for (let i = made.length - 1; i >= 0; i--) {
+            const w = made[i].getBBox().width;
+            bx -= w;
+            made[i].attr({ x: bx, y: 10 });
+            bx -= 6;
+        }
+    };
+    place();
+    Highcharts.addEvent(chart, 'redraw', place);
 }
 }
 </script>
