@@ -35,6 +35,11 @@ window.CATALOG = {
 
   charts: [
     {
+      id: 'tesla-model-3-electrical', title: "Inside a Tesla Model 3: Its Electrical System in 3D", cats: ['transport'], isNew: true,
+      tags: ["3D"], thumb: '/thumbs/tesla-model-3-electrical.jpg', href: '/transport/tesla-model-3-electrical/',
+      desc: "Tesla's own drawings and wiring data in a car you can turn: the 400-volt battery, motors and cables, and 702 low-voltage wires in the colours of their insulation."
+    },
+    {
       id: 'arteries-3d', title: "The Heart, Arteries and Veins in 3D", cats: ['nature'], isNew: true,
       tags: ["3D"], thumb: '/thumbs/arteries-3d.jpg', href: '/nature/arteries-3d/',
       desc: "383 named arteries and 158 named veins traced from a 3D model of an adult body and drawn at their real width: the arch of the aorta is 23 mm across."
