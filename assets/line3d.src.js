@@ -64,7 +64,11 @@
     extend(Line3DSeries.prototype, {
         // Unlike scatter3d, use the k-d tree, so the line can be hovered
         // between markers. The tree works on the projected plotX and plotY.
-        directTouch: false
+        directTouch: false,
+        // Scatter tracks its markers only, and line3d hides them. Track the
+        // line itself instead (the graph path drawn wider), so a line can be
+        // hovered when stickyTracking is off.
+        drawTracker: Highcharts.Series.prototype.drawTracker
     });
 
     /* *
