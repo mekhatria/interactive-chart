@@ -30,10 +30,30 @@ window.CATALOG = {
       id: 'nature', name: 'Nature', title: 'Nature', accent: '#7BC86C', page: '/nature/',
       blurb: 'Wildfires, wildlife and the forces that shape the land, mapped from real data.',
       tiles: ['harrier-migration', 'shorebird-migration', 'us-wildfires']
+    },
+    {
+      id: 'economy', name: 'Economy', title: 'Economy', accent: '#E9B949', page: '/economy/',
+      blurb: 'Money, markets and the signals that move them, from official data.',
+      tiles: ['us-yield-curve-3d']
     }
   ],
 
   charts: [
+    {
+      id: 'a320-hydraulics-3d', title: "Inside an Airbus A320: Its Three Hydraulic Systems in 3D", cats: ['transport'], isNew: true,
+      tags: ["3D"], thumb: '/thumbs/a320-hydraulics-3d.jpg', href: '/transport/a320-hydraulics-3d/',
+      desc: "Green, Blue and Yellow on Airbus's own drawings: what each of the A320's three hydraulic systems moves, and what still works when one or two are lost."
+    },
+    {
+      id: 'us-yield-curve-3d', title: "37 Years of the US Yield Curve in 3D", cats: ['economy'], isNew: true,
+      tags: ["3D"], thumb: '/thumbs/us-yield-curve-3d.jpg', href: '/economy/us-yield-curve-3d/',
+      desc: "444 month-end US Treasury yield curves, 1990–2026: inverted before the 2001 and 2008 recessions, then for 26 month-ends in a row from 2022 to 2024."
+    },
+    {
+      id: 'himalayan-vultures-3d', title: "Himalayan Vultures Climbing to 6,876 m, in 3D", cats: ['nature'], isNew: true,
+      tags: ["3D"], thumb: '/thumbs/himalayan-vultures-3d.jpg', href: '/nature/himalayan-vultures-3d/',
+      desc: "1,276 ten-minute flights of 16 GPS-tagged vultures over Bhutan and Tibet, one fix a second: one climbed 1,239 m in under 4 minutes by circling in a thermal."
+    },
     {
       id: 'tesla-model-3-electrical', title: "Inside a Tesla Model 3: Its Electrical System in 3D", cats: ['transport'], isNew: true,
       tags: ["3D"], thumb: '/thumbs/tesla-model-3-electrical.jpg', href: '/transport/tesla-model-3-electrical/',
