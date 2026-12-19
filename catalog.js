@@ -40,6 +40,11 @@ window.CATALOG = {
 
   charts: [
     {
+      id: 'a320-vs-737-hydraulics-3d', title: "Airbus A320 vs Boeing 737: Their Hydraulic Systems in 3D", cats: ['transport'], isNew: true,
+      tags: ["3D"], thumb: '/thumbs/a320-vs-737-hydraulics-3d.jpg', href: '/transport/a320-vs-737-hydraulics-3d/',
+      desc: "An Airbus A320 and a Boeing 737-800 side by side, each on its maker's own drawings: make a hydraulic system fail on one and see what each aircraft has left."
+    },
+    {
       id: 'a320-hydraulics-3d', title: "Inside an Airbus A320: Its Three Hydraulic Systems in 3D", cats: ['transport'], isNew: true,
       tags: ["3D"], thumb: '/thumbs/a320-hydraulics-3d.jpg', href: '/transport/a320-hydraulics-3d/',
       desc: "Green, Blue and Yellow on Airbus's own drawings: what each of the A320's three hydraulic systems moves, and what still works when one or two are lost."
